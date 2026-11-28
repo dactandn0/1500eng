@@ -1,41 +1,57 @@
-var SYNONYMS = [{ title: "Ielts Synonyms", en: "" }];
+/*
+Rà soát, lọc trùng, loại bỏ bớt các từ quá hàn lâm/hiếm dùng trong giao tiếp Mỹ hằng ngày
+*/
+
+var SYNONYMS = [{ title: "Synonyms", en: "" }];
 
 let SynonymData = [
 	{
-		words: "fortune /ˈfɔːrtʃən/ | luck",
+		words: "fortune | luck",
 		us: "luck",
 		type: "n",
 		mean: "vận may mắn"
 	},
 	{
-		words: "hazardous | perilous /ˈperələs/ | dangerous",
+		words: "lucky | fortunate",
+		us: "lucky",
+		type: "a",
+		mean: "may mắn"
+	},
+	{
+		words: "hazardous | perilous | dangerous",
 		us: "dangerous",
 		type: "a",
 		mean: "nguy hiểm"
 	},
 	{
-		words: "denial /dɪˈnaɪəl/ | refusal /rɪˈfjuːzl/ | rejection | rebuff | repudiation /rɪˌpjuːdiˈeɪʃn/",
+		words: "denial | refusal | rejection",
 		us: "rejection",
 		type: "n",
 		mean: "sự từ chối"
 	},
 	{
-		words: "depiction | description | delineation",
+		words: "deny | refuse | decline",
+		us: "refuse",
+		type: "v",
+		mean: "từ chối"
+	},
+	{
+		words: "description | depiction",
 		us: "description",
 		type: "n",
 		mean: "miêu tả"
 	},
 	{
-		words: "suffering (a) /ˈsʌfərɪŋ/ | distress (n) /dɪˈstres/",
+		words: "suffering | distress",
 		us: "suffering",
 		type: "n",
 		mean: "đau khổ"
 	},
 	{
 		words: "intense | strong | vigorous",
-		us: "intense",
+		us: "strong",
 		type: "a",
-		mean: "mạnh"
+		mean: "mạnh, dữ dội"
 	},
 	{
 		words: "sense | feel",
@@ -68,7 +84,7 @@ let SynonymData = [
 		mean: "tập trung"
 	},
 	{
-		words: "supply | offer | provide",
+		words: "supply | offer | provide | give",
 		us: "provide",
 		type: "v",
 		mean: "cung cấp"
@@ -86,10 +102,10 @@ let SynonymData = [
 		mean: "cố ý"
 	},
 	{
-		words: "anonymous /əˈnɑːnɪməs/ | unnamed | nameless /ˈneɪmləs/",
+		words: "anonymous | unnamed | nameless",
 		us: "anonymous",
 		type: "a",
-		mean: "vô danh"
+		mean: "vô danh, ẩn danh"
 	},
 	{
 		words: "reserve | book",
@@ -98,8 +114,8 @@ let SynonymData = [
 		mean: "đặt trước"
 	},
 	{
-		words: "commodity | merchandise | stock | ware | influx | goods",
-		us: "merchandise",
+		words: "commodity | merchandise | stock | goods",
+		us: "goods",
 		type: "n",
 		mean: "hàng hóa"
 	},
@@ -107,10 +123,10 @@ let SynonymData = [
 		words: "downturn | decline",
 		us: "decline",
 		type: "n",
-		mean: "sự suy thoái"
+		mean: "sự suy thoái, sụt giảm"
 	},
 	{
-		words: "intricate | complicated | perplexing",
+		words: "intricate | complicated",
 		us: "complicated",
 		type: "a",
 		mean: "phức tạp"
@@ -122,10 +138,10 @@ let SynonymData = [
 		mean: "rộng rãi"
 	},
 	{
-		words: "vision | look | outlook | contemplation | regard",
+		words: "vision | look | outlook | regard",
 		us: "outlook",
 		type: "n",
-		mean: "sự nhìn, góc nhìn"
+		mean: "góc nhìn, triển vọng"
 	},
 	{
 		words: "appeal | attraction | attractiveness",
@@ -140,13 +156,13 @@ let SynonymData = [
 		mean: "phân loại"
 	},
 	{
-		words: "important /ɪmˈpɔːrtnt/ | crucial /ˈkruːʃl/ | significant /sɪɡˈnɪfɪkənt/ | be instrumental in | considerable",
+		words: "important | crucial | significant | vital | essential | considerable",
 		us: "important",
 		type: "a",
-		mean: "quan trọng"
+		mean: "quan trọng, thiết yếu"
 	},
 	{
-		words: "obtain /əbˈteɪn/ | acquire /əˈkwaɪər/ | have | get /ɡet/",
+		words: "obtain | acquire | have | get",
 		us: "get",
 		type: "v",
 		mean: "đạt được, lấy được"
@@ -155,25 +171,25 @@ let SynonymData = [
 		words: "deliberation | consideration",
 		us: "consideration",
 		type: "n",
-		mean: "sự cân nhắc, sự đắn đo, thận trọng"
+		mean: "sự cân nhắc"
 	},
 	{
-		words: "discrepancy /dɪˈskrepənsi/ | difference",
+		words: "discrepancy | difference",
 		us: "difference",
 		type: "n",
-		mean: "khác nhau"
+		mean: "sự khác nhau"
 	},
 	{
-		words: "conduct /kənˈdʌkt/ | carry out | perform /pərˈfɔːrm/ | do",
+		words: "conduct | carry out | perform | do",
 		us: "do",
 		type: "v",
 		mean: "thực hiện"
 	},
 	{
-		words: "refer /rɪˈfɜːr/ | consult /kənˈsʌlt/ | check with",
+		words: "refer | consult | check with",
 		us: "check with",
 		type: "v",
-		mean: "tham khảo, tư vấn"
+		mean: "tham khảo, hỏi ý kiến"
 	},
 	{
 		words: "eastern | western | southern | northern",
@@ -188,70 +204,70 @@ let SynonymData = [
 		mean: "đông nam - tây nam - đông bắc - tây bắc"
 	},
 	{
-		words: "strengthen /ˈstreŋkθn/ | boost /buːst/ | enhance /ɪnˈhæns/",
+		words: "strengthen | boost | enhance | improve",
 		us: "boost",
 		type: "v",
-		mean: "gia cố, tăng cường"
+		mean: "tăng cường, cải thiện"
 	},
 	{
-		words: "good | great | fine | favorable /ˈfeɪvərəbl/ | fair /fer/",
+		words: "good | great | fine | favorable | fair",
 		us: "great",
 		type: "a",
 		mean: "tốt, tuyệt"
 	},
 	{
-		words: "car | automobile /ˈɔːtəməbiːl/ | motorcar",
+		words: "car | automobile",
 		us: "car",
 		type: "n",
 		mean: "ô tô"
 	},
 	{
-		words: "many | multiple | numerous /ˈnuːmərəs/ | a lot of",
+		words: "many | multiple | numerous | a lot of",
 		us: "a lot of",
 		type: "a",
 		mean: "nhiều"
 	},
 	{
-		words: "evil /ˈiːvl/ | wicked /ˈwɪkɪd/ | cruel /ˈkruːəl/ | mean",
-		us: "cruel",
+		words: "evil | wicked | cruel | mean",
+		us: "mean",
 		type: "a",
-		mean: "độc ác"
+		mean: "độc ác, xấu tính"
 	},
 	{
-		words: "appropriate /əˈprəʊpriət/ | suitable | right",
-		us: "appropriate",
+		words: "appropriate | suitable | right | fit",
+		us: "right",
 		type: "a",
-		mean: "thích hợp"
+		mean: "thích hợp, phù hợp"
 	},
 	{
-		words: "problem /ˈprɑːbləm/ | issue /ˈɪʃuː/ | matter /ˈmætər/",
+		words: "problem | issue | matter",
 		us: "issue",
 		type: "n",
 		mean: "vấn đề"
 	},
 	{
-		words: "exciting /ɪkˈsaɪtɪŋ/ | dramatic /drəˈmætɪk/ | heady /ˈhedi/ | thrilling /ˈθrɪlɪŋ/ | exhilarating /ɪɡˈzɪləreɪtɪŋ/",
+		words: "exciting | dramatic | thrilling",
 		us: "exciting",
 		type: "a",
 		mean: "phấn khởi, thú vị"
 	},
 	{
-		words: "adjust /əˈdʒʌst/ | regulate /ˈreɡjuleɪt/",
+		words: "adjust | regulate",
 		us: "adjust",
 		type: "v",
 		mean: "điều chỉnh"
 	},
 	{
-		words: "solve /sɑːlv/ | resolve /rɪˈzɑːlv/ | tackle /ˈtækl/ | fix /fɪks/",
+		words: "solve | resolve | tackle | fix",
 		us: "fix",
 		type: "v",
-		mean: "giải quyết, gỡ rối"
+		mean: "giải quyết"
 	},
 	{
 		words: "overweight | obese",
 		us: "overweight",
 		type: "a",
-		mean: "béo phì"
+		mean: "thừa cân, béo phì"
 	},
 	{
 		words: "increasingly | more and more",
@@ -263,7 +279,7 @@ let SynonymData = [
 		words: "raw | uncooked",
 		us: "raw",
 		type: "a",
-		mean: "thô, chưa chế biến"
+		mean: "thô, chưa nấu chín"
 	},
 	{
 		words: "clothes | clothing | apparel | garment | outfit",
@@ -272,55 +288,55 @@ let SynonymData = [
 		mean: "quần áo, trang phục"
 	},
 	{
-		words: "quite /kwaɪt/ | pretty | fairly /ˈferli/ | a bit of | rather",
+		words: "quite | pretty | fairly | a bit of | rather",
 		us: "pretty",
 		type: "adv",
-		mean: "khá (not very) (+ nouns, adj, adv)"
+		mean: "khá"
 	},
 	{
-		words: "abroad (adv) | overseas (a)",
+		words: "abroad | overseas",
 		us: "overseas",
 		type: "adv,a",
 		mean: "ở nước ngoài"
 	},
 	{
-		words: "teenager | youth /juːθ/ | teen",
+		words: "teenager | youth | teen",
 		us: "teenager",
 		type: "n",
 		mean: "thanh thiếu niên"
 	},
 	{
-		words: "responsibility /rɪˌspɑːnsəˈbɪləti/ | obligation",
+		words: "responsibility | obligation",
 		us: "responsibility",
 		type: "n",
-		mean: "(sự chịu) trách nhiệm"
+		mean: "trách nhiệm"
 	},
 	{
-		words: "ignore | put aside | neglect /nɪˈɡlekt/",
+		words: "ignore | put aside | neglect | overlook",
 		us: "ignore",
 		type: "v",
-		mean: "bỏ qua"
+		mean: "bỏ qua, lờ đi"
 	},
 	{
-		words: "recommend /rekəˈmend/ | suggest /səɡˈdʒest/",
-		us: "recommend",
+		words: "recommend | suggest | propose",
+		us: "suggest",
 		type: "v",
 		mean: "gợi ý, đề xuất"
 	},
 	{
-		words: "appraise /əˈpreɪz/ | judge /dʒʌdʒ/ | appreciate /əˈpriːʃieɪt/ | evaluate",
+		words: "appraise | judge | evaluate",
 		us: "judge",
 		type: "v",
 		mean: "đánh giá"
 	},
 	{
-		words: "appearance | emergence /ɪˈmɜːrdʒəns/ | protrusion",
+		words: "appearance | emergence",
 		us: "appearance",
 		type: "n",
 		mean: "sự xuất hiện"
 	},
 	{
-		words: "disappear /dɪsəˈpɪr/ | vanish",
+		words: "disappear | vanish",
 		us: "disappear",
 		type: "v",
 		mean: "biến mất"
@@ -332,7 +348,7 @@ let SynonymData = [
 		mean: "loại bỏ"
 	},
 	{
-		words: "favorite (a,n) /ˈfeɪvərɪt/ | preference /ˈprefrəns/ | first choice",
+		words: "favorite | preference | first choice",
 		us: "favorite",
 		type: "n,a",
 		mean: "ưa thích"
@@ -344,19 +360,19 @@ let SynonymData = [
 		mean: "hiệu trưởng"
 	},
 	{
-		words: "wholesome | healthy | salubrious",
+		words: "wholesome | healthy",
 		us: "healthy",
 		type: "a",
 		mean: "lành mạnh"
 	},
 	{
-		words: "personnel /ˌpɜːrsəˈnel/ | staff /stæf/ | employees",
+		words: "personnel | staff | employees",
 		us: "staff",
 		type: "n",
 		mean: "nhân viên"
 	},
 	{
-		words: "disease /dɪˈziːz/ | illness /ˈɪlnəs/ | sickness",
+		words: "disease | illness | sickness",
 		us: "illness",
 		type: "n",
 		mean: "bệnh"
@@ -365,13 +381,13 @@ let SynonymData = [
 		words: "expert | specialist",
 		us: "expert",
 		type: "n",
-		mean: "nhà chuyên gia (môn)"
+		mean: "chuyên gia"
 	},
 	{
-		words: "obvious | apparent | clear",
-		us: "obvious",
+		words: "obvious | apparent | clear | vivid",
+		us: "clear",
 		type: "a",
-		mean: "rõ ràng"
+		mean: "rõ ràng, sống động"
 	},
 	{
 		words: "portion | serving",
@@ -380,28 +396,28 @@ let SynonymData = [
 		mean: "phần, khẩu phần"
 	},
 	{
-		words: "common /ˈkɑːmən/ | universal /juːnɪˈvɜːrsl/ | ubiquitous /juːˈbɪkwɪtəs/ | prevalent /ˈprevələnt/",
+		words: "common | universal | prevalent",
 		us: "common",
 		type: "a",
-		mean: "phổ biến, toàn thể"
+		mean: "phổ biến"
 	},
 	{
-		words: "abundant /əˈbʌndənt/ | ample /ˈæmpl/ | plentiful /ˈplentɪfl/ | plenty of",
+		words: "abundant | ample | plentiful | plenty of",
 		us: "plenty of",
 		type: "a",
-		mean: "dồi dào"
+		mean: "dồi dào, nhiều"
 	},
 	{
-		words: "happy | joyful | cheerful | content (n. nội dung)",
+		words: "happy | joyful | cheerful",
 		us: "happy",
 		type: "a",
-		mean: "hạnh phúc"
+		mean: "vui vẻ, hạnh phúc"
 	},
 	{
-		words: "sad | unhappy | sorrowful | dejected",
+		words: "sad | unhappy | sorrowful",
 		us: "sad",
 		type: "a",
-		mean: "buồn, chán"
+		mean: "buồn"
 	},
 	{
 		words: "tiny | petite | small | little",
@@ -410,7 +426,7 @@ let SynonymData = [
 		mean: "bé, nhỏ"
 	},
 	{
-		words: "quick | speedy | rapid | fast (adv)",
+		words: "quick | speedy | rapid | fast",
 		us: "fast",
 		type: "a",
 		mean: "nhanh"
@@ -419,7 +435,7 @@ let SynonymData = [
 		words: "slow | sluggish | leisurely | unhurried",
 		us: "slow",
 		type: "a",
-		mean: "chậm rãi"
+		mean: "chậm"
 	},
 	{
 		words: "smart | intelligent | clever | bright",
@@ -429,150 +445,150 @@ let SynonymData = [
 	},
 	{
 		words: "dumb | stupid | foolish | ignorant",
-		us: "dumb",
+		us: "stupid",
 		type: "a",
-		mean: "khờ, đần, dốt, vô học"
+		mean: "ngốc nghếch, thiếu hiểu biết"
 	},
 	{
-		words: "rich | wealthy | affluent | prosperous (thịnh vượng)",
+		words: "rich | wealthy | affluent | prosperous",
 		us: "rich",
 		type: "a",
-		mean: "giàu có, phong phú"
+		mean: "giàu có"
 	},
 	{
-		words: "poor | needy | destitute | impoverished | broke",
+		words: "poor | needy | broke",
 		us: "poor",
 		type: "a",
-		mean: "nghèo nàn"
+		mean: "nghèo"
 	},
 	{
-		words: "beautiful | gorgeous | stunning (kinh ngạc, tuyệt vời) | attractive | tempting | pretty",
+		words: "beautiful | gorgeous | stunning | attractive | pretty",
 		us: "pretty",
 		type: "a",
 		mean: "xinh đẹp"
 	},
 	{
-		words: "friend | buddy (thân) | pal",
+		words: "friend | buddy | pal",
 		us: "buddy",
 		type: "n",
 		mean: "bạn bè"
 	},
 	{
-		words: "vivid /ˈvɪvɪd/ | vibrant /ˈvaɪbrənt/ | lively /ˈlaɪvli/",
+		words: "vivid | vibrant | lively",
 		us: "lively",
 		type: "a",
-		mean: "sống (sôi) động"
+		mean: "sống động, sôi nổi"
 	},
 	{
-		words: "various /ˈveriəs/ | different /ˈdɪfrənt/ | several /ˈsevrəl/ | discrepant",
+		words: "various | different | several",
 		us: "different",
 		type: "a",
 		mean: "khác nhau"
 	},
 	{
-		words: "pursue /pərˈsuː/ | woo /wuː/ | chase",
-		us: "pursue",
+		words: "pursue | chase",
+		us: "chase",
 		type: "v",
 		mean: "theo đuổi"
 	},
 	{
-		words: "major /ˈmeɪdʒər/ | main /meɪn/ | primary /ˈpraɪmeri/ | significant /sɪɡˈnɪfɪkənt/",
-		us: "major|main",
+		words: "major | main | primary | significant",
+		us: "main",
 		type: "a",
-		mean: "chính, chủ yếu, quan trọng"
+		mean: "chính, chủ yếu"
 	},
 	{
-		words: "find /faɪnd/ | seek /siːk/ | look for",
+		words: "find | seek | look for",
 		us: "look for",
 		type: "v",
 		mean: "tìm kiếm"
 	},
 	{
-		words: "accurate /ˈækjərət/ | precise /prɪˈsaɪs/ | exact /ɪɡˈzækt/",
+		words: "accurate | precise | exact | correct",
 		us: "exact",
 		type: "a",
-		mean: "chính xác"
+		mean: "chính xác, đúng"
 	},
 	{
-		words: "vague /veɪɡ/ | obscure /əbˈskjʊr/ | hazy /ˈheɪzi/ | unclear",
-		us: "vague",
+		words: "vague | hazy | unclear",
+		us: "unclear",
 		type: "a",
 		mean: "không rõ ràng, mơ hồ"
 	},
 	{
-		words: "top /tɑːp/ | peak /piːk/ | summit /ˈsʌmɪt/",
+		words: "top | peak | summit",
 		us: "top",
 		type: "n",
-		mean: "đỉnh, đạt đỉnh"
+		mean: "đỉnh"
 	},
 	{
-		words: "conservation /ˌkɑːnsərˈveɪʃn/ | preservation /ˌprezərˈveɪʃn/",
-		us: "conservation",
+		words: "conservation | preservation",
+		us: "preservation",
 		type: "n",
 		mean: "sự bảo tồn"
 	},
 	{
-		words: "competitor /kəmˈpetɪtər/ | rival /ˈraɪvl/ | opponent /əˈpəʊnənt/",
+		words: "competitor | rival | opponent",
 		us: "competitor",
 		type: "n",
 		mean: "đối thủ"
 	},
 	{
-		words: "blame /bleɪm/ | condemn /kənˈdem/",
+		words: "blame | condemn",
 		us: "blame",
 		type: "v",
 		mean: "đổ lỗi"
 	},
 	{
-		words: "opinion /əˈpɪnjən/ | perspective /pərˈspektɪv/ | standpoint /ˈstændpɔɪnt/ | view (= scenery)",
+		words: "opinion | perspective | standpoint | view",
 		us: "opinion",
 		type: "n",
-		mean: "quan điểm"
+		mean: "quan điểm, góc nhìn"
 	},
 	{
-		words: "fame /feɪm/ | prestige /preˈstiːʒ/ | reputation /ˌrepjuˈteɪʃn/",
+		words: "fame | prestige | reputation",
 		us: "reputation",
 		type: "n",
 		mean: "danh tiếng"
 	},
 	{
-		words: "build /bɪld/ | erect /ɪˈrekt/ | establish /ɪˈstæblɪʃ/",
+		words: "build | erect | establish",
 		us: "build",
 		type: "v",
 		mean: "xây dựng"
 	},
 	{
-		words: "big | massive | colossal /kəˈlɑːsl/ | tremendous /trəˈmendəs/ | huge",
-		us: "huge",
+		words: "big | large | massive | huge",
+		us: "big",
 		type: "a",
 		mean: "to lớn"
 	},
 	{
-		words: "forever (adv) /fərˈevər/ | perpetual (a) /pərˈpetʃuəl/ | immutable (a) /ɪˈmjuːtəbl/",
+		words: "forever | perpetual",
 		us: "forever",
 		type: "adv,a",
 		mean: "mãi mãi"
 	},
 	{
-		words: "irritate /ˈɪrɪteɪt/ | annoy /əˈnɔɪ/ | upset /ʌpˈset/",
+		words: "irritate | annoy | upset",
 		us: "annoy",
 		type: "v",
 		mean: "làm phiền, làm khó chịu"
 	},
 	{
-		words: "ever since | since then | since that time",
+		words: "ever since | since then",
 		us: "ever since",
 		type: "adv",
 		mean: "từ đó trở đi"
 	},
 	{
-		words: "definitely /ˈdefɪnətli/ | certainly /ˈsɜːrtnli/ | surely /ˈʃʊrli/ | inevitably /ɪnˈevɪtəbli/",
+		words: "definitely | certainly | surely",
 		us: "definitely",
 		type: "adv",
 		mean: "chắc chắn"
 	},
 	{
-		words: "outgoing (a) /ˌaʊtˈɡoʊɪŋ/ | extrovert (n) /ˈekstrəvɜːrt/",
+		words: "outgoing | extrovert",
 		us: "outgoing",
 		type: "a,n",
 		mean: "hướng ngoại"
@@ -597,95 +613,416 @@ let SynonymData = [
 	},
 	{
 		words: "appointment | engagement | meeting",
-		us: "appointment",
+		us: "meeting",
 		type: "n",
-		mean: "cuộc hẹn, cuộc gặp gỡ"
+		mean: "cuộc hẹn, cuộc gặp"
 	},
 	{
-		words: "service | assistance /əˈsɪst/ | support | ministration | aid | help /help/",
+		words: "service | assistance | support | aid | help",
 		us: "help",
 		type: "n,v",
-		mean: "sự giúp đỡ, hỗ trợ, phục vụ"
+		mean: "sự giúp đỡ, hỗ trợ"
 	},
 	{
-		words: "purchase /ˈpɜːrtʃəs/ | buy /baɪ/",
+		words: "purchase | buy",
 		us: "buy",
 		type: "v",
-		mean: "mua, sắm"
+		mean: "mua"
 	},
 	{
-		words: "choose /tʃuːz/ | pick /pɪk/",
+		words: "choose | pick | select",
 		us: "pick",
 		type: "v",
 		mean: "chọn lựa"
 	},
 	{
-		words: "repair /rɪˈper/ | mend | fix /fɪks/",
+		words: "repair | mend | fix",
 		us: "fix",
 		type: "v",
 		mean: "sửa chữa"
 	},
 	{
-		words: "keep /kiːp/ | retain /rɪˈteɪn/ | hold on to",
+		words: "keep | retain | hold on to",
 		us: "keep",
 		type: "v",
 		mean: "giữ lại, duy trì"
 	},
 	{
-		words: "leave /liːv/ | depart /dɪˈpɑːrt/ | take off",
+		words: "leave | depart | take off",
 		us: "leave",
 		type: "v",
 		mean: "rời đi, khởi hành"
 	},
 	{
-		words: "show /ʃoʊ/ | demonstrate /ˈdemənstreɪt/",
+		words: "show | display | demonstrate",
 		us: "show",
 		type: "v",
-		mean: "cho thấy, chứng minh"
+		mean: "cho thấy, trưng bày"
 	},
 	{
-		words: "tell /tel/ | inform /ɪnˈfɔːrm/ | let someone know",
+		words: "tell | inform | let someone know",
 		us: "tell",
 		type: "v",
 		mean: "nói cho biết, thông báo"
 	},
 	{
-		words: "job /dʒɑːb/ | occupation /ˌɑːkjəˈpeɪʃn/ | work",
+		words: "job | occupation | work",
 		us: "job",
 		type: "n",
 		mean: "công việc, nghề nghiệp"
 	},
 	{
-		words: "kid /kɪd/ | child /tʃaɪld/",
+		words: "kid | child",
 		us: "kid",
 		type: "n",
 		mean: "đứa trẻ, trẻ em"
 	},
 	{
-		words: "option /ˈɑːpʃn/ | choice /tʃɔɪs/",
-		us: "option",
+		words: "option | choice",
+		us: "choice",
 		type: "n",
 		mean: "sự lựa chọn"
 	},
 	{
-		words: "mistake /mɪˈsteɪk/ | error /ˈerər/ | screw-up",
+		words: "mistake | error",
 		us: "mistake",
 		type: "n",
 		mean: "lỗi lầm, sai sót"
 	},
 	{
-		words: "weird /wɪrd/ | strange /streɪndʒ/ | odd",
+		words: "weird | strange | odd",
 		us: "weird",
 		type: "a",
 		mean: "kỳ lạ, khác thường"
 	},
 	{
-		words: "tired /ˈtaɪərd/ | exhausted /ɪɡˈzɔːstɪd/ | beat",
+		words: "tired | exhausted | beat",
 		us: "tired",
 		type: "a",
 		mean: "mệt mỏi, kiệt sức"
+	},
+	// Bổ sung từ ảnh
+	{
+		words: "begin | start",
+		us: "start",
+		type: "v",
+		mean: "bắt đầu"
+	},
+	{
+		words: "brave | courageous | bold",
+		us: "brave",
+		type: "a",
+		mean: "dũng cảm"
+	},
+	{
+		words: "easy | simple",
+		us: "easy",
+		type: "a",
+		mean: "dễ dàng, đơn giản"
+	},
+	{
+		words: "calm | peaceful",
+		us: "calm",
+		type: "a",
+		mean: "bình tĩnh, yên bình"
+	},
+	{
+		words: "true | real",
+		us: "real",
+		type: "a",
+		mean: "thật, đúng sự thật"
+	},
+	{
+		words: "wrong | incorrect",
+		us: "wrong",
+		type: "a",
+		mean: "sai"
+	},
+	{
+		words: "end | finish | complete",
+		us: "finish",
+		type: "v",
+		mean: "kết thúc, hoàn thành"
+	},
+	{
+		words: "famous | well-known | popular",
+		us: "famous",
+		type: "a",
+		mean: "nổi tiếng"
+	},
+	{
+		words: "sick | ill",
+		us: "sick",
+		type: "a",
+		mean: "ốm, bệnh"
+	},
+	{
+		words: "ancient | old",
+		us: "old",
+		type: "a",
+		mean: "cổ xưa, cũ"
+	},
+	{
+		words: "bright | shining",
+		us: "bright",
+		type: "a",
+		mean: "sáng, rực rỡ"
+	},
+	{
+		words: "silent | quiet",
+		us: "quiet",
+		type: "a",
+		mean: "yên tĩnh, im lặng"
+	},
+	{
+		words: "think | consider",
+		us: "think",
+		type: "v",
+		mean: "nghĩ, cân nhắc"
+	},
+	{
+		words: "want | desire",
+		us: "want",
+		type: "v",
+		mean: "muốn, mong muốn"
+	},
+	{
+		words: "try | attempt",
+		us: "try",
+		type: "v",
+		mean: "cố gắng, thử"
+	},
+	{
+		words: "live | reside",
+		us: "live",
+		type: "v",
+		mean: "sống, cư trú"
+	},
+	{
+		words: "die | pass away",
+		us: "die",
+		type: "v",
+		mean: "mất, qua đời"
+	},
+	{
+		words: "need | require | demand",
+		us: "need",
+		type: "v",
+		mean: "cần, yêu cầu"
+	},
+	{
+		words: "answer | reply",
+		us: "answer",
+		type: "v",
+		mean: "trả lời, hồi âm"
+	},
+	{
+		words: "meet | encounter",
+		us: "meet",
+		type: "v",
+		mean: "gặp, tình cờ gặp"
+	},
+	{
+		words: "enjoy | appreciate",
+		us: "enjoy",
+		type: "v",
+		mean: "thích, trân trọng"
+	},
+	{
+		words: "remember | recall",
+		us: "remember",
+		type: "v",
+		mean: "nhớ, gợi lại"
+	},
+	{
+		words: "obey | follow",
+		us: "follow",
+		type: "v",
+		mean: "tuân theo, làm theo"
+	},
+	{
+		words: "permit | allow",
+		us: "allow",
+		type: "v",
+		mean: "cho phép"
+	},
+	{
+		words: "reveal | disclose",
+		us: "reveal",
+		type: "v",
+		mean: "tiết lộ"
+	},
+	{
+		words: "expand | enlarge | increase",
+		us: "increase",
+		type: "v",
+		mean: "mở rộng, tăng lên"
+	},
+	{
+		words: "reduce | decrease",
+		us: "decrease",
+		type: "v",
+		mean: "giảm, cắt giảm"
+	},
+	{
+		words: "protect | defend",
+		us: "protect",
+		type: "v",
+		mean: "bảo vệ"
+	},
+	{
+		words: "quit | resign",
+		us: "quit",
+		type: "v",
+		mean: "nghỉ, từ chức"
+	},
+	{
+		words: "collect | gather",
+		us: "gather",
+		type: "v",
+		mean: "thu thập, gom lại"
+	},
+	{
+		words: "include | contain",
+		us: "include",
+		type: "v",
+		mean: "bao gồm, chứa đựng"
+	},
+	{
+		words: "explain | clarify",
+		us: "explain",
+		type: "v",
+		mean: "giải thích, làm rõ"
+	},
+	{
+		words: "predict | forecast",
+		us: "predict",
+		type: "v",
+		mean: "dự đoán"
+	},
+	{
+		words: "result | outcome",
+		us: "result",
+		type: "n",
+		mean: "kết quả"
+	},
+	{
+		words: "sincere | genuine",
+		us: "sincere",
+		type: "a",
+		mean: "chân thành, thật lòng"
+	},
+	{
+		words: "honest | frank | truthful",
+		us: "honest",
+		type: "a",
+		mean: "thành thật, thẳng thắn"
+	},
+	{
+		words: "active | energetic",
+		us: "active",
+		type: "a",
+		mean: "năng động, tràn đầy năng lượng"
+	},
+	{
+		words: "dull | boring",
+		us: "boring",
+		type: "a",
+		mean: "nhàm chán"
+	},
+	{
+		words: "generous | kind",
+		us: "kind",
+		type: "a",
+		mean: "tốt bụng, hào phóng"
+	},
+	{
+		words: "serious",
+		us: "serious",
+		type: "a",
+		mean: "nghiêm túc, nghiêm trọng"
+	},
+	{
+		words: "polite | courteous",
+		us: "polite",
+		type: "a",
+		mean: "lịch sự"
+	},
+	{
+		words: "rare | uncommon",
+		us: "rare",
+		type: "a",
+		mean: "hiếm"
+	},
+	{
+		words: "afraid | scared",
+		us: "scared",
+		type: "a",
+		mean: "sợ hãi"
+	},
+	{
+		words: "hide | conceal",
+		us: "hide",
+		type: "v",
+		mean: "giấu, che giấu"
+	},
+	{
+		words: "accept | receive",
+		us: "accept",
+		type: "v",
+		mean: "chấp nhận, nhận"
+	},
+	{
+		words: "discuss | debate",
+		us: "discuss",
+		type: "v",
+		mean: "thảo luận, tranh luận"
+	},
+	{
+		words: "rescue | save",
+		us: "save",
+		type: "v",
+		mean: "cứu"
+	},
+	{
+		words: "worry | be concerned",
+		us: "worry",
+		type: "v",
+		mean: "lo lắng"
+	},
+	{
+		words: "benefit | advantage",
+		us: "benefit",
+		type: "n",
+		mean: "lợi ích, thuận lợi"
+	},
+	{
+		words: "chance | opportunity",
+		us: "chance",
+		type: "n",
+		mean: "cơ hội"
+	},
+	{
+		words: "reliable | trustworthy",
+		us: "reliable",
+		type: "a",
+		mean: "đáng tin cậy"
+	},
+	{
+		words: "thank | appreciate",
+		us: "appreciate",
+		type: "v",
+		mean: "cảm ơn, cảm kích"
+	},
+	{
+		words: "creative | imaginative",
+		us: "creative",
+		type: "a",
+		mean: "sáng tạo, giàu trí tưởng tượng"
 	}
 ];
+
+
 function LookupWordKey(word) {
 	return String(word == null ? '' : word).toLowerCase()
 		.replace(/\/[^\/]*\//g, ' ')
@@ -694,6 +1031,7 @@ function LookupWordKey(word) {
 		.replace(/\s+/g, ' ')
 		.trim()
 }
+
 function LookupWordForms(word) {
 	const key = LookupWordKey(word)
 	if (!key) return []
@@ -705,11 +1043,13 @@ function LookupWordForms(word) {
 	}
 	return forms.filter(Boolean)
 }
+
 function IsSameLookupWord(a, b) {
 	const fa = LookupWordForms(a)
 	const fb = LookupWordForms(b)
 	return fa.some(e => fb.indexOf(e) >= 0)
 }
+
 function IsExisted(seq, word) {
 	const targets = LookupWordForms(word)
 	if (!targets.length) return false
@@ -718,14 +1058,17 @@ function IsExisted(seq, word) {
 		return forms.some(function (f) { return targets.indexOf(f) >= 0 })
 	})
 }
+
 function EscapeSynonymHtml(text) {
 	return String(text == null ? '' : text).replace(/[&<>"']/g, function (ch) {
 		return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
 	})
 }
+
 function StripSynonymIpa(text) {
 	return String(text == null ? '' : text).replace(/\/[^\/]*\//g, ' ').replace(/\s+/g, ' ').trim()
 }
+
 function UsFlagBadgeHtml() {
 	return '<span class="us-badge" title="Từ thông dụng ở Mỹ" aria-label="Từ thông dụng ở Mỹ">' +
 		'<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false">' +
@@ -743,11 +1086,13 @@ function UsFlagBadgeHtml() {
 		'<circle cx="2.65" cy="6.7" r=".38"/><circle cx="5.35" cy="6.7" r=".38"/>' +
 		'</g></svg></span>'
 }
+
 function UsWordsOf(item) {
 	const raw = item && item.us
 	if (Array.isArray(raw)) return raw.map(e => String(e == null ? '' : e).trim()).filter(Boolean)
 	return String(raw == null ? '' : raw).split('|').map(e => e.trim()).filter(Boolean)
 }
+
 function IsUsCommonWord(word) {
 	const lookup = LookupWordKey(word)
 	if (!lookup) return false
@@ -757,9 +1102,11 @@ function IsUsCommonWord(word) {
 	}
 	return false
 }
+
 function getWordUsBadge(word) {
 	return IsUsCommonWord(word) ? UsFlagBadgeHtml() : ''
 }
+
 function getWordSynonym(word) {
 	const lookup = LookupWordKey(word)
 	if (!lookup) return ''

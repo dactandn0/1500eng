@@ -431,9 +431,9 @@ function getWordRelation(word, index = AntonymIndex) {
 
 /**
  * Định dạng nội dung toast khi touch vào từ.
- * Ví dụ touch "full":
- * antonyms
- * empty / vacant / hollow
+ * Ví dụ touch "full" (nhãn "Antonyms" do toast thêm vào):
+ * empty, vacant, hollow
+ * đầy / đông <-> trống / rỗng
  */
 function formatAntonymToastText(word, index = AntonymIndex) {
     const results = getWordRelation(word, index);
@@ -443,18 +443,14 @@ function formatAntonymToastText(word, index = AntonymIndex) {
         .map(res => {
             const lines = [];
             if (res.antonyms && res.antonyms.length) {
-                lines.push('antonyms');
-                lines.push(res.antonyms.join(' / '));
-            }
-            if (res.synonyms && res.synonyms.length) {
-                lines.push('synonyms: ' + res.synonyms.join(' / '));
+                lines.push(res.antonyms.join(', '));
             }
             if (res.mean) {
-                lines.push('(' + res.mean + ')');
+                lines.push(res.mean);
             }
             return lines.join('\n');
         })
-        .join('\n---\n');
+        .join('\n\n');
 }
 
 /**

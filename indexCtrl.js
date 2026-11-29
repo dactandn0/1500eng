@@ -540,10 +540,13 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 			const wordSynonyms = (typeof getWordSynonym === 'function') ? getWordSynonym(lookup) : ''
 			const wordFamily = (typeof getWordFamily === 'function') ? getWordFamily(lookup) : ''
 			const wordSameSounds = (typeof getWordSameSound === 'function') ? getWordSameSound(lookup) : ''
-			const hintHtml = (wordFamily || wordSynonyms || wordSameSounds)
+			const wordAntonymText = (typeof formatAntonymToastText === 'function') ? formatAntonymToastText(lookup) : ''
+			const wordAntonyms = wordAntonymText ? escapeToastText(wordAntonymText).replace(/\n/g, '<br>') : ''
+			const hintHtml = (wordFamily || wordSynonyms || wordSameSounds || wordAntonyms)
 				? '<div class="toast-hints">' +
 				wordHintRow('Family', wordFamily) +
 				wordHintRow('Synonyms', wordSynonyms, true) +
+				wordHintRow('Antonyms', wordAntonyms, true) +
 				wordHintRow('Same sound', wordSameSounds) +
 				'</div>'
 				: ''

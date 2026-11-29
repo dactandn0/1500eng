@@ -46,4 +46,5 @@ const IMG_DATA = [
 	{ title: 'TG GS Raised', src: 'TG_GS_Raised.jpg' },
 	{ title: 'TG GS Sink', src: 'TG_GS_Sink.jpg' },
 	{ title: 'Shapes', src: 'Shapes.png' },
+	{ title: 'HoaCuc', src: 'HoaCuc.jpg' },
 ];

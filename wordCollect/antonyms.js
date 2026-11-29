@@ -5,6 +5,11 @@
 
 const AntonymData = [
     {
+        left: ['rich', 'wealthy', 'affluent'],
+        right: ['poor', 'impoverished', 'destitute'],
+        mean: 'giàu <-> nghèo'
+    },
+    {
         left: ['day', 'daytime'],
         right: ['night', 'nighttime'],
         mean: 'ban ngày <-> ban đêm'

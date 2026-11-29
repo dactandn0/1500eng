@@ -1774,10 +1774,6 @@ input:focus {
   box-shadow: 0 8px 22px rgba(72, 64, 42, 0.15);
 }
 
-.btnAudioPanel.opa:hover {
-  /*opacity: 1;*/
-}
-
 .btnAudioPanel > span {
   display: flex;
   flex-direction: column;

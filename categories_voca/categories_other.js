@@ -152,6 +152,8 @@ kApp_Categories = (typeof kVegetable !== 'undefined' ? kVegetable : [])
 	.concat(typeof kPersonality !== 'undefined' ? kPersonality : [])
 	.concat(typeof kClothAccessory !== 'undefined' ? kClothAccessory : [])
 	.concat(typeof kExpressions !== 'undefined' ? kExpressions : [])
+	.concat(typeof kHousing !== 'undefined' ? kHousing : [])
+	.concat(typeof kHousePart !== 'undefined' ? kHousePart : [])
 	.concat(kOther);
 
 function filterUniqueHighlights(raw) {

@@ -1,1022 +1,1037 @@
 /*
 Rà soát, lọc trùng, loại bỏ bớt các từ quá hàn lâm/hiếm dùng trong giao tiếp Mỹ hằng ngày
+casual  ->  từ bình dân, phổ biến nhất
 */
 
 var SYNONYMS = [{ title: "Synonyms", en: "" }];
 
 let SynonymData = [
 	{
+		words: "vulnerability | weakness | fragility | susceptibility",
+		casual: "Weakness",
+		type: "n",
+		mean: "điểm yếu, sự yếu đuối, lỗ hổng (dễ bị tổn thương)"
+	}
+	,
+	{
+		words: "approximately | about",
+		casual: "about",
+		type: "adv",
+		mean: "xấp xỉ"
+	}
+	,
+	{
 		words: "fortune | luck",
-		us: "luck",
+		casual: "luck",
 		type: "n",
 		mean: "vận may mắn"
 	},
 	{
 		words: "lucky | fortunate",
-		us: "lucky",
+		casual: "lucky",
 		type: "a",
 		mean: "may mắn"
 	},
 	{
 		words: "hazardous | perilous | dangerous",
-		us: "dangerous",
+		casual: "dangerous",
 		type: "a",
 		mean: "nguy hiểm"
 	},
 	{
 		words: "denial | refusal | rejection",
-		us: "rejection",
+		casual: "rejection",
 		type: "n",
 		mean: "sự từ chối"
 	},
 	{
 		words: "deny | refuse | decline",
-		us: "refuse",
+		casual: "refuse",
 		type: "v",
 		mean: "từ chối"
 	},
 	{
 		words: "description | depiction",
-		us: "description",
+		casual: "description",
 		type: "n",
 		mean: "miêu tả"
 	},
 	{
 		words: "suffering | distress",
-		us: "suffering",
+		casual: "suffering",
 		type: "n",
 		mean: "đau khổ"
 	},
 	{
 		words: "intense | strong | vigorous",
-		us: "strong",
+		casual: "strong",
 		type: "a",
 		mean: "mạnh, dữ dội"
 	},
 	{
 		words: "sense | feel",
-		us: "feel",
+		casual: "feel",
 		type: "n",
 		mean: "cảm giác"
 	},
 	{
 		words: "autumn | fall",
-		us: "fall",
+		casual: "fall",
 		type: "n",
 		mean: "mùa thu"
 	},
 	{
 		words: "good health | fitness",
-		us: "fitness",
+		casual: "fitness",
 		type: "n",
 		mean: "sức khỏe tốt"
 	},
 	{
 		words: "convenient | comfortable | advantageous | available | comfy | practical",
-		us: "convenient",
+		casual: "convenient",
 		type: "a",
 		mean: "tiện lợi"
 	},
 	{
 		words: "focus | concentrate",
-		us: "focus",
+		casual: "focus",
 		type: "v",
 		mean: "tập trung"
 	},
 	{
 		words: "supply | offer | provide | give",
-		us: "provide",
+		casual: "provide",
 		type: "v",
 		mean: "cung cấp"
 	},
 	{
 		words: "cost | expense",
-		us: "cost",
+		casual: "cost",
 		type: "n",
 		mean: "chi phí"
 	},
 	{
 		words: "deliberately | on purpose",
-		us: "on purpose",
+		casual: "on purpose",
 		type: "adv",
 		mean: "cố ý"
 	},
 	{
 		words: "anonymous | unnamed | nameless",
-		us: "anonymous",
+		casual: "anonymous",
 		type: "a",
 		mean: "vô danh, ẩn danh"
 	},
 	{
 		words: "reserve | book",
-		us: "book",
+		casual: "book",
 		type: "v",
 		mean: "đặt trước"
 	},
 	{
 		words: "commodity | merchandise | stock | goods",
-		us: "goods",
+		casual: "goods",
 		type: "n",
 		mean: "hàng hóa"
 	},
 	{
 		words: "downturn | decline",
-		us: "decline",
+		casual: "decline",
 		type: "n",
 		mean: "sự suy thoái, sụt giảm"
 	},
 	{
 		words: "intricate | complicated",
-		us: "complicated",
+		casual: "complicated",
 		type: "a",
 		mean: "phức tạp"
 	},
 	{
 		words: "wide | broad | large | extensive | vast",
-		us: "wide",
+		casual: "wide",
 		type: "a",
 		mean: "rộng rãi"
 	},
 	{
 		words: "vision | look | outlook | regard",
-		us: "outlook",
+		casual: "outlook",
 		type: "n",
 		mean: "góc nhìn, triển vọng"
 	},
 	{
 		words: "appeal | attraction | attractiveness",
-		us: "appeal",
+		casual: "appeal",
 		type: "n",
 		mean: "sự hấp dẫn"
 	},
 	{
 		words: "classify | digest | distribute | sort",
-		us: "sort",
+		casual: "sort",
 		type: "v",
 		mean: "phân loại"
 	},
 	{
 		words: "important | crucial | significant | vital | essential | considerable",
-		us: "important",
+		casual: "important",
 		type: "a",
 		mean: "quan trọng, thiết yếu"
 	},
 	{
 		words: "obtain | acquire | have | get",
-		us: "get",
+		casual: "get",
 		type: "v",
 		mean: "đạt được, lấy được"
 	},
 	{
 		words: "deliberation | consideration",
-		us: "consideration",
+		casual: "consideration",
 		type: "n",
 		mean: "sự cân nhắc"
 	},
 	{
 		words: "discrepancy | difference",
-		us: "difference",
+		casual: "difference",
 		type: "n",
 		mean: "sự khác nhau"
 	},
 	{
 		words: "conduct | carry out | perform | do",
-		us: "do",
+		casual: "do",
 		type: "v",
 		mean: "thực hiện"
 	},
 	{
 		words: "refer | consult | check with",
-		us: "check with",
+		casual: "check with",
 		type: "v",
 		mean: "tham khảo, hỏi ý kiến"
 	},
 	{
 		words: "eastern | western | southern | northern",
-		us: "eastern",
+		casual: "eastern",
 		type: "a,adv,n",
 		mean: "đông tây nam bắc"
 	},
 	{
 		words: "southeast | southwest | northeast | northwest",
-		us: "southeast",
+		casual: "southeast",
 		type: "a",
 		mean: "đông nam - tây nam - đông bắc - tây bắc"
 	},
 	{
 		words: "strengthen | boost | enhance | improve",
-		us: "boost",
+		casual: "boost",
 		type: "v",
 		mean: "tăng cường, cải thiện"
 	},
 	{
 		words: "good | great | fine | favorable | fair",
-		us: "great",
+		casual: "great",
 		type: "a",
 		mean: "tốt, tuyệt"
 	},
 	{
 		words: "car | automobile",
-		us: "car",
+		casual: "car",
 		type: "n",
 		mean: "ô tô"
 	},
 	{
 		words: "many | multiple | numerous | a lot of",
-		us: "a lot of",
+		casual: "a lot of",
 		type: "a",
 		mean: "nhiều"
 	},
 	{
 		words: "evil | wicked | cruel | mean",
-		us: "mean",
+		casual: "mean",
 		type: "a",
 		mean: "độc ác, xấu tính"
 	},
 	{
 		words: "appropriate | suitable | right | fit",
-		us: "right",
+		casual: "right",
 		type: "a",
 		mean: "thích hợp, phù hợp"
 	},
 	{
 		words: "problem | issue | matter",
-		us: "issue",
+		casual: "issue",
 		type: "n",
 		mean: "vấn đề"
 	},
 	{
 		words: "exciting | dramatic | thrilling",
-		us: "exciting",
+		casual: "exciting",
 		type: "a",
 		mean: "phấn khởi, thú vị"
 	},
 	{
 		words: "adjust | regulate",
-		us: "adjust",
+		casual: "adjust",
 		type: "v",
 		mean: "điều chỉnh"
 	},
 	{
 		words: "solve | resolve | tackle | fix",
-		us: "fix",
+		casual: "fix",
 		type: "v",
 		mean: "giải quyết"
 	},
 	{
 		words: "overweight | obese",
-		us: "overweight",
+		casual: "overweight",
 		type: "a",
 		mean: "thừa cân, béo phì"
 	},
 	{
 		words: "increasingly | more and more",
-		us: "more and more",
+		casual: "more and more",
 		type: "adv",
 		mean: "ngày càng tăng"
 	},
 	{
 		words: "raw | uncooked",
-		us: "raw",
+		casual: "raw",
 		type: "a",
 		mean: "thô, chưa nấu chín"
 	},
 	{
 		words: "clothes | clothing | apparel | garment | outfit",
-		us: "clothes",
+		casual: "clothes",
 		type: "n",
 		mean: "quần áo, trang phục"
 	},
 	{
 		words: "quite | pretty | fairly | a bit of | rather",
-		us: "pretty",
+		casual: "pretty",
 		type: "adv",
 		mean: "khá"
 	},
 	{
 		words: "abroad | overseas",
-		us: "overseas",
+		casual: "overseas",
 		type: "adv,a",
 		mean: "ở nước ngoài"
 	},
 	{
 		words: "teenager | youth | teen",
-		us: "teenager",
+		casual: "teenager",
 		type: "n",
 		mean: "thanh thiếu niên"
 	},
 	{
 		words: "responsibility | obligation",
-		us: "responsibility",
+		casual: "responsibility",
 		type: "n",
 		mean: "trách nhiệm"
 	},
 	{
 		words: "ignore | put aside | neglect | overlook",
-		us: "ignore",
+		casual: "ignore",
 		type: "v",
 		mean: "bỏ qua, lờ đi"
 	},
 	{
 		words: "recommend | suggest | propose",
-		us: "suggest",
+		casual: "suggest",
 		type: "v",
 		mean: "gợi ý, đề xuất"
 	},
 	{
 		words: "appraise | judge | evaluate",
-		us: "judge",
+		casual: "judge",
 		type: "v",
 		mean: "đánh giá"
 	},
 	{
 		words: "appearance | emergence",
-		us: "appearance",
+		casual: "appearance",
 		type: "n",
 		mean: "sự xuất hiện"
 	},
 	{
 		words: "disappear | vanish",
-		us: "disappear",
+		casual: "disappear",
 		type: "v",
 		mean: "biến mất"
 	},
 	{
 		words: "get rid of | eliminate",
-		us: "get rid of",
+		casual: "get rid of",
 		type: "v",
 		mean: "loại bỏ"
 	},
 	{
 		words: "favorite | preference | first choice",
-		us: "favorite",
+		casual: "favorite",
 		type: "n,a",
 		mean: "ưa thích"
 	},
 	{
 		words: "principal | headmaster",
-		us: "principal",
+		casual: "principal",
 		type: "n",
 		mean: "hiệu trưởng"
 	},
 	{
 		words: "wholesome | healthy",
-		us: "healthy",
+		casual: "healthy",
 		type: "a",
 		mean: "lành mạnh"
 	},
 	{
 		words: "personnel | staff | employees",
-		us: "staff",
+		casual: "staff",
 		type: "n",
 		mean: "nhân viên"
 	},
 	{
 		words: "disease | illness | sickness",
-		us: "illness",
+		casual: "illness",
 		type: "n",
 		mean: "bệnh"
 	},
 	{
 		words: "expert | specialist",
-		us: "expert",
+		casual: "expert",
 		type: "n",
 		mean: "chuyên gia"
 	},
 	{
 		words: "obvious | apparent | clear | vivid",
-		us: "clear",
+		casual: "clear",
 		type: "a",
 		mean: "rõ ràng, sống động"
 	},
 	{
 		words: "portion | serving",
-		us: "portion",
+		casual: "portion",
 		type: "n",
 		mean: "phần, khẩu phần"
 	},
 	{
 		words: "common | universal | prevalent",
-		us: "common",
+		casual: "common",
 		type: "a",
 		mean: "phổ biến"
 	},
 	{
 		words: "abundant | ample | plentiful | plenty of",
-		us: "plenty of",
+		casual: "plenty of",
 		type: "a",
 		mean: "dồi dào, nhiều"
 	},
 	{
 		words: "happy | joyful | cheerful",
-		us: "happy",
+		casual: "happy",
 		type: "a",
 		mean: "vui vẻ, hạnh phúc"
 	},
 	{
 		words: "sad | unhappy | sorrowful",
-		us: "sad",
+		casual: "sad",
 		type: "a",
 		mean: "buồn"
 	},
 	{
 		words: "tiny | petite | small | little",
-		us: "small",
+		casual: "small",
 		type: "a",
 		mean: "bé, nhỏ"
 	},
 	{
 		words: "quick | speedy | rapid | fast",
-		us: "fast",
+		casual: "fast",
 		type: "a",
 		mean: "nhanh"
 	},
 	{
 		words: "slow | sluggish | leisurely | unhurried",
-		us: "slow",
+		casual: "slow",
 		type: "a",
 		mean: "chậm"
 	},
 	{
 		words: "smart | intelligent | clever | bright",
-		us: "smart",
+		casual: "smart",
 		type: "a",
 		mean: "thông minh"
 	},
 	{
 		words: "dumb | stupid | foolish | ignorant",
-		us: "stupid",
+		casual: "stupid",
 		type: "a",
 		mean: "ngốc nghếch, thiếu hiểu biết"
 	},
 	{
 		words: "rich | wealthy | affluent | prosperous",
-		us: "rich",
+		casual: "rich",
 		type: "a",
 		mean: "giàu có"
 	},
 	{
 		words: "poor | needy | broke",
-		us: "poor",
+		casual: "poor",
 		type: "a",
 		mean: "nghèo"
 	},
 	{
 		words: "beautiful | gorgeous | stunning | attractive | pretty",
-		us: "pretty",
+		casual: "pretty",
 		type: "a",
 		mean: "xinh đẹp"
 	},
 	{
 		words: "friend | buddy | pal",
-		us: "buddy",
+		casual: "buddy",
 		type: "n",
 		mean: "bạn bè"
 	},
 	{
 		words: "vivid | vibrant | lively",
-		us: "lively",
+		casual: "lively",
 		type: "a",
 		mean: "sống động, sôi nổi"
 	},
 	{
 		words: "various | different | several",
-		us: "different",
+		casual: "different",
 		type: "a",
 		mean: "khác nhau"
 	},
 	{
 		words: "pursue | chase",
-		us: "chase",
+		casual: "chase",
 		type: "v",
 		mean: "theo đuổi"
 	},
 	{
 		words: "major | main | primary | significant",
-		us: "main",
+		casual: "main",
 		type: "a",
 		mean: "chính, chủ yếu"
 	},
 	{
 		words: "find | seek | look for",
-		us: "look for",
+		casual: "look for",
 		type: "v",
 		mean: "tìm kiếm"
 	},
 	{
 		words: "accurate | precise | exact | correct",
-		us: "exact",
+		casual: "exact",
 		type: "a",
 		mean: "chính xác, đúng"
 	},
 	{
 		words: "vague | hazy | unclear",
-		us: "unclear",
+		casual: "unclear",
 		type: "a",
 		mean: "không rõ ràng, mơ hồ"
 	},
 	{
 		words: "top | peak | summit",
-		us: "top",
+		casual: "top",
 		type: "n",
 		mean: "đỉnh"
 	},
 	{
 		words: "conservation | preservation",
-		us: "preservation",
+		casual: "preservation",
 		type: "n",
 		mean: "sự bảo tồn"
 	},
 	{
 		words: "competitor | rival | opponent",
-		us: "competitor",
+		casual: "competitor",
 		type: "n",
 		mean: "đối thủ"
 	},
 	{
 		words: "blame | condemn",
-		us: "blame",
+		casual: "blame",
 		type: "v",
 		mean: "đổ lỗi"
 	},
 	{
 		words: "opinion | perspective | standpoint | view",
-		us: "opinion",
+		casual: "opinion",
 		type: "n",
 		mean: "quan điểm, góc nhìn"
 	},
 	{
 		words: "fame | prestige | reputation",
-		us: "reputation",
+		casual: "reputation",
 		type: "n",
 		mean: "danh tiếng"
 	},
 	{
 		words: "build | erect | establish",
-		us: "build",
+		casual: "build",
 		type: "v",
 		mean: "xây dựng"
 	},
 	{
 		words: "big | large | massive | huge",
-		us: "big",
+		casual: "big",
 		type: "a",
 		mean: "to lớn"
 	},
 	{
 		words: "forever | perpetual",
-		us: "forever",
+		casual: "forever",
 		type: "adv,a",
 		mean: "mãi mãi"
 	},
 	{
 		words: "irritate | annoy | upset",
-		us: "annoy",
+		casual: "annoy",
 		type: "v",
 		mean: "làm phiền, làm khó chịu"
 	},
 	{
 		words: "ever since | since then",
-		us: "ever since",
+		casual: "ever since",
 		type: "adv",
 		mean: "từ đó trở đi"
 	},
 	{
 		words: "definitely | certainly | surely",
-		us: "definitely",
+		casual: "definitely",
 		type: "adv",
 		mean: "chắc chắn"
 	},
 	{
 		words: "outgoing | extrovert",
-		us: "outgoing",
+		casual: "outgoing",
 		type: "a,n",
 		mean: "hướng ngoại"
 	},
 	{
 		words: "precisely | exactly | accurately | correctly | strictly",
-		us: "exactly",
+		casual: "exactly",
 		type: "adv",
 		mean: "chính xác, đúng đắn"
 	},
 	{
 		words: "completely | totally | absolutely | utterly",
-		us: "totally",
+		casual: "totally",
 		type: "adv",
 		mean: "hoàn toàn, tuyệt đối"
 	},
 	{
 		words: "underneath | under | beneath | below | downstairs",
-		us: "under",
+		casual: "under",
 		type: "prep,adv",
 		mean: "ở dưới, bên dưới"
 	},
 	{
 		words: "appointment | engagement | meeting",
-		us: "meeting",
+		casual: "meeting",
 		type: "n",
 		mean: "cuộc hẹn, cuộc gặp"
 	},
 	{
 		words: "service | assistance | support | aid | help",
-		us: "help",
+		casual: "help",
 		type: "n,v",
 		mean: "sự giúp đỡ, hỗ trợ"
 	},
 	{
 		words: "purchase | buy",
-		us: "buy",
+		casual: "buy",
 		type: "v",
 		mean: "mua"
 	},
 	{
 		words: "choose | pick | select",
-		us: "pick",
+		casual: "pick",
 		type: "v",
 		mean: "chọn lựa"
 	},
 	{
 		words: "repair | mend | fix",
-		us: "fix",
+		casual: "fix",
 		type: "v",
 		mean: "sửa chữa"
 	},
 	{
 		words: "keep | retain | hold on to",
-		us: "keep",
+		casual: "keep",
 		type: "v",
 		mean: "giữ lại, duy trì"
 	},
 	{
 		words: "leave | depart | take off",
-		us: "leave",
+		casual: "leave",
 		type: "v",
 		mean: "rời đi, khởi hành"
 	},
 	{
 		words: "show | display | demonstrate",
-		us: "show",
+		casual: "show",
 		type: "v",
 		mean: "cho thấy, trưng bày"
 	},
 	{
 		words: "tell | inform | let someone know",
-		us: "tell",
+		casual: "tell",
 		type: "v",
 		mean: "nói cho biết, thông báo"
 	},
 	{
 		words: "job | occupation | work",
-		us: "job",
+		casual: "job",
 		type: "n",
 		mean: "công việc, nghề nghiệp"
 	},
 	{
 		words: "kid | child",
-		us: "kid",
+		casual: "kid",
 		type: "n",
 		mean: "đứa trẻ, trẻ em"
 	},
 	{
 		words: "option | choice",
-		us: "choice",
+		casual: "choice",
 		type: "n",
 		mean: "sự lựa chọn"
 	},
 	{
 		words: "mistake | error",
-		us: "mistake",
+		casual: "mistake",
 		type: "n",
 		mean: "lỗi lầm, sai sót"
 	},
 	{
 		words: "weird | strange | odd",
-		us: "weird",
+		casual: "weird",
 		type: "a",
 		mean: "kỳ lạ, khác thường"
 	},
 	{
 		words: "tired | exhausted | beat",
-		us: "tired",
+		casual: "tired",
 		type: "a",
 		mean: "mệt mỏi, kiệt sức"
 	},
 	// Bổ sung từ ảnh
 	{
 		words: "begin | start",
-		us: "start",
+		casual: "start",
 		type: "v",
 		mean: "bắt đầu"
 	},
 	{
 		words: "brave | courageous | bold",
-		us: "brave",
+		casual: "brave",
 		type: "a",
 		mean: "dũng cảm"
 	},
 	{
 		words: "easy | simple",
-		us: "easy",
+		casual: "easy",
 		type: "a",
 		mean: "dễ dàng, đơn giản"
 	},
 	{
 		words: "calm | peaceful",
-		us: "calm",
+		casual: "calm",
 		type: "a",
 		mean: "bình tĩnh, yên bình"
 	},
 	{
 		words: "true | real",
-		us: "real",
+		casual: "real",
 		type: "a",
 		mean: "thật, đúng sự thật"
 	},
 	{
 		words: "wrong | incorrect",
-		us: "wrong",
+		casual: "wrong",
 		type: "a",
 		mean: "sai"
 	},
 	{
 		words: "end | finish | complete",
-		us: "finish",
+		casual: "finish",
 		type: "v",
 		mean: "kết thúc, hoàn thành"
 	},
 	{
 		words: "famous | well-known | popular",
-		us: "famous",
+		casual: "famous",
 		type: "a",
 		mean: "nổi tiếng"
 	},
 	{
 		words: "sick | ill",
-		us: "sick",
+		casual: "sick",
 		type: "a",
 		mean: "ốm, bệnh"
 	},
 	{
 		words: "ancient | old",
-		us: "old",
+		casual: "old",
 		type: "a",
 		mean: "cổ xưa, cũ"
 	},
 	{
 		words: "bright | shining",
-		us: "bright",
+		casual: "bright",
 		type: "a",
 		mean: "sáng, rực rỡ"
 	},
 	{
 		words: "silent | quiet",
-		us: "quiet",
+		casual: "quiet",
 		type: "a",
 		mean: "yên tĩnh, im lặng"
 	},
 	{
 		words: "think | consider",
-		us: "think",
+		casual: "think",
 		type: "v",
 		mean: "nghĩ, cân nhắc"
 	},
 	{
 		words: "want | desire",
-		us: "want",
+		casual: "want",
 		type: "v",
 		mean: "muốn, mong muốn"
 	},
 	{
 		words: "try | attempt",
-		us: "try",
+		casual: "try",
 		type: "v",
 		mean: "cố gắng, thử"
 	},
 	{
 		words: "live | reside",
-		us: "live",
+		casual: "live",
 		type: "v",
 		mean: "sống, cư trú"
 	},
 	{
 		words: "die | pass away",
-		us: "die",
+		casual: "die",
 		type: "v",
 		mean: "mất, qua đời"
 	},
 	{
 		words: "need | require | demand",
-		us: "need",
+		casual: "need",
 		type: "v",
 		mean: "cần, yêu cầu"
 	},
 	{
 		words: "answer | reply",
-		us: "answer",
+		casual: "answer",
 		type: "v",
 		mean: "trả lời, hồi âm"
 	},
 	{
 		words: "meet | encounter",
-		us: "meet",
+		casual: "meet",
 		type: "v",
 		mean: "gặp, tình cờ gặp"
 	},
 	{
 		words: "enjoy | appreciate",
-		us: "enjoy",
+		casual: "enjoy",
 		type: "v",
 		mean: "thích, trân trọng"
 	},
 	{
 		words: "remember | recall",
-		us: "remember",
+		casual: "remember",
 		type: "v",
 		mean: "nhớ, gợi lại"
 	},
 	{
 		words: "obey | follow",
-		us: "follow",
+		casual: "follow",
 		type: "v",
 		mean: "tuân theo, làm theo"
 	},
 	{
 		words: "permit | allow",
-		us: "allow",
+		casual: "allow",
 		type: "v",
 		mean: "cho phép"
 	},
 	{
 		words: "reveal | disclose",
-		us: "reveal",
+		casual: "reveal",
 		type: "v",
 		mean: "tiết lộ"
 	},
 	{
 		words: "expand | enlarge | increase",
-		us: "increase",
+		casual: "increase",
 		type: "v",
 		mean: "mở rộng, tăng lên"
 	},
 	{
 		words: "reduce | decrease",
-		us: "decrease",
+		casual: "decrease",
 		type: "v",
 		mean: "giảm, cắt giảm"
 	},
 	{
 		words: "protect | defend",
-		us: "protect",
+		casual: "protect",
 		type: "v",
 		mean: "bảo vệ"
 	},
 	{
 		words: "quit | resign",
-		us: "quit",
+		casual: "quit",
 		type: "v",
 		mean: "nghỉ, từ chức"
 	},
 	{
 		words: "collect | gather",
-		us: "gather",
+		casual: "gather",
 		type: "v",
 		mean: "thu thập, gom lại"
 	},
 	{
 		words: "include | contain",
-		us: "include",
+		casual: "include",
 		type: "v",
 		mean: "bao gồm, chứa đựng"
 	},
 	{
 		words: "explain | clarify",
-		us: "explain",
+		casual: "explain",
 		type: "v",
 		mean: "giải thích, làm rõ"
 	},
 	{
 		words: "predict | forecast",
-		us: "predict",
+		casual: "predict",
 		type: "v",
 		mean: "dự đoán"
 	},
 	{
 		words: "result | outcome",
-		us: "result",
+		casual: "result",
 		type: "n",
 		mean: "kết quả"
 	},
 	{
 		words: "sincere | genuine",
-		us: "sincere",
+		casual: "sincere",
 		type: "a",
 		mean: "chân thành, thật lòng"
 	},
 	{
 		words: "honest | frank | truthful",
-		us: "honest",
+		casual: "honest",
 		type: "a",
 		mean: "thành thật, thẳng thắn"
 	},
 	{
 		words: "active | energetic",
-		us: "active",
+		casual: "active",
 		type: "a",
 		mean: "năng động, tràn đầy năng lượng"
 	},
 	{
 		words: "dull | boring",
-		us: "boring",
+		casual: "boring",
 		type: "a",
 		mean: "nhàm chán"
 	},
 	{
 		words: "generous | kind",
-		us: "kind",
+		casual: "kind",
 		type: "a",
 		mean: "tốt bụng, hào phóng"
 	},
 	{
 		words: "serious",
-		us: "serious",
+		casual: "serious",
 		type: "a",
 		mean: "nghiêm túc, nghiêm trọng"
 	},
 	{
 		words: "polite | courteous",
-		us: "polite",
+		casual: "polite",
 		type: "a",
 		mean: "lịch sự"
 	},
 	{
 		words: "rare | uncommon",
-		us: "rare",
+		casual: "rare",
 		type: "a",
 		mean: "hiếm"
 	},
 	{
 		words: "afraid | scared",
-		us: "scared",
+		casual: "scared",
 		type: "a",
 		mean: "sợ hãi"
 	},
 	{
 		words: "hide | conceal",
-		us: "hide",
+		casual: "hide",
 		type: "v",
 		mean: "giấu, che giấu"
 	},
 	{
 		words: "accept | receive",
-		us: "accept",
+		casual: "accept",
 		type: "v",
 		mean: "chấp nhận, nhận"
 	},
 	{
 		words: "discuss | debate",
-		us: "discuss",
+		casual: "discuss",
 		type: "v",
 		mean: "thảo luận, tranh luận"
 	},
 	{
 		words: "rescue | save",
-		us: "save",
+		casual: "save",
 		type: "v",
 		mean: "cứu"
 	},
 	{
 		words: "worry | be concerned",
-		us: "worry",
+		casual: "worry",
 		type: "v",
 		mean: "lo lắng"
 	},
 	{
 		words: "benefit | advantage",
-		us: "benefit",
+		casual: "benefit",
 		type: "n",
 		mean: "lợi ích, thuận lợi"
 	},
 	{
 		words: "chance | opportunity",
-		us: "chance",
+		casual: "chance",
 		type: "n",
 		mean: "cơ hội"
 	},
 	{
 		words: "reliable | trustworthy",
-		us: "reliable",
+		casual: "reliable",
 		type: "a",
 		mean: "đáng tin cậy"
 	},
 	{
 		words: "thank | appreciate",
-		us: "appreciate",
+		casual: "appreciate",
 		type: "v",
 		mean: "cảm ơn, cảm kích"
 	},
 	{
 		words: "creative | imaginative",
-		us: "creative",
+		casual: "creative",
 		type: "a",
 		mean: "sáng tạo, giàu trí tưởng tượng"
 	}
@@ -1069,53 +1084,39 @@ function StripSynonymIpa(text) {
 	return String(text == null ? '' : text).replace(/\/[^\/]*\//g, ' ').replace(/\s+/g, ' ').trim()
 }
 
-function UsFlagBadgeHtml() {
-	return '<span class="us-badge" title="Từ thông dụng ở Mỹ" aria-label="Từ thông dụng ở Mỹ">' +
-		'<svg width="20" height="14" viewBox="0 0 20 14" aria-hidden="true" focusable="false">' +
-		'<rect width="20" height="14" fill="#fff"/>' +
-		'<g fill="#b22234">' +
-		'<rect y="0" width="20" height="1.08"/><rect y="2.15" width="20" height="1.08"/>' +
-		'<rect y="4.31" width="20" height="1.08"/><rect y="6.46" width="20" height="1.08"/>' +
-		'<rect y="8.62" width="20" height="1.08"/><rect y="10.77" width="20" height="1.08"/>' +
-		'<rect y="12.92" width="20" height="1.08"/>' +
-		'</g><rect width="8" height="7.54" fill="#3c3b6e"/>' +
-		'<g fill="#fff">' +
-		'<circle cx="1.3" cy="1.3" r=".38"/><circle cx="4" cy="1.3" r=".38"/><circle cx="6.7" cy="1.3" r=".38"/>' +
-		'<circle cx="2.65" cy="3.1" r=".38"/><circle cx="5.35" cy="3.1" r=".38"/>' +
-		'<circle cx="1.3" cy="4.9" r=".38"/><circle cx="4" cy="4.9" r=".38"/><circle cx="6.7" cy="4.9" r=".38"/>' +
-		'<circle cx="2.65" cy="6.7" r=".38"/><circle cx="5.35" cy="6.7" r=".38"/>' +
-		'</g></svg></span>'
+function CasualBadgeHtml() {
+	return '<span class="casual-badge" title="Từ thông dụng / thân mật" aria-label="Từ thông dụng / thân mật"><i class="fa fa-comments-o" aria-hidden="true"></i></span>'
 }
 
-function UsWordsOf(item) {
-	const raw = item && item.us
+function CasualWordsOf(item) {
+	const raw = item && item.casual
 	if (Array.isArray(raw)) return raw.map(e => String(e == null ? '' : e).trim()).filter(Boolean)
 	return String(raw == null ? '' : raw).split('|').map(e => e.trim()).filter(Boolean)
 }
 
-function IsUsCommonWord(word) {
+function IsCasualWord(word) {
 	const lookup = LookupWordKey(word)
 	if (!lookup) return false
 	for (var i = 0; i < SynonymData.length; i++) {
-		const usWords = UsWordsOf(SynonymData[i])
-		if (usWords.some(e => IsSameLookupWord(e, lookup))) return true
+		const casualWords = CasualWordsOf(SynonymData[i])
+		if (casualWords.some(e => IsSameLookupWord(e, lookup))) return true
 	}
 	return false
 }
 
-function getWordUsBadge(word) {
-	return IsUsCommonWord(word) ? UsFlagBadgeHtml() : ''
+function getWordCasualBadge(word) {
+	return IsCasualWord(word) ? CasualBadgeHtml() : ''
 }
 
 function getWordSynonym(word) {
 	const lookup = LookupWordKey(word)
 	if (!lookup) return ''
 	var arr = []
-	var usWords = []
+	var casualWords = []
 	for (var i = 0; i < SynonymData.length; i++) {
 		let words = SynonymData[i].words;
 		if (IsExisted(words, lookup)) {
-			usWords = UsWordsOf(SynonymData[i])
+			casualWords = CasualWordsOf(SynonymData[i])
 			arr = words.split('|')
 			arr = arr.filter(e => !IsSameLookupWord(e, lookup))
 			break
@@ -1123,8 +1124,8 @@ function getWordSynonym(word) {
 	}
 	var rr = arr.map(e => {
 		let clean = StripSynonymIpa(e)
-		if (usWords.some(us => IsSameLookupWord(clean, us))) {
-			return EscapeSynonymHtml(clean) + ' ' + UsFlagBadgeHtml()
+		if (casualWords.some(casual => IsSameLookupWord(clean, casual))) {
+			return EscapeSynonymHtml(clean) + ' ' + CasualBadgeHtml()
 		}
 		return EscapeSynonymHtml(clean)
 	}).filter(Boolean).join(' · ')

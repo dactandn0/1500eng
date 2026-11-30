@@ -361,7 +361,7 @@ const LISTEN_DATA_FRIENDS = [
 			{ t: 1258.80, e: 1259.53, en: 'I did', vi: 'Tôi có' },
 			{ t: 1259.55, e: 1260.05, en: 'Oh', vi: 'Ồ' },
 			{ t: 1263.40, e: 1266.37, en: 'Listen, do you think', vi: 'Nghe này, bạn có nghĩ không' },
-			{ t: 1267.32, e: 1271.13, en: 'And try not to let my intense vulnerability become any kind of a factor here', vi: 'Và cố gắng đừng để sự nhạy cảm của tôi trở thành một yếu tố ở đây' },
+			{ t: 1267.32, e: 1271.13, en: 'And try not to let my intense vulnerability become any kind of a factor here', vi: 'Và cố gắng đừng để sự tổn thương sâu sắc của tôi trở thành một yếu tố ở đây' },
 			{ t: 1272.74, e: 1276.09, en: 'But do you think it would be okay if I asked you out sometime maybe?', vi: 'Nhưng bạn có nghĩ rằng sẽ ổn nếu tôi hỏi bạn ra ngoài vào một thời điểm nào đó không?' },
 			{ t: 1278.52, e: 1279.07, en: 'Yeah', vi: 'Ừ' },
 			{ t: 1280.46, e: 1281.01, en: 'Maybe', vi: 'Có thể' },

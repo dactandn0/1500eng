@@ -129,7 +129,7 @@ const VOCABULARY_DATA = [
   },
   {
     title: "emotion, feeling",
-    en: "angry (a) /ˈæŋɡri/ tức giận<br>sleepy (a) /ˈsliːpi/ buồn ngủ<br>surprised (a) /səˈpraɪzd/ ngạc nhiên, bất ngờ<br>grateful (a) /ˈɡreɪtfl/ biết ơn<br>embarrassed (a) /ɪmˈbærəst/ bối rối, xấu hổ<br>confused (a) /kənˈfjuːzd/ lúng túng, bối rối<br>hungry (a) /ˈhʌŋɡri/ đói bụng<br>full (a) /fʊl/ no<br>jealous (a) /ˈdʒeləs/ ghen, ghen tuông<br>nervous (a) /ˈnɜːvəs/ bồn chồn, lo lắng<br>thirsty (a) /ˈθɜːrsti/ khát nước<br>tense (a) /tens/ căng thẳng<br>tired (a) /ˈtaɪəd/ - /ˈtaɪərd/ mệt mỏi<br>bored (v) /bɔːd/ chán nản<br>boredom (n) /ˈbɔːrdəm/ sự (buồn) chán nản<br>Sad (a) /sæd/ Buồn rầu<br>Happy (a) /ˈhæpi/ Vui, hạnh phúc"
+    en: "angry (a) /ˈæŋɡri/ tức giận<br>sleepy (a) /ˈsliːpi/ buồn ngủ<br>surprise (n,v) /səˈpraɪz/ ngạc nhiên, bất ngờ<br>grateful (a) /ˈɡreɪtfl/ biết ơn<br>embarrassed (a) /ɪmˈbærəst/ bối rối, xấu hổ<br>confused (a) /kənˈfjuːzd/ lúng túng, bối rối<br>hungry (a) /ˈhʌŋɡri/ đói bụng<br>full (a) /fʊl/ no<br>jealous (a) /ˈdʒeləs/ ghen, ghen tuông<br>nervous (a) /ˈnɜːvəs/ bồn chồn, lo lắng<br>thirsty (a) /ˈθɜːrsti/ khát nước<br>tense (a) /tens/ căng thẳng<br>tired (a) /ˈtaɪəd/ - /ˈtaɪərd/ mệt mỏi<br>bored (v) /bɔːd/ chán nản<br>boredom (n) /ˈbɔːrdəm/ sự (buồn) chán nản<br>Sad (a) /sæd/ Buồn rầu<br>Happy (a) /ˈhæpi/ Vui, hạnh phúc"
   },
   {
     title: "drink",
@@ -330,6 +330,8 @@ const VOCABULARY_DATA = [
     fence (n) hàng rào<br>\
     railing (n) lan can, tay vịn<br>\
     aisle (n) lối đi giữa hàng ghế<br>\
+    \
+    vulnerability (n) sự yếu đuối, lỗ hổng<br>\
     "
   }
 ]

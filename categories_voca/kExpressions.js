@@ -1,5 +1,6 @@
 const kExpressions = [
     'step by step', // từ từ
+    'word by word', // từng từ một
     'face to face', // đối mặt
     'bit by bit', // từng chút một
     'one by one', // từng cái một

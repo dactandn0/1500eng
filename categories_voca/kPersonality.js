@@ -1,169 +1,143 @@
+
 const kNouns = new Set([
-	'Good listener',
-	'Perfectionist',
-	'Control freak',
-	'People pleaser',
-	'Overachiever',
-	'Workaholic',
-	'Introvert',
-	'Extrovert',
-	'Ambivert'
+    'Good listener',
+    'People person',
+    'Team player',
+    'Perfectionist',
+    'Control freak',
+    'People pleaser',
+    'Overachiever',
+    'Workaholic',
+    'Introvert',
+    'Extrovert',
+    'Know-it-all'
 ]);
 
 const kPersonality = [
-	'Generous',   		// hào phóng
-	'Friendly',   		// thân thiện
-	'Honest',			// trung thực
-	'Confident',		// tự tin
-	'Creative',			// sáng tạo
-	'Optimistic',		// lạc quan
-	'Adventurous',		// thích phiêu lưu
-	'Curious',			// tò mò
-	'Open-minded',		// cởi mở
-	'Patient',			// kiên nhẫn
-	'Stubborn',			// bướng bỉnh
-	'Outgoing',			// hướng ngoại
-	'Ambitious',		// tham vọng
-	'Humble',			// khiêm tốn
-	'Reliable',			// đáng tin cậy
-	'Sensitive',		// nhạy cảm
-	'Selfish',			// ích kỷ
-	'Easygoing',		// dễ tính
-	'Empathetic',		// thấu cảm
-	'Charismatic',		// có sức hút
-	'Resilient',		// kiên cường
-	'Conscientious',	// có trách nhiệm, tận tâm
-	'Assertive',		// quyết đoán
-	'Pragmatic',		// thực dụng
-	'Spontaneous',		// ngẫu hứng, tự phát
-	'Witty',			// hóm hỉnh
-	'Diligent',			// siêng năng
-	'Compassionate', 	// đầy lòng trắc ẩn
-	'Tactful',			// khéo léo
-	'Cynical',			// hoài nghi (đời)
-	'Arrogant',			// kiêu ngạo
-	'Grumpy',			// cáu kỉnh
-	'Gullible',			// dễ tin người
-	'Reckless',			// liều lĩnh
-	'Moody',			// thất thường
-	'Sarcastic',		// mỉa mai
-	'Vindictive',		// thù dai
-	'Introverted',		// hướng nội
-	'Extroverted',		// hướng ngoại
-	'Pessimistic',		// bi quan
-	'Meticulous',		// tỉ mỉ
-	'Impulsive',		// bốc đồng
-	'Altruistic', 		// vị tha
-	'Manipulative', 	// thao túng
-	'Resourceful', 		// có tài xoay sở
-	'Blunt',			// thẳng thắn (đôi khi hơi thô)
-	'Observant', 		// tinh ý
-	'Rude',				// thô lỗ
-	'Evil',				// xấu xa
-	'Cruel',			// tàn nhẫn
-	'Greedy',			// tham lam
-	'Jealous',			// ghen tị
-	'Lazy',				// lười biếng
-	'Cowardly',			// hèn nhát
-	'Hypocritical',		// đạo đức giả
-	'Petty',			// nhỏ nhen
-	'Hostile',			// thù địch
-	'Callous',			// nhẫn tâm
-	'Snobbish',			// kiêu căng, trưởng giả
-	'Deceitful', 		// dối trá
-	'Impatient', 		// thiếu kiên nhẫn
-	'Bossy', 			// hống hách
-	'Good listener', 	// người biết lắng nghe
-	'Kind',				// tốt bụng
-	'Down-to-earth',	// thực tế, gần gũi, không màu mè
-	'Chill',			// thoải mái, điềm tĩnh
-	'Laid-back',		// thư thái, không hay lo âu
-	'Genuine',			// chân thật, sống thật
-	'Considerate',		// chu đáo, biết nghĩ cho người khác
-	'Thoughtful',		// sâu sắc, hay quan tâm
-	'Supportive',		// luôn ủng hộ, hỗ trợ
-	'Loyal',			// trung thành
-	'Trustworthy',		// đáng tin cậy
-	'Mature',			// trưởng thành, chín chắn
-	'Independent',		// độc lập
-	'Self-aware',		// tự nhận thức rõ bản thân
-	'Modest',			// khiêm tốn (không khoe khoang)
-	'Polite',			// lịch sự
-	'Courteous',		// nhã nhặn, lịch thiệp
-	'Respectful',		// biết tôn trọng người khác
-	'Approachable',		// dễ gần
-	'Affectionate',		// tình cảm, hay thể hiện yêu thương
-	'Passionate',		// nhiệt huyết
-	'Driven',			// có động lực phấn đấu cao
-	'Proactive',		// chủ động
-	'Disciplined',		// kỷ luật
-	'Consistent',		// nhất quán, kiên trì
-	'Adaptable',		// dễ thích nghi
-	'Flexible',			// linh hoạt
-	'Detail-oriented',	// chú trọng chi tiết
-	'Organized',		// ngăn nắp, có tổ chức
-	'Talkative',		// nói nhiều, hoạt ngôn
-	'Chatty',			// hay tám chuyện
-	'Reserved',			// kín đáo, dè dặt
-	'Shy',				// nhút nhát
-	'Awkward',			// ngượng ngùng, vụng về giao tiếp
-	'Nostalgic',		// hoài niệm
-	'Sentimental',		// đa sầu đa cảm, nặng tình cảm
-	'Emotional',		// dễ xúc động, sống tình cảm
-	'Insecure',			// tự ti, bất an
-	'Suspicious',		// đa nghi
-	'Skeptical',		// hoài nghi, không dễ tin ngay
-	'Paranoid',			// hay lo sợ vô cớ, đa nghi quá mức
-	'Anxious',			// hay lo âu
-	'Neurotic',			// hay lo âu, nhạy cảm thái quá
-	'Perfectionist',	// người cầu toàn
-	'Control freak',	// người thích kiểm soát mọi thứ
-	'People pleaser',	// người hay chiều lòng người khác
-	'Overachiever',		// người tham thành tích
-	'Workaholic',		// người nghiện công việc
-	'Introvert',		// người hướng nội
-	'Extrovert',		// người hướng ngoại
-	'Ambivert',			// người hướng trung
-	'Pushy',			// hay ép buộc, lấn lướt người khác
-	'Needy',			// hay đòi hỏi sự quan tâm
-	'Clingy',			// bám dính
-	'Passive-aggressive', // gây hấn thụ động
-	'Defensive',		// hay phòng thủ, tự ái khi bị góp ý
-	'Judgmental',		// hay phán xét
-	'Self-centered',	// chỉ biết nghĩ cho bản thân
-	'Conceited',		// tự phụ
-	'Vain',				// hão huyền, quá để ý vẻ bề ngoài
-	'Shallow',			// nông cạn
-	'Two-faced',		// hai mặt, giả tạo
-	'Fake',				// giả tạo
-	'Flaky',			// hay thất hứa, bùng kèo phút chót
-	'Unreliable',		// không đáng tin cậy
-	'Irresponsible',	// vô trách nhiệm
-	'Careless',			// bất cẩn
-	'Clumsy',			// hậu đậu, vụng về
-	'Forgetful',		// hay quên
-	'Nosy',				// tọc mạch, hay xía vào chuyện người khác
-	'Gossipy',			// hay buôn chuyện
-	'Dramatic',			// hay làm quá lên (drama)
-	'Hot-headed',		// nóng tính
-	'Short-tempered',	// dễ nổi nóng
-	'Bitter',			// cay nghiệt, ôm hận
-	'Resentful',		// oán giận, để bụng
-	'Narrow-minded',	// bảo thủ, hẹp hòi
-	'Close-minded',		// không chịu tiếp thu cái mới
-	'Ignorant',			// thiếu hiểu biết, phớt lờ
-	'Obnoxious',		// khó ưa, đáng ghét, ồn ào vô duyên
-	'Creepy',			// rùng rợn, biến thái, gây khó chịu
-	'Shady',			// mờ ám, không minh bạch
-	'Toxic',			// độc hại
-	'Narcissistic',		// ái kỷ
-	'Codependent',		// phụ thuộc cảm xúc quá mức
-	'Grounded'			// vững vàng, thực tế, không ảo tưởng
+    // Positive personality
+    'Generous',           // hào phóng
+    'Friendly',            // thân thiện
+    'Honest',              // trung thực
+    'Confident',           // tự tin
+    'Creative',            // sáng tạo
+    'Optimistic',          // lạc quan
+    'Adventurous',         // thích phiêu lưu
+    'Curious',             // tò mò, ham tìm hiểu
+    'Open-minded',         // cởi mở
+    'Patient',             // kiên nhẫn
+    'Humble',              // khiêm tốn
+    'Reliable',            // đáng tin cậy
+    'Easygoing',           // dễ tính
+    'Empathetic',          // biết đồng cảm
+    'Funny',               // hài hước
+    'Kind',                // tốt bụng
+    'Thoughtful',          // chu đáo, biết quan tâm
+    'Considerate',         // biết nghĩ cho người khác
+    'Supportive',          // luôn hỗ trợ, ủng hộ
+    'Loyal',               // trung thành
+    'Trustworthy',         // đáng tin cậy
+    'Mature',              // chín chắn
+    'Independent',         // độc lập
+    'Polite',              // lịch sự
+    'Approachable',        // dễ gần
+    'Outgoing',            // hòa đồng, hướng ngoại
+    'Passionate',          // nhiệt huyết
+    'Hardworking',         // chăm chỉ
+    'Driven',              // có ý chí phấn đấu
+    'Proactive',           // chủ động
+    'Disciplined',         // có kỷ luật
+    'Consistent',          // kiên trì, ổn định
+    'Adaptable',           // dễ thích nghi
+    'Flexible',            // linh hoạt
+    'Organized',           // ngăn nắp, có tổ chức
+    'Observant',           // tinh ý
+    'Down-to-earth',       // thực tế, gần gũi
+    'Chill',                // thoải mái, dễ chịu
+    'Laid-back',           // thư thái, không căng thẳng
+    'Genuine',              // chân thật
+    'Sweet',                // dễ thương, tốt bụng
+    'Helpful',              // hay giúp đỡ
+    'Self-aware',           // hiểu rõ bản thân
+    'Assertive',            // biết thể hiện chính kiến
+    'Witty',                // hóm hỉnh, thông minh
+    'Talkative',            // nói nhiều
+    'Chatty',               // thích trò chuyện
+    'Shy',                  // nhút nhát
+    'Introverted',          // hướng nội
+    'Extroverted',          // hướng ngoại
+    'Reserved',             // kín đáo, ít nói
+    'Sensitive',            // nhạy cảm
+    'Sentimental',          // giàu tình cảm, dễ xúc động
+    'Nostalgic',            // hoài niệm
+
+    // Negative personality
+    'Stubborn',              // bướng bỉnh
+    'Selfish',               // ích kỷ
+    'Arrogant',              // kiêu ngạo
+    'Lazy',                  // lười biếng
+    'Greedy',                // tham lam
+    'Jealous',               // ghen tị
+    'Rude',                  // thô lỗ
+    'Mean',                  // xấu tính, không tử tế
+    'Impatient',             // thiếu kiên nhẫn
+    'Moody',                 // thất thường
+    'Grumpy',                // cáu kỉnh
+    'Sarcastic',             // hay mỉa mai
+    'Blunt',                 // thẳng tính, đôi khi thiếu tế nhị
+    'Bossy',                 // thích sai khiến
+    'Pushy',                 // hay ép buộc người khác
+    'Clingy',                // bám dính, quá quấn quýt
+    'Needy',                 // luôn cần sự quan tâm
+    'Insecure',              // thiếu tự tin, bất an
+    'Anxious',               // hay lo âu
+    'Suspicious',            // đa nghi
+    'Skeptical',             // hoài nghi
+    'Judgmental',            // hay phán xét
+    'Self-centered',         // chỉ nghĩ đến bản thân
+    'Manipulative',          // thích thao túng
+    'Two-faced',             // hai mặt
+    'Fake',                  // giả tạo
+    'Flaky',                 // hay thất hứa, thiếu đáng tin
+    'Unreliable',            // không đáng tin
+    'Irresponsible',         // vô trách nhiệm
+    'Careless',              // bất cẩn
+    'Forgetful',             // hay quên
+    'Nosy',                  // tọc mạch
+    'Gossipy',               // thích buôn chuyện
+    'Dramatic',              // hay làm quá
+    'Hot-headed',            // nóng tính
+    'Short-tempered',        // dễ nổi nóng
+    'Bitter',                // cay cú, cay nghiệt
+    'Resentful',             // hay oán giận
+    'Narrow-minded',         // hẹp hòi
+    'Close-minded',          // bảo thủ, không cởi mở
+    'Obnoxious',             // khó ưa, vô duyên
+    'Toxic',                 // độc hại
+    'Reckless',              // liều lĩnh
+    'Impulsive',             // bốc đồng
+    'Cruel',                 // tàn nhẫn
+    'Petty',                 // nhỏ nhen
+    'Defensive',             // hay tự ái, phòng thủ
+    'Awkward',               // vụng về trong giao tiếp
+    'Grounded',              // vững vàng, thực tế
+
+    // Common personality nouns / labels
+    'Good listener',         // người biết lắng nghe
+    'People person',         // người giỏi giao tiếp, hòa đồng
+    'Team player',           // người biết hợp tác
+    'Perfectionist',         // người cầu toàn
+    'Control freak',         // người thích kiểm soát
+    'People pleaser',        // người hay chiều lòng người khác
+    'Overachiever',          // người luôn cố đạt thành tích cao
+    'Workaholic',            // người nghiện công việc
+    'Introvert',             // người hướng nội
+    'Extrovert',             // người hướng ngoại
+    'Know-it-all'            // người tỏ ra cái gì cũng biết
 ].map(function (name) {
-	return {
-		name: name,
-		category_name: 'Personality',
-		color: '#8e24aa',
-		noun: kNouns.has(name)
-	};
+    return {
+        name: name,
+        category_name: 'Personality',
+        color: '#8e24aa',
+        noun: kNouns.has(name)
+    };
 });

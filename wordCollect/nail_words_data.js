@@ -2,7 +2,7 @@
 const NAIL_WORDS_DATA =
 [
 {
-title: "Voca",
+title: "NAIL",
 en: "\
 Gel Manicure (n) Sơn móng bằng gel giúp móng bóng đẹp và giữ màu bền lâu từ 2-3 tuần. <br>\
 Base Coat (n) Sơn lót hoặc sơn liên kết là lớp sơn đầu tiên được quét trực tiếp lên móng tay thật trước khi sơn màu. <br>\

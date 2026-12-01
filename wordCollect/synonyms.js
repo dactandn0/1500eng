@@ -51,7 +51,7 @@ let SynonymData = [
 		mean: "từ chối"
 	},
 	{
-		words: "description | depiction",
+		words: "description | depiction | portrayal | representation",
 		casual: "description",
 		type: "n",
 		mean: "miêu tả"
@@ -635,11 +635,11 @@ let SynonymData = [
 	{
 		words: "service | assistance | support | aid | help",
 		casual: "help",
-		type: "n,v",
+		type: "n, v",
 		mean: "sự giúp đỡ, hỗ trợ"
 	},
 	{
-		words: "purchase | buy",
+		words: "purchase | buy | acquire | obtain",
 		casual: "buy",
 		type: "v",
 		mean: "mua"
@@ -663,6 +663,12 @@ let SynonymData = [
 		mean: "giữ lại, duy trì"
 	},
 	{
+		words: "Extroverted | outgoing | sociable",
+		casual: "outgoing, sociable",
+		type: "a",
+		mean: "hướng ngoại"
+	},
+	{
 		words: "leave | depart | take off",
 		casual: "leave",
 		type: "v",
@@ -681,7 +687,7 @@ let SynonymData = [
 		mean: "nói cho biết, thông báo"
 	},
 	{
-		words: "job | occupation | work",
+		words: "job | occupation | work | profession | career",
 		casual: "job",
 		type: "n",
 		mean: "công việc, nghề nghiệp"
@@ -1090,8 +1096,10 @@ function CasualBadgeHtml() {
 
 function CasualWordsOf(item) {
 	const raw = item && item.casual
-	if (Array.isArray(raw)) return raw.map(e => String(e == null ? '' : e).trim()).filter(Boolean)
-	return String(raw == null ? '' : raw).split('|').map(e => e.trim()).filter(Boolean)
+	const values = Array.isArray(raw) ? raw : [raw]
+	return values.reduce((words, value) => words.concat(
+		String(value == null ? '' : value).split(/[|,]/).map(e => e.trim()).filter(Boolean)
+	), [])
 }
 
 function IsCasualWord(word) {

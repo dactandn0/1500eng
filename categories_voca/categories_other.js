@@ -40,10 +40,8 @@ less than
 subway
 take an apartment
 right next to
-garbage
 landfills
 buried
-create less garbage
 packaged foods
 plastic trays
 cardboard boxes
@@ -80,61 +78,6 @@ severe
 passenger
 boarding pass
 departure
-Generous
-Honest
-Patient
-Stubborn
-Outgoing
-Ambitious
-Humble
-Reliable
-Sensitive
-Selfish
-Easygoing
-Empathetic
-Charismatic
-Resilient
-Conscientious
-Assertive
-Pragmatic
-Spontaneous
-Witty
-Diligent
-Compassionate
-Tactful
-Cynical
-Arrogant
-Grumpy
-Gullible
-Reckless
-Moody
-Sarcastic
-Vindictive
-Introverted
-Optimistic
-Pessimistic
-Meticulous
-Impulsive
-Altruistic
-Manipulative
-Resourceful
-Blunt
-Observant
-Rude
-Evil
-Cruel
-Greedy
-Jealous
-Lazy
-Cowardly
-Hypocritical
-Petty
-Hostile
-Callous
-Snobbish
-Deceitful
-Impatient
-Bossy
 nature
 natural
 culture

@@ -49,7 +49,7 @@ const kExpressions = [
     'peace and quiet',     // sự yên bình và tĩnh lặng
     'black and white',     // đen trắng; rõ ràng
     'on and off',          // lúc có lúc không; không liên tục
-    'round and round'      // vòng đi vòng lại
+    'round and round',      // vòng đi vòng lại
 ].map(name => {
     return {
         name: name,

@@ -141,3 +141,59 @@ const kPersonality = [
         noun: kNouns.has(name)
     };
 });
+
+
+const kHumanBodyParts = [
+	'Head',        // đầu
+	'Hair',        // tóc
+	'Face',        // khuôn mặt
+	'Nose',        // mũi
+	'Ear',         // tai
+	'Eye',         // mắt
+	'Neck',        // cổ
+	'Lip',         // môi
+	'Arm',         // cánh tay
+	'Elbow',       // khuỷu tay (ảnh ghi nhầm 'Eldow')
+	'Cheek',       // má
+	'Hand',        // bàn tay
+	'Chest',       // ngực
+	'Wrist',       // cổ tay
+	'Finger',      // ngón tay
+	'Thumb',       // ngón cái
+	'Palm',        // lòng bàn tay
+	'Shoulder',    // vai
+	'Leg',         // chân
+	'Heel',        // gót chân
+	'Knee',        // đầu gối
+	'Foot',        // bàn chân
+	'Armpit',      // nách
+	'Ankle',       // mắt cá chân
+	'Waist',       // eo
+	'Nostrils',    // lỗ mũi
+	'Toe',         // ngón chân
+	'Calf',        // bắp chân
+	'Forehead',    // trán
+	'Back',        // lưng
+	'Gum',         // nướu / lợi
+	'Abdomen',     // vùng bụng
+	'Belly',       // bụng
+	'Tongue',      // lưỡi
+	'Pupil',       // đồng tử / con ngươi
+	'Umbilicus',   // rốn
+	'Nail',        // móng tay / móng chân
+	'Eyebrow',     // lông mày
+	'Fist',        // nắm đấm
+	'Kidney',      // thận
+	'Lungs',       // phổi
+	'Liver',       // gan
+	'Ribs',        // xương sườn
+	'Stomach',     // dạ dày
+	'Heart'        // tim
+].map(name => {
+	return {
+		name: name,
+		category_name: 'HumanBodyPart',
+		color: '#f7aa47',
+		noun: true
+	};
+});

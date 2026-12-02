@@ -82,7 +82,6 @@ nature
 natural
 culture
 cultural
-made up of
 once
 later on
 `;
@@ -97,6 +96,7 @@ kApp_Categories = (typeof kVegetable !== 'undefined' ? kVegetable : [])
 	.concat(typeof kExpressions !== 'undefined' ? kExpressions : [])
 	.concat(typeof kHousing !== 'undefined' ? kHousing : [])
 	.concat(typeof kHousePart !== 'undefined' ? kHousePart : [])
+	.concat(typeof kHumanBodyParts !== 'undefined' ? kHumanBodyParts : [])
 	.concat(kOther);
 
 function filterUniqueHighlights(raw) {

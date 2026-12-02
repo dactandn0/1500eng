@@ -50,6 +50,21 @@ const kExpressions = [
     'black and white',     // đen trắng; rõ ràng
     'on and off',          // lúc có lúc không; không liên tục
     'round and round',      // vòng đi vòng lại
+
+    'made up of',           // được tạo thành từ
+    'mean a lot to',
+    'on behalf of',
+    'make a commitment',
+    'have the opportunity to',
+    'aspects of my life',
+    'form of violence',
+    'far too many',
+    'work hard to',
+    'double standards',
+    'in every sense',
+    'eager to',
+
+
 ].map(name => {
     return {
         name: name,

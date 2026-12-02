@@ -93,6 +93,7 @@ addLessonSearchData(typeof LISTEN_DATA_AEF_5_SB !== 'undefined' ? LISTEN_DATA_AE
 addLessonSearchData(typeof LISTEN_DATA_AEF_5_WB !== 'undefined' ? LISTEN_DATA_AEF_5_WB : [], 'AEF 5 WB', '/aef5WBListen', 'lstAefWbLesson', 'AEF 5 WB');
 addLessonSearchData(typeof LISTEN_DATA_FRIENDS !== 'undefined' ? LISTEN_DATA_FRIENDS : [], 'Friends', '/friendsListen', 'lstFriendsLesson', 'Friends Listening');
 addLessonSearchData(typeof LISTEN_DATA_TIKTOK !== 'undefined' ? LISTEN_DATA_TIKTOK : [], 'TikTok', '/tiktokListen', 'lstTiktokLesson', 'TikTok Listening');
+addLessonSearchData(typeof LISTEN_DATA_NAIL1 !== 'undefined' ? LISTEN_DATA_NAIL1 : [], 'Nail 1', '/nail1Listen', 'lstNail1Lesson', 'Nail 1 Listening');
 
 var app = angular.module("myApp", [
 	'vocaNotedApp',
@@ -122,6 +123,7 @@ var app = angular.module("myApp", [
 	'aefWbListenApp',
 	'friendsListenApp',
 	'tiktokListenApp',
+	'nail1ListenApp',
 	'wordCollectApp', 'quizApp', 'words4000App',
 	'modalApp', 'audioApp', 'audioLoopRadioApp',
 	'ngSanitize', 'ngRoute', 'toastr'
@@ -169,6 +171,10 @@ app.config(function ($routeProvider) {
 		.when('/tiktokListen', {
 			templateUrl: 'includes/baseListenSubtitle.html?v=20261120-3',
 			controller: 'tiktokListenCtrl'
+		})
+		.when('/nail1Listen', {
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261120-3',
+			controller: 'nail1ListenCtrl'
 		})
 		.when('/book4k', {
 			templateUrl: 'ebooks/words4000/words4000.html',

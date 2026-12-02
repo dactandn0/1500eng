@@ -25,6 +25,24 @@ Square (n) móng dáng vuông là kiểu có các cạnh bên thẳng đứng v�
 Round (n) móng dáng tròn là kiểu móng được dũa theo đường cong tự nhiên của đầu ngón tay, rất dễ chăm sóc. <br>\
 Apex (n) điểm mút (hoặc đỉnh móng) là phần dày nhất nằm ở trung tâm móng giúp chịu lực và nâng đỡ cấu trúc móng nối dài.<br>\
 Cure (v) [Nail] quá trình sấy khô gel hoặc acrylic bằng đèn LED hoặc UV. <br>\
+Cuticle nippers<br>\
+Cuticle pusher<br>\
+Nail clippers<br>\
+Nail file<br>\
+Nail buffer<br>\
+E-file / Nail drill<br>\
+Drill bit<br>\
+Nail polish brush<br>\
+Nail art brush<br>\
+Base coat<br>\
+Top coat<br>\
+Gel polish<br>\
+Gel cleanser<br>\
+Gel remover<br>\
+UV/LED nail lamp<br>\
+Lint-free wipes<br>\
+Cuticle oil<br>\
+Ombre sponge<br>\
 "
 }
 

@@ -1,89 +1,6 @@
 
 let kApp_Categories = `
 Egyptians
-fermentation
-carbon dioxide
-scientific
-cultures
-vitamins
-protein
-substance
-bacteria
-reacted
-carrots
-cooking
-a lot
-a lot of
-pieces
-lifespan
-live longer
-polluted
-industries
-chemicals
-mayor
-government
-smelled bad
-think of doing
-clean up
-takes action
-fluffy
-couple of years
-effect
-global warming
-Chicago
-world get so crazy
-fight each other
-drop bombs
-terrible
-get across
-less than
-subway
-take an apartment
-right next to
-landfills
-buried
-packaged foods
-plastic trays
-cardboard boxes
-fresh meats
-instead of
-department
-grocery
-bring my own cup
-paper cups
-in the future
-high-rise buildings
-stories tall
-upward
-on-word
-can't stand
-beverage
-on board 
-flight
-securely 
-fastened
-attendant
-takeoff
-technology
-carry-on
-luggage
-probably
-seat backs
-tray tables
-of the most
-upright position
-further
-patience
-severe
-passenger
-boarding pass
-departure
-nature
-natural
-culture
-cultural
-once
-later on
 `;
 
 const kOther = filterUniqueHighlights(kApp_Categories).map(function (name) {
@@ -95,8 +12,10 @@ kApp_Categories = (typeof kVegetable !== 'undefined' ? kVegetable : [])
 	.concat(typeof kClothAccessory !== 'undefined' ? kClothAccessory : [])
 	.concat(typeof kExpressions !== 'undefined' ? kExpressions : [])
 	.concat(typeof kHousing !== 'undefined' ? kHousing : [])
+	.concat(typeof kCollocation !== 'undefined' ? kCollocation : [])
 	.concat(typeof kHousePart !== 'undefined' ? kHousePart : [])
 	.concat(typeof kHumanBodyParts !== 'undefined' ? kHumanBodyParts : [])
+	.concat(typeof kNail !== 'undefined' ? kNail : [])
 	.concat(kOther);
 
 function filterUniqueHighlights(raw) {

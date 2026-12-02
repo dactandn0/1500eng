@@ -210,7 +210,7 @@ const LISTEN_DATA_NAIL1 = [
 		order: 3,
 		title: '3. Gel Removal',
 		type: 'file',
-		src: '3. ebooks/Nail_1/3. Gel removal.mp3',
+		src: 'ebooks/Nail_1/3. Gel removal.mp3',
 		subs: [
 			{ t: 0.34, e: 6.14, en: 'Hello everyone, today I want to talk to you about a task that many people take lightly, gel removal.', vi: '' },
 			{ t: 6.66, e: 8.76, en: 'Everyone wants to learn to paint beautifully.', vi: '' },

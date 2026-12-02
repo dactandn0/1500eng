@@ -193,7 +193,7 @@ const kHumanBodyParts = [
 	return {
 		name: name,
 		category_name: 'HumanBodyPart',
-		color: '#f7aa47',
+		color: '#442c0d',
 		noun: true
 	};
 });

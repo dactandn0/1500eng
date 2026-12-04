@@ -4,7 +4,7 @@ Egyptians
 `;
 
 const kOther = filterUniqueHighlights(kApp_Categories).map(function (name) {
-	return { name: name, category_name: 'Other', color: '#ee02e2', noun: false };
+	return { word: name, type: 'word', examples: [], category_name: 'Other', color: '#ee02e2', noun: false };
 });
 
 kApp_Categories = (typeof kVegetable !== 'undefined' ? kVegetable : [])
@@ -179,13 +179,17 @@ function getHighlightEntries() {
 		const explicitNotNoun = isObj && (item.noun === false || item.isNoun === false);
 		const entry = isObj
 			? {
-				name: String(item.name || item.word || '').trim(),
+				name: String(item.word || item.name || '').trim(),
+				type: String(item.type || (item.noun ? 'noun' : '')).trim(),
+				examples: Array.isArray(item.examples) ? item.examples : [],
 				category_name: categoryName,
 				color: String(item.color || '#ee02e2'),
 				noun: explicitNotNoun ? false : (explicitNoun || categoryName === 'Vegetable')
 			}
 			: {
 				name: String(item == null ? '' : item).trim(),
+				type: 'word',
+				examples: [],
 				category_name: 'Other',
 				color: '#ee02e2',
 				noun: false
@@ -240,3 +244,25 @@ function getHighlightCategory(word) {
 	return cats.length ? cats[0] : null;
 }
 
+// Word Collection topics built from the highlight category data.
+const CATEGORIES_VOCA_DATA = (function () {
+	const order = [];
+	const byName = Object.create(null);
+	getHighlightEntries().forEach(function (entry) {
+		const name = String(entry.category_name || 'Other');
+		if (name === 'Nail' && typeof VOCAB_NAIL !== 'undefined' && VOCAB_NAIL && Array.isArray(VOCAB_NAIL.words) && VOCAB_NAIL.words.length) return;
+		if (!byName[name]) {
+			byName[name] = { title: name, words: [] };
+			order.push(name);
+		}
+		byName[name].words.push({
+			word: entry.name,
+			type: entry.type || '',
+			examples: entry.examples || [],
+			category_name: entry.category_name,
+			color: entry.color,
+			noun: entry.noun
+		});
+	});
+	return order.map(function (name) { return byName[name]; });
+})();

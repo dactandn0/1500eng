@@ -1,0 +1,25 @@
+const VOCAB_NATURAL_DISASTERS = {
+  title: "natural disasters",
+  words: [
+    {"word": "snowstorm", "type": "n", "examples": [], "pron": "/ˈsnəʊstɔːrm/", "meaning": "bão tuyết thường"},
+    {"word": "typhoon", "type": "n", "examples": [], "pron": "/taɪˈfuːn/", "meaning": "bão"},
+    {"word": "tsunami", "type": "n", "examples": [], "pron": "/tsuːˈnɑːmi/", "meaning": "sóng thần"},
+    {"word": "landslide", "type": "n", "examples": [], "pron": "/ˈlændslaɪd/", "meaning": "sạt lở đất"},
+    {"word": "volcanic eruption", "type": "n", "examples": [], "pron": "/vɑːlˈkænɪk ɪˈrʌpʃn/", "meaning": "núi lửa phun"},
+    {"word": "aftershock", "type": "n", "examples": [], "pron": "/ˈæftərʃɒk/", "meaning": "dư chấn"},
+    {"word": "flood", "type": "n", "examples": [], "pron": "/flʌd/", "meaning": "lũ lụt"},
+    {"word": "drought", "type": "n", "examples": [], "meaning": "draʊt/ hạn hán"},
+    {"word": "famine", "type": "n", "examples": [], "pron": "/ˈfæmɪn/", "meaning": "nạn đói"},
+    {"word": "avalanche", "type": "n", "examples": [], "pron": "/ˈævəlæntʃ/", "meaning": "tuyết lở"},
+    {"word": "blizzard", "type": "n", "examples": [], "pron": "/ˈblɪzərd/", "meaning": "bão tuyết lớn ~ cuồng phong"},
+    {"word": "tornado", "type": "n", "examples": [], "pron": "/tɔrˈneɪdoʊ/", "meaning": "lốc xoáy"},
+    {"word": "forest fire", "type": "n", "examples": [], "pron": "/ˈfɔːrɪst faɪər/", "meaning": "cháy rừng"},
+    {"word": "hurricane", "type": "n", "examples": [], "pron": "/ˈhɜːrɪkeɪn/", "meaning": "bão"},
+    {"word": "evacuate", "type": "v", "examples": [], "pron": "/ɪˈvækjueɪt/", "meaning": "sơ tán"},
+    {"word": "catastrophic", "type": "a", "examples": [], "pron": "/kætəˈstrɒfɪk/", "meaning": "thảm khốc"},
+    {"word": "nationwide", "type": "a", "examples": [], "pron": "/neɪʃənˈwaɪd/", "meaning": "toàn quốc"},
+    {"word": "precaution", "type": "n", "examples": [], "pron": "/prɪˈkɔːʃən/", "meaning": "sự phòng ngừa"},
+    {"word": "Catastrophic", "type": "a", "examples": [], "pron": "/ˌkætəˈstrɒfɪk/", "meaning": "Thảm khốc"},
+    {"word": "Nationwide", "type": "a", "examples": [], "pron": "/ˌneɪʃənˈwaɪd/", "meaning": "Toàn quốc"},
+  ]
+};

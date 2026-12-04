@@ -32,7 +32,9 @@ const kHousing = [
     'Shelter'           // nhà tạm trú
 ].map(name => {
     return {
-        name: name,
+        word: name,
+        type: 'n',
+        examples: [],
         category_name: 'Housing',
         color: '#f7aa47',
         noun: true
@@ -69,7 +71,9 @@ const kHousePart = [
     'Backyard',           // sân sau
     'Front yard'          // sân trước
 ].map(name => ({
-    name,
+    word: name,
+    type: 'noun',
+    examples: [],
     category_name: 'House Part',
     color: '#a5391b', // Đổi sang màu cam san hô để phân biệt với Housing
     noun: true

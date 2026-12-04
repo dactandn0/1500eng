@@ -135,7 +135,9 @@ const kPersonality = [
     'Know-it-all'            // người tỏ ra cái gì cũng biết
 ].map(function (name) {
     return {
-        name: name,
+        word: name,
+        type: kNouns.has(name) ? 'noun' : 'adjective',
+        examples: [],
         category_name: 'Personality',
         color: '#8e24aa',
         noun: kNouns.has(name)
@@ -191,7 +193,9 @@ const kHumanBodyParts = [
 	'Heart'        // tim
 ].map(name => {
 	return {
-		name: name,
+		word: name,
+		type: 'noun',
+		examples: [],
 		category_name: 'HumanBodyPart',
 		color: '#442c0d',
 		noun: true

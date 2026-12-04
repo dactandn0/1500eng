@@ -1,0 +1,25 @@
+const VOCAB_FLOWERS = {
+  title: "flowers",
+  words: [
+    {"word": "lotus", "type": "n", "examples": [], "pron": "/ˈloʊtəs/", "meaning": "hoa sen"},
+    {"word": "lily", "type": "adverb", "examples": [], "pron": "/ˈlɪli/", "meaning": "hoa loa kèn"},
+    {"word": "poppy", "type": "n", "examples": [], "pron": "/ˈpɒp.i/", "meaning": "hoa anh túc"},
+    {"word": "dahlia", "type": "n", "examples": [], "pron": "/ˈdeɪ.li.ə/", "meaning": "hoa thược dược"},
+    {"word": "jasmine", "type": "n", "examples": [], "pron": "/ˈʤæzmɪn/", "meaning": "hoa lài"},
+    {"word": "sunflower", "type": "n", "examples": [], "pron": "/ˈsʌnflaʊ.ər/", "meaning": "hoa hướng dương"},
+    {"word": "marigold", "type": "n", "examples": [], "pron": "/ˈmær.ɪɡoʊld/", "meaning": "hoa cúc vạn thọ"},
+    {"word": "orchid", "type": "n", "examples": [], "pron": "/ˈɔːr.kɪd/", "meaning": "hoa lan"},
+    {"word": "rose", "type": "n", "examples": [], "pron": "/roʊz/", "meaning": "hoa hồng"},
+    {"word": "carnation", "type": "n", "examples": [], "pron": "/kɑːrˈneɪ.ʃən/", "meaning": "hoa cẩm chướng"},
+    {"word": "cherry blossom", "type": "n", "examples": [], "pron": "/ˈtʃɛr.i ˈblɒs.əm/", "meaning": "hoa anh đào"},
+    {"word": "poinsettia", "type": "n", "examples": [], "pron": "/pɔɪnˈsɛtiə/", "meaning": "hoa trạng nguyên"},
+    {"word": "hibiscus", "type": "n", "examples": [], "pron": "/hɪˈbɪs.kəs/", "meaning": "hoa dâm bụt"},
+    {"word": "Lily", "type": "adverb", "examples": [], "pron": "/ˈlɪli/", "meaning": "Hoa loa kèn"},
+    {"word": "Bougainvillea", "type": "n", "examples": [], "pron": "/ˌbuː.ɡənˈvɪl.i.ə/", "meaning": "Hoa giấy"},
+    {"word": "Gerbera flower", "type": "n", "examples": [], "pron": "/ˈɡɜːr.bər.ə ˈflaʊ.ər/", "meaning": "Hoa đồng tiền"},
+    {"word": "Tuberose", "type": "n", "examples": [], "pron": "/ˈtuː.bəˌroʊz/", "meaning": "Hoa huệ"},
+    {"word": "Apricot blossom", "type": "n", "examples": [], "pron": "/ˈeɪ.prɪ.kɒt ˈblɒs.əm/", "meaning": "Hoa mai"},
+    {"word": "Flamboyant", "type": "n", "examples": [], "pron": "/flæmˈbɔɪənt/", "meaning": "Hoa phượng"},
+    {"word": "Peach blossom", "type": "n", "examples": [], "pron": "/piːtʃ ˈblɒs.əm/", "meaning": "Hoa đào"},
+  ]
+};

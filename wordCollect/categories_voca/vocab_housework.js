@@ -1,0 +1,25 @@
+const VOCAB_HOUSEWORK = {
+  title: "housework",
+  words: [
+    {"word": "dusting", "type": "n", "examples": [], "pron": "/ˈdʌs.tɪŋ/", "meaning": "việc quét bụi"},
+    {"word": "cooking", "type": "n", "examples": [], "pron": "/ˈkʊk.ɪŋ/", "meaning": "việc nấu ăn"},
+    {"word": "ironing", "type": "n", "examples": [], "pron": "/ˈaɪə.nɪŋ/", "meaning": "việc ủi đồ"},
+    {"word": "sweep", "type": "v", "examples": [], "pron": "/swiːp/", "meaning": "quét dọn"},
+    {"word": "wipe", "type": "v", "examples": [], "pron": "/waɪp/", "meaning": "chùi, lau sạch"},
+    {"word": "throw out", "type": "v", "examples": [], "pron": "/θrəʊ aʊt/", "meaning": "vứt, bỏ đi"},
+    {"word": "vacuum", "type": "v", "examples": [], "pron": "/ˈvæk.juːm/", "meaning": "hút bụi"},
+    {"word": "cleaning", "type": "n", "examples": [], "pron": "/ˈkliː.nɪŋ/", "meaning": "việc dọn dẹp"},
+    {"word": "polish", "type": "v", "examples": [], "pron": "/ˈpɒl.ɪʃ/", "meaning": "đánh bóng"},
+    {"word": "fold", "type": "v", "examples": [], "pron": "/fəʊld/", "meaning": "gấp gọn, gập lại"},
+    {"word": "scrub", "type": "v", "examples": [], "pron": "/skrʌb/", "meaning": "chà, cọ rửa"},
+    {"word": "tighten", "type": "v", "examples": [], "pron": "/ˈtaɪ.tən/", "meaning": "thắt, vặn (chặt)"},
+    {"word": "make the bed", "type": "v", "examples": [], "pron": "/meɪk ðə bed/", "meaning": "dọn giường"},
+    {"word": "set the table", "type": "v", "examples": [], "pron": "/set ðəˈteɪ.bəl/", "meaning": "bày chén bát"},
+    {"word": "clear the table", "type": "v", "examples": [], "pron": "/klɪər ðəˈteɪ.bəl/", "meaning": "dọn dẹp chén bát"},
+    {"word": "mow the lawn", "type": "v", "examples": [], "pron": "/məʊ ðə lɔːn/", "meaning": "cắt cỏ"},
+    {"word": "dishwashing", "type": "n", "examples": [], "pron": "/dɪʃˈwɒʃ.ɪŋ/", "meaning": "việc rửa chén"},
+    {"word": "water the plant", "type": "v", "examples": [], "pron": "/ˈwɔː.tər ðəˈplɑːnt/", "meaning": "tưới cây"},
+    {"word": "clean the kitchen", "type": "v", "examples": [], "pron": "/kliːn ðə ˈkɪʧən/", "meaning": "lau dọn bếp"},
+    {"word": "Water the plants", "type": "v", "examples": [], "pron": "/ˈwɔː.tər ðəˈplɑːnt/", "meaning": "Tưới cây"},
+  ]
+};

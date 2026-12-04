@@ -1,8 +1,7 @@
-// VocaToUI: pool tu vung theo chu de (3K, IELTS 5K, 4000 x2, beginner reading, special, nail).
+// VocaToUI: pool tu vung theo chu de (3K, IELTS 5K, 4000 x2, beginner reading, special).
 // Dung o: trang Word Collection (duyet/hoc theo topic) + Quiz vocabulary (nguon boc cau hoi).
 // Gan len $rootScope.VocaToUI de cac controller con dung chung.
-var VocaToUI = VOCABULARY_DATA
-	.concat(NAIL_WORDS_DATA)
+var VocaToUI = VOCABULARY_DATA;
 
 // VocaForSearch: VocaToUI + cum can tra cuu (phrasal verb, BAT_QUI_TAC).
 // preProcess() tach moi dong en (<br>) thanh searchData[] -> o Search + tra dict khi click tu (getVocaFromDB).
@@ -30,7 +29,11 @@ const searchData = [];
 function preProcess() {
 	for (let k = 0; k < VocaForSearch.length; k++) {
 		const story = VocaForSearch[k];
-		if (story.en) {
+		if (Array.isArray(story.words)) {
+			for (let i = 0; i < story.words.length; i++) {
+				searchData.push(Helper_VocaWordToFull(story.words[i]));
+			}
+		} else if (story.en) {
 			const words = story.en.split('<br>');
 			searchData.push(...words);
 		}
@@ -874,7 +877,15 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 		// wordFull like:  Sea n /siː/ Biển
 		$scope.fetchSentences = function (wordFull) {
 			const word = Helper_GetVocaFromWordFull(wordFull);
-			return doFetchSentences(word, kAllStories)
+			const local = doFetchSentences(word, kAllStories);
+			if (local && local.length) return local;
+			try {
+				if (typeof Helper_GetBaseListenExample === 'function') {
+					const baseEx = Helper_GetBaseListenExample(word);
+					if (baseEx) return [baseEx];
+				}
+			} catch (e) { }
+			return local;
 		}
 
 		$scope.fetchSentenceSearch = function () {

@@ -95,10 +95,8 @@ function vocaPool() {
 	const pool = [];
 	for (let k = 0; k < kSTORIES.length; k++) {
 		const story = kSTORIES[k];
-		if (!story.en) continue;
-		const words = story.en.split('<br>').map(function (word) {
-			return Helper_SliceHalfString(Helper_hlUncNoun(word));
-		});
+		if (!Array.isArray(story.words)) continue;
+		const words = story.words.map(Helper_VocaWordToSlice);
 		for (let i = 0; i < words.length; i++) {
 			if (words[i] && words[i].full) pool.push({ word: words[i], cat: k });
 		}

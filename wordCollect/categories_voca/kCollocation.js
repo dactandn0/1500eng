@@ -439,5 +439,5 @@ function expandCollocationNames(list, verbMap) {
 }
 
 const kCollocation = expandCollocationNames(kCollocationRaw, kVerbForms).map(function (name) {
-    return { name: name, category_name: 'Collocation', color: '#581bff', noun: false };
+    return { word: name, type: 'phrase', examples: [], category_name: 'Collocation', color: '#581bff', noun: false };
 });

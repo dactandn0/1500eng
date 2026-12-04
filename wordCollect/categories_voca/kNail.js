@@ -37,7 +37,9 @@ const kNail = [
     'UV/LED nail lamp',
     'Ombre sponge',
 ].map(name => ({
-    name,
+    word: name,
+    type: 'noun',
+    examples: [],
     category_name: 'Nail',
     color: '#f3072f', //
     noun: true

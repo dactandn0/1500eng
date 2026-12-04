@@ -1,0 +1,27 @@
+const VOCAB_NUMBER = {
+  title: "number",
+  words: [
+    {"word": "decimal", "type": "n", "examples": [], "pron": "/ˈdes.ɪ.məl/", "meaning": "số thập phân"},
+    {"word": "fraction", "type": "n", "examples": [], "pron": "/ˈfræk.ʃən/", "meaning": "phân số"},
+    {"word": "percentage", "type": "n", "examples": [], "pron": "/pəˈsen.tɪdʒ/", "meaning": "phần trăm"},
+    {"word": "arithmetic", "type": "adjective, noun", "examples": [], "pron": "/əˈrɪθ.mə.tɪk/", "meaning": "số học"},
+    {"word": "plus", "type": "preposition", "examples": [], "pron": "/plʌs/", "meaning": "cộng"},
+    {"word": "minus", "type": "preposition", "examples": [], "pron": "/ˈmaɪ.nəs/", "meaning": "trừ"},
+    {"word": "multiply", "type": "v", "examples": [], "pron": "/ˈmʌl.tɪ.plaɪ/", "meaning": "nhân"},
+    {"word": "equal", "type": "adjective, verb", "examples": [], "pron": "/ˈiː.kwəl/", "meaning": "ngang bằng, bằng"},
+    {"word": "total", "type": "a", "examples": [], "pron": "/ˈtəʊ.təl/", "meaning": "tổng, tổng số"},
+    {"word": "dozen", "type": "n", "examples": [], "pron": "/ˈdʌz.ən/", "meaning": "tá (12 đơn vị)"},
+    {"word": "around", "type": "adverb", "examples": [], "pron": "/əˈraʊnd/", "meaning": "xung quanh"},
+    {"word": "zero", "type": "n", "examples": [], "pron": "/ˈzɪə.rəʊ/", "meaning": "số không"},
+    {"word": "hundred", "type": "n", "examples": [], "pron": "/ˈhʌn.drəd/", "meaning": "một trăm"},
+    {"word": "thousand", "type": "n", "examples": [], "pron": "/ˈθaʊ.zənd/", "meaning": "một nghìn"},
+    {"word": "million", "type": "n", "examples": [], "pron": "/ˈmɪl.jən/", "meaning": "một triệu"},
+    {"word": "half", "type": "n", "examples": [], "pron": "/hɑːf/", "meaning": "một nửa"},
+    {"word": "Cardinal number", "type": "n", "examples": [], "pron": "/ˈkɑr·dən·əl ˈnʌm·bər/", "meaning": "Số đếm"},
+    {"word": "Ordinal number", "type": "n", "examples": [], "pron": "/ˈɔr·dən·əl ˈnʌm·bər/", "meaning": "Số thứ tự"},
+    {"word": "Plus", "type": "preposition", "examples": [], "pron": "/plʌs/", "meaning": "Cộng"},
+    {"word": "Minus", "type": "preposition", "examples": [], "pron": "/ˈmaɪ.nəs/", "meaning": "Trừ"},
+    {"word": "Equal", "type": "adjective, verb", "examples": [], "pron": "/ˈiː.kwəl/", "meaning": "Ngang bằng, bằng"},
+    {"word": "Around", "type": "adverb", "examples": [], "pron": "/əˈraʊnd/", "meaning": "Khoảng"},
+  ]
+};

@@ -1,14 +1,12 @@
 
 document.write('<script src="./wordCollect/synonyms.js?v=20261201-1" type="text/javascript"></script>');
 document.write('<script src="./wordCollect/word_family.js?v=20261126-2" type="text/javascript"></script>');
-document.write('<script src="./wordCollect/vocabulary.js?v=20261128-2" type="text/javascript"></script>');
-document.write('<script src="./wordCollect/nail_words_data.js" type="text/javascript"></script>');
 
 
 var app = angular.module("wordCollectApp", []);
 app.controller("wordCollectCtrl", function($scope, $rootScope, $timeout, $filter) {
 
-const kSTORIES = $rootScope.VocaToUI || [];
+const kSTORIES = ($rootScope.VocaToUI || []).concat(typeof CATEGORIES_VOCA_DATA !== 'undefined' ? CATEGORIES_VOCA_DATA : []);
 
 $scope.storyTitles = []; 
 $scope.storyId = -1;
@@ -69,7 +67,7 @@ $scope.wordClick = function (ev, word) {
 	try { IndexCtrlScope.Index_Speak(ev, word.full); } catch (e) {}
 	var head = $scope.wordHead(word.full);
 	if (!($scope.exSent[head])) {
-		$scope.exSent[head] = { loading: false, list: fetchLocalExamples(head) };
+		$scope.exSent[head] = { loading: false, list: fetchLocalExamples(word) };
 	}
 	// toggle: dang mo thi dong, nguoc lai dong word khac + mo word nay
 	$scope.openExHead = ($scope.openExHead === head) ? null : head;
@@ -85,12 +83,30 @@ $scope.speakSentence = function (ev, sen) {
 	} catch (e) {}
 };
 
-function fetchLocalExamples(head) {
-	try {
-		var r = IndexCtrlScope.fetchSentences(head);
-		if (r && r.length) return r.slice(0, 2);
-	} catch (e) {}
-	return [];
+function fetchLocalExamples(word) {
+	var list = [];
+	if (word && Array.isArray(word.examples)) {
+		for (var i = 0; i < word.examples.length; i++) {
+			var ex = String(word.examples[i] == null ? '' : word.examples[i]).trim();
+			if (ex) list.push(ex);
+		}
+	}
+	if (!list.length && typeof Helper_GetBaseListenExample === 'function') {
+		try {
+			var baseEx = Helper_GetBaseListenExample(word);
+			if (baseEx) list.push(baseEx);
+		} catch (e) {}
+	}
+	if (!list.length) {
+		try {
+			var head = '';
+			if (word && typeof word === 'object') head = $scope.wordHead(word.full || word.word || '');
+			else head = $scope.wordHead(word || '');
+			var r = IndexCtrlScope.fetchSentences(head);
+			if (r && r.length) list = r.slice(0, 2);
+		} catch (e2) {}
+	}
+	return list.slice(0, 2);
 }
 
 $scope.acc_isShow = function (id) {
@@ -147,9 +163,7 @@ $scope.preProcess = function () {
 	$scope.totalWords = 0;
 	for (let k = 0; k < kSTORIES.length; k++) {
 		const story = kSTORIES[k];
-		const words = story.en.split('<br>').map((word) => {
-			return Helper_SliceHalfString(Helper_hlUncNoun(word));
-		});
+		const words = Array.isArray(story.words) ? story.words.map(Helper_VocaWordToSlice) : [];
 		$scope.storyTitles.push({
 			title: story.title,
 			num: words.length,

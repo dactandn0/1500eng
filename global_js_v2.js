@@ -142,51 +142,269 @@ window.Helper_Speak = function(event, txt) {
 
 
 
-// Tìm ký tự ch đầu tiên nằm NGOÀI các thẻ <...> (tránh '/' trong tag đóng </x1x> do highlight chèn vào)
-function sliceIndexOutsideTags(str, ch) {
-    let inTag = false;
-    for (let i = 0; i < str.length; i++) {
-        const c = str[i];
-        if (c === '<') inTag = true;
-        else if (c === '>') inTag = false;
-        else if (c === ch && !inTag) return i;
-    }
-    return -1;
+// New vocabulary schema: {word, type, pronunciation, meaning, examples}.
+// Build the legacy "word (pos) /ipa/ meaning" string used by search/toast/quiz.
+function Helper_VocaWordToFull(w) {
+	if (w == null) return '';
+	if (typeof w === 'string') return w;
+	if (w.full) return w.full;
+	var s = String(w.word || w.name || '').trim();
+	var type = String(w.type || w.pos || '').trim();
+	if (type) s += ' (' + type + ')';
+	var pron = String(w.pronunciation || w.ipa || '').trim();
+	if (pron) s += ' ' + pron;
+	var meaning = String(w.meaning || w.vi || '').trim();
+	if (meaning) s += ' ' + meaning;
+	return s.trim();
 }
 
-window.Helper_SliceHalfString = function(str) {
-    let partOne = "";
-    let partTwo = "";
+function Helper_VocaWordToSlice(w) {
+	var isObj = w && typeof w === 'object';
+	var word = isObj ? String(w.word || w.name || '').trim() : String(w == null ? '' : w).trim();
+	var type = isObj ? String(w.type || '').trim() : '';
+	var meaning = isObj ? String(w.meaning || '').trim() : '';
+	var pronunciation = isObj ? String(w.pronunciation || '').trim() : '';
+	var full = Helper_VocaWordToFull(w);
+	var p1 = word + (type ? ' (' + type + ')' : '');
+	if (typeof Helper_hlUncNoun === 'function') p1 = Helper_hlUncNoun(p1);
+	var p2 = (pronunciation ? pronunciation + ' ' : '') + meaning;
+	return {
+		p1: p1,
+		p2: p2,
+		full: full,
+		word: word,
+		type: type,
+		meaning: meaning,
+		pronunciation: pronunciation,
+		examples: (isObj && Array.isArray(w.examples)) ? w.examples : []
+	};
+}
 
-    const closeBracketIndex = sliceIndexOutsideTags(str, ')');
-    const slashIndex = sliceIndexOutsideTags(str, '/');
+var Helper_BaseListenExampleCache = Object.create(null);
+var Helper_BaseListenExampleIndex = null;
 
-    // 1. Ưu tiên cắt theo dấu ')' nếu có
-    if (closeBracketIndex !== -1) {
-        partOne = str.substring(0, closeBracketIndex + 1).trim();
-        partTwo = str.substring(closeBracketIndex + 1).trim();
-    } 
-    // 2. Nếu không có ')', cắt trước dấu '/' IPA đầu tiên
-    else if (slashIndex !== -1) {
-        partOne = str.substring(0, slashIndex).trim();
-        partTwo = str.substring(slashIndex).trim();
-    } 
-    // 3. Dự phòng cho chuỗi chỉ gồm mỗi từ và nghĩa (không loại từ, không IPA)
-    else {
-        const arr = str.split(" ");
-        if (arr.length === 1) {
-            partOne = str;
-            partTwo = ' /unknown/';
-        } else {
-            const mm = Math.floor(arr.length / 2);
-            partOne = arr.slice(0, mm).join(" ");
-            partTwo = arr.slice(mm).join(" ");
-        }
-    }
+function Helper_BaseListenEscapeHtml(s) {
+	return String(s == null ? '' : s)
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;')
+		.replace(/'/g, '&#39;');
+}
 
-    return {
-        p1: partOne,
-        p2: partTwo,
-        full: str
-    };
-};
+function Helper_BaseListenTokenize(text) {
+	var s = String(text == null ? '' : text);
+	var re = /[A-Za-z0-9\u00C0-\u024F]+(?:['\u2019][A-Za-z0-9\u00C0-\u024F]+)*/g;
+	var out = [];
+	var m;
+	while ((m = re.exec(s))) {
+		out.push({ text: m[0], lower: m[0].toLowerCase(), start: m.index, end: m.index + m[0].length });
+	}
+	return out;
+}
+
+function Helper_BaseListenSources() {
+	var out = [];
+	function add(arr) {
+		if (Array.isArray(arr)) out.push(arr);
+	}
+	try { if (typeof LISTEN_DATA_VOA !== 'undefined') add(LISTEN_DATA_VOA); } catch (e) { }
+	try { if (typeof LISTEN_DATA_SELAA !== 'undefined') add(LISTEN_DATA_SELAA); } catch (e) { }
+	try { if (typeof LISTEN_DATA_MUSIC !== 'undefined') add(LISTEN_DATA_MUSIC); } catch (e) { }
+	try { if (typeof LISTEN_DATA_ENC !== 'undefined') add(LISTEN_DATA_ENC); } catch (e) { }
+	try { if (typeof LISTEN_DATA_SSV5 !== 'undefined') add(LISTEN_DATA_SSV5); } catch (e) { }
+	try { if (typeof LISTEN_DATA_LPTD !== 'undefined') add(LISTEN_DATA_LPTD); } catch (e) { }
+	try { if (typeof LISTEN_DATA_AEF_5_SB !== 'undefined') add(LISTEN_DATA_AEF_5_SB); } catch (e) { }
+	try { if (typeof LISTEN_DATA_AEF_5_WB !== 'undefined') add(LISTEN_DATA_AEF_5_WB); } catch (e) { }
+	try { if (typeof LISTEN_DATA_TFL !== 'undefined') add(LISTEN_DATA_TFL); } catch (e) { }
+	try { if (typeof LISTEN_DATA_FRIENDS !== 'undefined') add(LISTEN_DATA_FRIENDS); } catch (e) { }
+	try { if (typeof LISTEN_DATA_TIKTOK !== 'undefined') add(LISTEN_DATA_TIKTOK); } catch (e) { }
+	try { if (typeof LISTEN_DATA_NAIL1 !== 'undefined') add(LISTEN_DATA_NAIL1); } catch (e) { }
+	return out;
+}
+
+function Helper_BaseListenBuildIndex() {
+	var refs = [];
+	var byToken = Object.create(null);
+	var seenLesson = Object.create(null);
+	var sources = Helper_BaseListenSources();
+	function addLesson(lesson) {
+		if (!lesson || !Array.isArray(lesson.subs)) return;
+		var key = String(lesson.id || '') + '\u0001' + String(lesson.title || '') + '\u0001' + lesson.subs.length;
+		if (seenLesson[key]) return;
+		seenLesson[key] = true;
+		for (var i = 0; i < lesson.subs.length; i++) {
+			var sub = lesson.subs[i];
+			if (!sub) continue;
+			var en = String(sub.en == null ? '' : sub.en).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+			if (!en) continue;
+			var tokens = Helper_BaseListenTokenize(en);
+			if (!tokens.length) continue;
+			var ref = { en: en, tokens: tokens, lesson: lesson, sub: sub, order: refs.length };
+			refs.push(ref);
+			var seenTok = Object.create(null);
+			for (var j = 0; j < tokens.length; j++) {
+				var tok = tokens[j].lower;
+				if (seenTok[tok]) continue;
+				seenTok[tok] = true;
+				if (!byToken[tok]) byToken[tok] = [];
+				byToken[tok].push(ref);
+			}
+		}
+	}
+	for (var s = 0; s < sources.length; s++) {
+		var list = sources[s];
+		for (var k = 0; k < list.length; k++) addLesson(list[k]);
+	}
+	Helper_BaseListenExampleIndex = { refs: refs, byToken: byToken };
+	return Helper_BaseListenExampleIndex;
+}
+
+function Helper_BaseListenHead(word) {
+	var s = '';
+	if (word && typeof word === 'object') s = String(word.word || word.name || '');
+	else s = String(word == null ? '' : word);
+	if (!s) return '';
+	try { if (typeof Helper_GetVocaFromWordFull === 'function') s = Helper_GetVocaFromWordFull(s); } catch (e) { }
+	try { if (typeof Helper_RemoveHTMLtag === 'function') s = Helper_RemoveHTMLtag(s); } catch (e) { }
+	s = s.replace(/\s*\([^)]*\)\s*/g, ' ');
+	s = s.replace(/\/[^/]*\//g, ' ');
+	s = s.split('/')[0];
+	s = s.replace(/[\u2018\u2019]/g, "'");
+	s = s.replace(/\s+/g, ' ').trim();
+	s = s.replace(/^[\-•*+\s]+/, '').replace(/[\s:;,.!?-]+$/, '');
+	return s;
+}
+
+function Helper_BaseListenWordForms(word) {
+	var w = String(word || '').toLowerCase().trim();
+	var forms = Object.create(null);
+	if (!w) return [];
+	forms[w] = true;
+	function add(v) {
+		v = String(v == null ? '' : v).toLowerCase().trim();
+		if (v) forms[v] = true;
+	}
+	try {
+		add(Helper_N_V_Add_S_ES(w));
+		add(Helper_N_V_Add_ING(w));
+		add(Helper_Add_ED(w));
+		add(Helper_A_Add_LY(w));
+		add(Helper_A_Add_ER(w));
+		add(Helper_A_Add_EST(w));
+	} catch (e) { }
+	if (/ies$/.test(w)) add(w.slice(0, -3) + 'y');
+	else if (/es$/.test(w)) add(w.slice(0, -2));
+	if (/s$/.test(w) && !/ss$/.test(w)) add(w.slice(0, -1));
+	if (/ied$/.test(w)) add(w.slice(0, -3) + 'y');
+	else if (/ed$/.test(w)) add(w.slice(0, -2));
+	if (/ing$/.test(w)) {
+		add(w.slice(0, -3));
+		add(w.slice(0, -3) + 'e');
+		if (w.length > 4) add(w.slice(0, -4));
+	}
+	return Object.keys(forms);
+}
+
+function Helper_BaseListenPhraseVariants(seq) {
+	var out = [seq];
+	if (!seq.length) return out;
+	var forms = Helper_BaseListenWordForms(seq[0]);
+	for (var i = 0; i < forms.length; i++) {
+		if (forms[i] === seq[0]) continue;
+		var v = seq.slice();
+		v[0] = forms[i];
+		out.push(v);
+	}
+	return out;
+}
+
+function Helper_BaseListenPhraseMatch(ref, seq) {
+	var toks = ref.tokens;
+	if (!seq.length || seq.length > toks.length) return null;
+	for (var i = 0; i + seq.length <= toks.length; i++) {
+		var ok = true;
+		for (var j = 0; j < seq.length; j++) {
+			if (toks[i + j].lower !== seq[j]) { ok = false; break; }
+		}
+		if (ok) return { start: toks[i].start, end: toks[i + seq.length - 1].end };
+	}
+	return null;
+}
+
+function Helper_BaseListenSingleMatch(ref, forms) {
+	for (var f = 0; f < forms.length; f++) {
+		for (var i = 0; i < ref.tokens.length; i++) {
+			if (ref.tokens[i].lower === forms[f]) {
+				return { start: ref.tokens[i].start, end: ref.tokens[i].end };
+			}
+		}
+	}
+	return null;
+}
+
+function Helper_BaseListenHighlight(text, match) {
+	return Helper_BaseListenEscapeHtml(text.slice(0, match.start)) +
+		'<b>' + Helper_BaseListenEscapeHtml(text.slice(match.start, match.end)) + '</b>' +
+		Helper_BaseListenEscapeHtml(text.slice(match.end));
+}
+
+function Helper_GetBaseListenExample(word) {
+	var head = Helper_BaseListenHead(word);
+	if (!head) return null;
+	var key = head.toLowerCase();
+	if (Object.prototype.hasOwnProperty.call(Helper_BaseListenExampleCache, key)) {
+		return Helper_BaseListenExampleCache[key];
+	}
+	var index = Helper_BaseListenExampleIndex || Helper_BaseListenBuildIndex();
+	if (!index || !index.refs.length) return null;
+	var tokens = Helper_BaseListenTokenize(head);
+	if (!tokens.length) {
+		Helper_BaseListenExampleCache[key] = null;
+		return null;
+	}
+	var seq = tokens.map(function (t) { return t.lower; });
+	var candidates = [];
+	var seen = new Set();
+	function addRefsFor(form) {
+		var arr = index.byToken[form];
+		if (!arr) return;
+		for (var i = 0; i < arr.length; i++) {
+			if (seen.has(arr[i])) continue;
+			seen.add(arr[i]);
+			candidates.push(arr[i]);
+		}
+	}
+	candidates.sort(function (a, b) { return a.order - b.order; });
+	var i, m;
+	if (seq.length === 1) {
+		var forms = Helper_BaseListenWordForms(seq[0]);
+		for (i = 0; i < forms.length; i++) addRefsFor(forms[i]);
+		candidates.sort(function (a, b) { return a.order - b.order; });
+		for (i = 0; i < candidates.length; i++) {
+			m = Helper_BaseListenSingleMatch(candidates[i], forms);
+			if (m) {
+				var html = Helper_BaseListenHighlight(candidates[i].en, m);
+				Helper_BaseListenExampleCache[key] = html;
+				return html;
+			}
+		}
+	} else {
+		var firstForms = Helper_BaseListenWordForms(seq[0]);
+		for (i = 0; i < firstForms.length; i++) addRefsFor(firstForms[i]);
+		candidates.sort(function (a, b) { return a.order - b.order; });
+		var variants = Helper_BaseListenPhraseVariants(seq);
+		for (i = 0; i < candidates.length; i++) {
+			for (var v = 0; v < variants.length; v++) {
+				m = Helper_BaseListenPhraseMatch(candidates[i], variants[v]);
+				if (m) {
+					var html2 = Helper_BaseListenHighlight(candidates[i].en, m);
+					Helper_BaseListenExampleCache[key] = html2;
+					return html2;
+				}
+			}
+		}
+	}
+	Helper_BaseListenExampleCache[key] = null;
+	return null;
+}

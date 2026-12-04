@@ -77,9 +77,19 @@ const kVegetableOthers = [
 
 const kVegetable = [
   ...kVegetableNouns.map((name) => ({
-    name,
+    word: name,
+    type: 'noun',
+    examples: [],
     category_name: 'Vegetable',
     color: '#ff5303',
     noun: true,
+  })),
+  ...kVegetableOthers.map((name) => ({
+    word: name,
+    type: name === 'ripe' ? 'adjective' : 'verb',
+    examples: [],
+    category_name: 'Vegetable',
+    color: '#ff5303',
+    noun: false,
   }))
 ];

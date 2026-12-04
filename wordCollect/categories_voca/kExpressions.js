@@ -67,7 +67,9 @@ const kExpressions = [
 
 ].map(name => {
     return {
-        name: name,
+        word: name,
+        type: 'phrase',
+        examples: [],
         category_name: 'Expressions',
         color: '#7700ff',
         noun: true

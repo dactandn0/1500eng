@@ -1,0 +1,25 @@
+const VOCAB_DRINK = {
+  title: "drink",
+  words: [
+    {"word": "juice", "type":"n", "examples": [], "pron": "/dʒuːs/", "meaning": "nước ép"},
+    {"word": "lemonade", "type":"n", "examples": [], "pron": "/lɛm.əˈneɪd/", "meaning": "nước chanh"},
+    {"word": "beer", "type":"n", "examples": [], "pron": "/bɪr/", "meaning": "bia"},
+    {"word": "soda", "type":"n", "examples": [], "pron": "/ˈsoʊdə/", "meaning": "sô-đa"},
+    {"word": "cider", "type":"n", "examples": [], "pron": "/ˈsaɪdər/", "meaning": "rượu táo"},
+    {"word": "rum", "type":"n", "examples": [], "pron": "/rʌm/", "meaning": "rượu rum"},
+    {"word": "ginger ale", "type":"n", "examples": [], "pron": "/ˈʤɪnʤər eɪl/", "meaning": "nước gừng"},
+    {"word": "champagne", "type":"n", "examples": [], "pron": "/ʃæmˈpeɪn/", "meaning": "rượu sâm panh"},
+    {"word": "malt", "type":"n", "examples": [], "pron": "/mɔːlt/", "meaning": "mạch nha"},
+    {"word": "barley", "type":"n", "examples": [], "pron": "/ˈbɑːr.li/", "meaning": "lúa mạch"},
+    {"word": "distillery", "type":"n", "examples": [], "pron": "/dɪˈstɪləri/", "meaning": "nhà máy rượu"},
+    {"word": "coffee", "type":"n", "examples": [], "pron": "/ˈkɔː.fi/", "meaning": "cà phê"},
+    {"word": "milk", "type":"n", "examples": [], "pron": "/mɪlk/", "meaning": "sữa"},
+    {"word": "tea", "type":"n", "examples": [], "pron": "/tiː/", "meaning": "trà"},
+    {"word": "red wine", "type":"n", "examples": [], "pron": "/rɛd waɪn/", "meaning": "rượu vang đỏ"},
+    {"word": "non-alcoholic", "type": "a", "examples": [], "pron": "/nɑːn æl.kəˈhɒl.ɪk/", "meaning": "không cồn"},
+    {"word": "full-cream", "type": "a", "examples": [], "pron": "/fʊl ˈkriːm/", "meaning": "nguyên kem"},
+    {"word": "herbal", "type": "a", "examples": [], "pron": "/ˈhɜːr.bəl/", "meaning": "(chứa) thảo mộc"},
+    {"word": "evaporation", "type":"n", "examples": [], "pron": "/ɪvæpəˈreɪʃn/", "meaning": "bay hơi"},
+    {"word": "mineral water", "type":"n", "examples": [], "pron": "/ˈmɪn.ər.əl ˈwɔː.tər/", "meaning": "nước khoáng"},
+  ]
+};

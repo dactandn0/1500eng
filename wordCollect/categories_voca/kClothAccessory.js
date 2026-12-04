@@ -103,5 +103,5 @@ const kClothAccessory = [
     'tights',			// quần tất (số nhiều)
     'stocking'			// tất dài, vớ dài
 ].map(function (name) {
-	return { name: name, category_name: 'ClothAccessory', color: '#003cff', noun: true };
+	return { word: name, type: 'noun', examples: [], category_name: 'ClothAccessory', color: '#003cff', noun: true };
 });

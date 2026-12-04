@@ -25,24 +25,24 @@ Square (n) móng dáng vuông là kiểu có các cạnh bên thẳng đứng v�
 Round (n) móng dáng tròn là kiểu móng được dũa theo đường cong tự nhiên của đầu ngón tay, rất dễ chăm sóc. <br>\
 Apex (n) điểm mút (hoặc đỉnh móng) là phần dày nhất nằm ở trung tâm móng giúp chịu lực và nâng đỡ cấu trúc móng nối dài.<br>\
 Cure (v) [Nail] quá trình sấy khô gel hoặc acrylic bằng đèn LED hoặc UV. <br>\
-Cuticle nippers<br>\
-Cuticle pusher<br>\
-Nail clippers<br>\
-Nail file<br>\
-Nail buffer<br>\
-E-file / Nail drill<br>\
-Drill bit<br>\
-Nail polish brush<br>\
-Nail art brush<br>\
-Base coat<br>\
-Top coat<br>\
-Gel polish<br>\
-Gel cleanser<br>\
-Gel remover<br>\
-UV/LED nail lamp<br>\
-Lint-free wipes<br>\
-Cuticle oil<br>\
-Ombre sponge<br>\
+Cuticle nippers (n) kìm cắt viền móng<br>\
+Cuticle pusher (n) que đẩy viền móng<br>\
+Nail clippers (n) kìm cắt móng<br>\
+Nail file (n) giấy nhám móng<br>\
+Nail buffer (n) bột dưỡng móng<br>\
+E-file / Nail drill (n) máy khoan móng <br>\
+Drill bit (n) đầu khoan<br>\
+Nail polish brush (n) bàn chải sơn móng<br>\
+Nail art brush (n) bàn chải nghệ thuật móng<br>\
+Base coat (n) sơn lót<br>\
+Top coat (n) sơn bóng<br>\
+Gel polish (n) sơn gel<br>\
+Gel cleanser (n) dung dịch làm sạch gel<br>\
+Gel remover (n) dung dịch tẩy gel<br>\
+UV/LED nail lamp (n) đèn sấy gel<br>\
+Lint-free wipes (n) giấy lau không xơ<br>\
+Cuticle oil (n) dầu dưỡng viền móng<br>\
+Ombre sponge (n) bông ombre\
 "
 }
 

@@ -338,10 +338,12 @@ const VOCABULARY_DATA = [
 ]
 
 let SAME_SOUND_DATA = [
+    "mop | map | mat",
+
     // /w/ + vowel, different endings
-    "word | work | worse | worth",		// ký tự | công việc
+    "word | work | worse | worth",
     "walk | wall | want | wash",
-    "way | wait | wake | wave",
+    "way | wait | wake | wave | wipe",    // lối
     "week | weed | wheel | weave",
 
     // /b/ + vowel, different endings

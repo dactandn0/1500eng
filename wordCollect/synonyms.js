@@ -7,6 +7,13 @@ var SYNONYMS = [{ title: "Synonyms", en: "" }];
 
 let SynonymData = [
 	{
+		words: "create | produce",
+		casual: "create",
+		type: "v",
+		mean: "tạo ra, sản xuất"
+	}
+	,
+	{
 		words: "vulnerability | weakness | fragility | susceptibility",
 		casual: "Weakness",
 		type: "n",
@@ -621,6 +628,12 @@ let SynonymData = [
 		mean: "hoàn toàn, tuyệt đối"
 	},
 	{
+		words:"near | close | nearby | adjacent",
+		casual: "near",
+		type: "prep,adv,a",
+		mean: "gần, lân cận"
+	},
+	{
 		words: "underneath | under | beneath | below | downstairs",
 		casual: "under",
 		type: "prep,adv",
@@ -633,7 +646,13 @@ let SynonymData = [
 		mean: "cuộc hẹn, cuộc gặp"
 	},
 	{
-		words: "service | assistance | support | aid | help",
+		words: "cabinet | cupboard | locker",
+		casual: "cabinet",
+		type: "n",
+		mean: "tủ có cánh mở + kệ"
+	},
+	{
+		words: "service | assistance | assist | support | aid | help",
 		casual: "help",
 		type: "n, v",
 		mean: "sự giúp đỡ, hỗ trợ"
@@ -691,6 +710,12 @@ let SynonymData = [
 		casual: "job",
 		type: "n",
 		mean: "công việc, nghề nghiệp"
+	},
+	{
+		words:"funny | humorous | amusing | comical | hilarious",
+		casual: "funny",
+		type: "a",
+		mean: "hài hước, buồn cười"
 	},
 	{
 		words: "kid | child",

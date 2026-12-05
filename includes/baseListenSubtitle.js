@@ -279,6 +279,28 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 					}
 					return marks;
 				}
+				function matchHighlightSeqAt(tokens, seqs, start) {
+					let best = 0;
+					const max = tokens.length - start;
+					for (let s = 0; s < seqs.length; s++) {
+						const seq = seqs[s];
+						if (!seq || !seq.length || seq.length > max || seq.length <= best) continue;
+						let ok = true;
+						for (let j = 0; j < seq.length; j++) {
+							const a = tokens[start + j].lower;
+							const b = seq[j];
+							let matched = (a === b);
+							if (!matched && typeof highlightTokenMatches === 'function') {
+								matched = highlightTokenMatches(b, a, true);
+							} else if (!matched && typeof highlightPluralForm === 'function') {
+								matched = highlightPluralForm(b) === a || highlightPluralForm(a) === b;
+							}
+							if (!matched) { ok = false; break; }
+						}
+						if (ok) best = seq.length;
+					}
+					return best;
+				}
 				function highlightHtml(text, seqs) {
 					const s = String(text || '');
 					if (!seqs || !seqs.length) return escapeHtmlText(s);
@@ -297,10 +319,10 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 							i++;
 							continue;
 						}
-						let j = i;
-						while (j + 1 < tokens.length && marks[j + 1]) j++;
+						let spanLen = matchHighlightSeqAt(tokens, seqs, i);
+						if (spanLen < 1) spanLen = 1;
 						const start = tokens[i].start;
-						const end = tokens[j].end;
+						const end = tokens[i + spanLen - 1].end;
 						const phrase = s.slice(start, end);
 						let color = '';
 						if (typeof getHighlightCategory === 'function') {
@@ -310,7 +332,7 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 						const style = color ? ' style="color:' + escapeHtmlText(color) + '"' : '';
 						out += '<span class="watch-hl"' + style + '>' + escapeHtmlText(phrase) + '</span>';
 						last = end;
-						i = j + 1;
+						i += spanLen;
 					}
 					out += escapeHtmlText(s.slice(last));
 					return out;

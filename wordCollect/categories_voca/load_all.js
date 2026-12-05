@@ -4,7 +4,7 @@ document.write('<script src="wordCollect/categories_voca/vocab_daily_activities.
 document.write('<script src="wordCollect/categories_voca/vocab_sea.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_number.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_shopping.js?v=20261205-2" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/VOCAB_FURNITURE.js?v=20261205-2" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/vocab_furniture.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_friends.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_kitchen.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_jewellery.js?v=20261205-2" type="text/javascript"></script>');

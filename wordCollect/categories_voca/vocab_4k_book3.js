@@ -61,7 +61,7 @@ const VOCAB_4K_BOOK3 = {
     { "word": "supposedly", "type": "adv", "examples": [], "pron": "/sǝ'pauzidli/", "meaning": "(adv) được cho là" },
     { "word": "tuna", "type": "n", "examples": [], "pron": "/'tju:nǝ/", "meaning": "(n) cá ngừ" },
     { "word": "urgently", "type": "", "examples": [], "pron": "/3:dzǝntli/", "meaning": "(adv) khẩn cấp, gấp" },
-    { "word": "tease", "type": "noun, verb", "examples": ["She likes to tease her little brother."], "pron": "/tiːz/", "meaning": "(n)người hay chọc, trêu chọc(tức)" },
-    { "word": "valentine", "type": "n", "examples": ["He gave his girlfriend a valentine gift."], "pron": "/ˈvæləntaɪn/", "meaning": "lễ tình nhân" },
+    { "word": "tease", "type": "n, v", "examples": [], "pron": "/tiːz/", "meaning": "(n)người hay chọc, trêu chọc(tức)" },
+    { "word": "valentine", "type": "n", "examples": [], "pron": "/ˈvæləntaɪn/", "meaning": "lễ tình nhân" },
   ]
 };

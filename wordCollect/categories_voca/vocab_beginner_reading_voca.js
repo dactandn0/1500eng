@@ -1,7 +1,6 @@
 const VOCAB_BEGINNER_READING_VOCA = {
   title: "Beginner_reading_voca",
   words: [
-    {"word": "always", "type": "adverb", "examples": [], "meaning": "luôn luôn"},
     {"word": "consistent", "type": "a", "examples": [], "meaning": "nhất quán, đều đặn (with sth, in doing sth)"},
     {"word": "absolutely", "type": "adverb", "examples": [], "meaning": "hoàn toàn"},
     {"word": "extinguish", "type":"v", "examples": [], "pron": "/ɪkˈstɪŋɡwɪʃ/", "meaning": "dập tắt"},

@@ -54,7 +54,7 @@ const VOCAB_BANKING = {
     {"word": "Staff movements", "type": "n", "examples": [], "pron": "/stæf ˈmuːvmənts/", "meaning": "Luân chuyển nhân sự"},
     {"word": "Co-ordinate", "type":"v", "examples": [], "pron": "/koʊˈɔrdəˌneɪt/", "meaning": "Phối hợp, sắp xếp"},
     {"word": "Communicate", "type":"v", "examples": [], "pron": "/kəˈmjuːnɪˌkeɪt/", "meaning": "Giao tiếp"},
-    {"word": "Abroad", "type": "adverb", "examples": [], "pron": "/əˈbrɔd/", "meaning": "Ở nước ngoài"},
+    {"word": "abroad", "type": "adverb", "examples": [], "pron": "/əˈbrɔd/", "meaning": "Ở nước ngoài"},
     {"word": "Cash machine", "type": "n", "examples": [], "pron": "/kæʃ məˈʃiːn/", "meaning": "Máy rút tiền"},
     {"word": "In-house", "type": "a", "examples": [], "pron": "/ˈɪnhaʊs/", "meaning": "Tiến hành trong một tổ chức"},
     {"word": "Back-office", "type": "n", "examples": [], "pron": "/bæk ˈɒfɪs/", "meaning": "Văn phòng hành chính"},

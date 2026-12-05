@@ -8,13 +8,11 @@ const kOther = filterUniqueHighlights(kApp_Categories).map(function (name) {
 });
 
 kApp_Categories = (typeof kVegetable !== 'undefined' ? kVegetable : [])
-	.concat(typeof kPersonality !== 'undefined' ? kPersonality : [])
 	.concat(typeof kClothAccessory !== 'undefined' ? kClothAccessory : [])
 	.concat(typeof kExpressions !== 'undefined' ? kExpressions : [])
 	.concat(typeof kHousing !== 'undefined' ? kHousing : [])
 	.concat(typeof kCollocation !== 'undefined' ? kCollocation : [])
 	.concat(typeof kHousePart !== 'undefined' ? kHousePart : [])
-	.concat(typeof kHumanBodyParts !== 'undefined' ? kHumanBodyParts : [])
 	.concat(typeof kNail !== 'undefined' ? kNail : [])
 	.concat(kOther);
 
@@ -166,12 +164,19 @@ function highlightTokenMatches(entryToken, textToken, allowPlural) {
 	return highlightPluralForm(a) === b || highlightPluralForm(b) === a;
 }
 
-function getHighlightEntries() {
+let highlightEntriesCache = null;
+let highlightEntriesByFirstToken = null;
+
+function normalizeHighlightWord(value) {
+	return String(value == null ? '' : value).trim().replace(/\s+/g, ' ').toLowerCase();
+}
+
+function getBaseHighlightEntries() {
 	const raw = Array.isArray(kApp_Categories)
 		? kApp_Categories
 		: String(kApp_Categories == null ? '' : kApp_Categories).split(/[\n,]+/);
-		const seenByCategory = Object.create(null);
-		const entries = [];
+	const seenByCategory = Object.create(null);
+	const entries = [];
 	raw.forEach(function (item) {
 		const isObj = item && typeof item === 'object';
 		const categoryName = isObj ? String(item.category_name || item.category || 'Other') : 'Other';
@@ -183,7 +188,7 @@ function getHighlightEntries() {
 				type: String(item.type || (item.noun ? 'noun' : '')).trim(),
 				examples: Array.isArray(item.examples) ? item.examples : [],
 				category_name: categoryName,
-				color: String(item.color || '#ee02e2'),
+				color: String(item.color || '').trim() || '#ff5303',
 				noun: explicitNotNoun ? false : (explicitNoun || categoryName === 'Vegetable')
 			}
 			: {
@@ -191,13 +196,69 @@ function getHighlightEntries() {
 				type: 'word',
 				examples: [],
 				category_name: 'Other',
-				color: '#ee02e2',
+				color: '#ff5303',
 				noun: false
 			};
 		const key = String(categoryName || 'Other').toLowerCase() + '\u0000' + entry.name.toLowerCase();
 		if (!entry.name || seenByCategory[key]) return;
 		seenByCategory[key] = true;
 		entries.push(entry);
+	});
+	return entries;
+}
+
+function getVocabHighlightEntries() {
+	const topics = (typeof VOCABULARY_DATA !== 'undefined' && Array.isArray(VOCABULARY_DATA)) ? VOCABULARY_DATA : [];
+	const entries = [];
+	topics.forEach(function (topic) {
+		if (!topic || !Array.isArray(topic.words)) return;
+		const categoryName = String(topic.title || '').trim();
+		if (!categoryName) return;
+		const categoryColor = String(topic.color || '#ff5303').trim() || '#ff5303';
+		topic.words.forEach(function (item) {
+			const isObj = item && typeof item === 'object';
+			const name = String(isObj ? (item.word || item.name || '') : item).trim();
+			if (!name) return;
+			const type = isObj ? String(item.type || (item.noun ? 'noun' : '')).trim() : 'word';
+			const explicitNoun = isObj && (item.noun === true || item.isNoun === true);
+			const explicitNotNoun = isObj && (item.noun === false || item.isNoun === false);
+			entries.push({
+				name: name,
+				type: type,
+				examples: isObj && Array.isArray(item.examples) ? item.examples : [],
+				category_name: categoryName,
+				color: (isObj && String(item.color || '').trim()) || categoryColor,
+				noun: explicitNotNoun ? false : (explicitNoun || /\b(n|noun)\b/i.test(type) || categoryName.toLowerCase() === 'vegetable')
+			});
+		});
+	});
+	return entries;
+}
+
+function getHighlightEntries() {
+	if (highlightEntriesCache) return highlightEntriesCache;
+	const seen = Object.create(null);
+	const entries = [];
+	getBaseHighlightEntries().concat(getVocabHighlightEntries()).forEach(function (entry) {
+		const key = normalizeHighlightWord(entry.name);
+		if (!key || seen[key]) return;
+		seen[key] = true;
+		entries.push(entry);
+	});
+	highlightEntriesCache = entries;
+	highlightEntriesByFirstToken = Object.create(null);
+	function addToIndex(token, entry) {
+		if (!token) return;
+		if (!highlightEntriesByFirstToken[token]) highlightEntriesByFirstToken[token] = [];
+		highlightEntriesByFirstToken[token].push(entry);
+	}
+	entries.forEach(function (entry) {
+		const tokens = normalizeHighlightWord(entry.name).split(' ');
+		addToIndex(tokens[0], entry);
+		if (tokens.length === 1 && entry.noun === true) {
+			const plural = highlightPluralForm(tokens[0]);
+			if (plural && plural !== tokens[0]) addToIndex(plural, entry);
+		}
 	});
 	return entries;
 }
@@ -211,10 +272,12 @@ function getHighlightCategories(word) {
 		.replace(/^[^a-z0-9\u00C0-\u024F]+|[^a-z0-9\u00C0-\u024F]+$/g, '');
 	if (!key) return [];
 	const keyTokens = key.split(/\s+/);
-	const entries = getHighlightEntries();
+	getHighlightEntries();
+	const candidates = (highlightEntriesByFirstToken && highlightEntriesByFirstToken[keyTokens[0]])
+		|| (keyTokens.length === 1 ? getHighlightEntries() : []);
 	const matches = [];
-	for (let i = 0; i < entries.length; i++) {
-		const entry = entries[i];
+	for (let i = 0; i < candidates.length; i++) {
+		const entry = candidates[i];
 		const entryTokens = entry.name.toLowerCase().split(/\s+/);
 		if (entryTokens.length !== keyTokens.length) continue;
 		let exact = true;
@@ -226,7 +289,7 @@ function getHighlightCategories(word) {
 			}
 		}
 		if (exact) {
-			matches.push({ name: entry.category_name, color: entry.color || '#ee02e2' });
+			matches.push({ name: entry.category_name, color: entry.color || '#ff5303' });
 		}
 	}
 	const seen = Object.create(null);
@@ -248,7 +311,7 @@ function getHighlightCategory(word) {
 const CATEGORIES_VOCA_DATA = (function () {
 	const order = [];
 	const byName = Object.create(null);
-	getHighlightEntries().forEach(function (entry) {
+	getBaseHighlightEntries().forEach(function (entry) {
 		const name = String(entry.category_name || 'Other');
 		if (name === 'Nail' && typeof VOCAB_NAIL !== 'undefined' && VOCAB_NAIL && Array.isArray(VOCAB_NAIL.words) && VOCAB_NAIL.words.length) return;
 		if (!byName[name]) {

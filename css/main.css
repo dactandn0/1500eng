@@ -697,12 +697,16 @@ input:focus {
 
 .noted-word-row {
   display: grid;
-  grid-template-columns: 2rem minmax(0, 1fr) auto;
+  grid-template-columns: 2rem minmax(0, 1fr);
   align-items: center;
   gap: 0.6rem;
   min-height: 2.75rem;
   padding: 0.35rem 0.65rem;
   border-bottom: 1px solid #f0f3f5;
+}
+
+.noted-word-row .noted-word-examples {
+  margin-left: 2.6rem;
 }
 
 .noted-word-row:last-child {
@@ -724,14 +728,6 @@ input:focus {
   color: #a34b55;
   background: #fff0f1;
   border: 1px solid #f0c9cd;
-}
-
-.noted-example {
-  display: inline-flex;
-  gap: 0.25rem;
-  color: #23639a;
-  background: #edf6ff;
-  border: 1px solid #cfe3f6;
 }
 
 .noted-word {
@@ -1416,6 +1412,40 @@ input:focus {
   line-height: 1.35;
 }
 
+.word-examples .example-lesson-meta {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.3rem 0.55rem;
+  margin-top: 0.1rem;
+  padding-left: 1.7rem;
+}
+
+.word-examples .example-lesson-note {
+  color: #d93025;
+  font-size: 0.72rem;
+  font-style: italic;
+}
+
+.word-examples .example-lesson-btn {
+  padding: 0.12rem 0.45rem;
+  color: #b42318;
+  background: #fff5f4;
+  border: 1px solid #f0b7b1;
+  border-radius: 999px;
+  font-size: 0.7rem;
+  line-height: 1.2;
+  cursor: pointer;
+}
+
+.word-examples .example-lesson-btn:hover,
+.word-examples .example-lesson-btn:focus {
+  background: #ffe8e5;
+  border-color: #df8e85;
+  outline: 0;
+}
+
 .word-examples-loading,
 .word-examples-empty {
   font-size: 0.78rem;
@@ -1800,6 +1830,10 @@ input:focus {
 
   .word-examples {
     margin-left: 0;
+  }
+
+  .word-examples .example-lesson-meta {
+    padding-left: 0;
   }
 
   .word-text-detail {
@@ -2357,9 +2391,13 @@ input[type="range"]:focus::-moz-range-thumb {
   }
 
   .noted-word-row {
-    grid-template-columns: 2rem minmax(0, 1fr) auto;
+    grid-template-columns: 2rem minmax(0, 1fr);
     gap: 0.4rem;
     padding: 0.35rem;
+  }
+
+  .noted-word-row .noted-word-examples {
+    margin-left: 0;
   }
 
   .settings-grid,

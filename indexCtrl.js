@@ -139,7 +139,7 @@ app.config(function ($routeProvider) {
 			controller: 'configUICtrl'
 		})
 		.when('/vocaNoted', {
-			templateUrl: 'vocaNoted/vocaNoted.html',
+			templateUrl: 'vocaNoted/vocaNoted.html?v=20261205-1',
 			controller: 'vocaNotedCtrl'
 		})
 		.when('/wordCollect', {
@@ -811,24 +811,6 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 				return null;
 			}).catch(function () { return null; });
 		}
-
-		$scope.showExampleModal = function (wordFull, event) {
-			const sentences = $scope.fetchSentences(wordFull);
-			if (!sentences) {
-				event.target.style.color = 'red';
-				return;
-			}
-			event.target.style.color = 'green';
-
-			appAlert.alert({
-				title: 'Title',
-				message: 'This is alert message!',
-				type: 'danger',
-				dataSent: sentences,
-				wordFull: Helper_RemoveHTMLtag(wordFull)
-			});
-
-		};
 
 		$scope.showConfirmModal = function (wordFull, date) {
 			appAlert.confirm({

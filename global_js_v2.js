@@ -203,32 +203,37 @@ function Helper_BaseListenTokenize(text) {
 	return out;
 }
 
-function Helper_BaseListenSources() {
+function Helper_BaseListenSourceDefs() {
 	var out = [];
-	function add(arr) {
-		if (Array.isArray(arr)) out.push(arr);
+	function add(data, route, posKey, moduleLabel) {
+		if (!Array.isArray(data)) return;
+		out.push({ data: data, route: route, posKey: posKey, moduleLabel: moduleLabel });
 	}
-	try { if (typeof LISTEN_DATA_VOA !== 'undefined') add(LISTEN_DATA_VOA); } catch (e) { }
-	try { if (typeof LISTEN_DATA_SELAA !== 'undefined') add(LISTEN_DATA_SELAA); } catch (e) { }
-	try { if (typeof LISTEN_DATA_MUSIC !== 'undefined') add(LISTEN_DATA_MUSIC); } catch (e) { }
-	try { if (typeof LISTEN_DATA_ENC !== 'undefined') add(LISTEN_DATA_ENC); } catch (e) { }
-	try { if (typeof LISTEN_DATA_SSV5 !== 'undefined') add(LISTEN_DATA_SSV5); } catch (e) { }
-	try { if (typeof LISTEN_DATA_LPTD !== 'undefined') add(LISTEN_DATA_LPTD); } catch (e) { }
-	try { if (typeof LISTEN_DATA_AEF_5_SB !== 'undefined') add(LISTEN_DATA_AEF_5_SB); } catch (e) { }
-	try { if (typeof LISTEN_DATA_AEF_5_WB !== 'undefined') add(LISTEN_DATA_AEF_5_WB); } catch (e) { }
-	try { if (typeof LISTEN_DATA_TFL !== 'undefined') add(LISTEN_DATA_TFL); } catch (e) { }
-	try { if (typeof LISTEN_DATA_FRIENDS !== 'undefined') add(LISTEN_DATA_FRIENDS); } catch (e) { }
-	try { if (typeof LISTEN_DATA_TIKTOK !== 'undefined') add(LISTEN_DATA_TIKTOK); } catch (e) { }
-	try { if (typeof LISTEN_DATA_NAIL1 !== 'undefined') add(LISTEN_DATA_NAIL1); } catch (e) { }
+	try { add(typeof LISTEN_DATA_VOA !== 'undefined' ? LISTEN_DATA_VOA : null, '/listensrt', 'lstLesson', 'ListenSrt'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_SELAA !== 'undefined' ? LISTEN_DATA_SELAA : null, '/listensrt', 'lstLesson', 'ListenSrt'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_MUSIC !== 'undefined' ? LISTEN_DATA_MUSIC : null, '/listensrt', 'lstLesson', 'ListenSrt'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_ENC !== 'undefined' ? LISTEN_DATA_ENC : null, '/listensrt', 'lstLesson', 'ListenSrt'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_SSV5 !== 'undefined' ? LISTEN_DATA_SSV5 : null, '/listensrt', 'lstLesson', 'ListenSrt'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_LPTD !== 'undefined' ? LISTEN_DATA_LPTD : null, '/', 'lstLptdLesson', 'LPTD'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_AEF_5_SB !== 'undefined' ? LISTEN_DATA_AEF_5_SB : null, '/aef5SBListen', 'lstAefLesson', 'AEF 5 SB'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_AEF_5_WB !== 'undefined' ? LISTEN_DATA_AEF_5_WB : null, '/aef5WBListen', 'lstAefWbLesson', 'AEF 5 WB'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_TFL !== 'undefined' ? LISTEN_DATA_TFL : null, '/tflListen', 'lstTflLesson', 'TFL'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_FRIENDS !== 'undefined' ? LISTEN_DATA_FRIENDS : null, '/friendsListen', 'lstFriendsLesson', 'Friends'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_TIKTOK !== 'undefined' ? LISTEN_DATA_TIKTOK : null, '/tiktokListen', 'lstTiktokLesson', 'TikTok'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_NAIL1 !== 'undefined' ? LISTEN_DATA_NAIL1 : null, '/nail1Listen', 'lstNail1Lesson', 'Nail 1'); } catch (e) { }
 	return out;
+}
+
+function Helper_BaseListenSources() {
+	return Helper_BaseListenSourceDefs().map(function (def) { return def.data; });
 }
 
 function Helper_BaseListenBuildIndex() {
 	var refs = [];
 	var byToken = Object.create(null);
 	var seenLesson = Object.create(null);
-	var sources = Helper_BaseListenSources();
-	function addLesson(lesson) {
+	var sourceDefs = Helper_BaseListenSourceDefs();
+	function addLesson(lesson, source) {
 		if (!lesson || !Array.isArray(lesson.subs)) return;
 		var key = String(lesson.id || '') + '\u0001' + String(lesson.title || '') + '\u0001' + lesson.subs.length;
 		if (seenLesson[key]) return;
@@ -240,7 +245,7 @@ function Helper_BaseListenBuildIndex() {
 			if (!en) continue;
 			var tokens = Helper_BaseListenTokenize(en);
 			if (!tokens.length) continue;
-			var ref = { en: en, tokens: tokens, lesson: lesson, sub: sub, order: refs.length };
+			var ref = { en: en, tokens: tokens, lesson: lesson, sub: sub, subIndex: i, source: source, order: refs.length };
 			refs.push(ref);
 			var seenTok = Object.create(null);
 			for (var j = 0; j < tokens.length; j++) {
@@ -252,9 +257,10 @@ function Helper_BaseListenBuildIndex() {
 			}
 		}
 	}
-	for (var s = 0; s < sources.length; s++) {
-		var list = sources[s];
-		for (var k = 0; k < list.length; k++) addLesson(list[k]);
+	for (var s = 0; s < sourceDefs.length; s++) {
+		var source = sourceDefs[s];
+		var list = source.data;
+		for (var k = 0; k < list.length; k++) addLesson(list[k], source);
 	}
 	Helper_BaseListenExampleIndex = { refs: refs, byToken: byToken };
 	return Helper_BaseListenExampleIndex;
@@ -349,20 +355,14 @@ function Helper_BaseListenHighlight(text, match) {
 		Helper_BaseListenEscapeHtml(text.slice(match.end));
 }
 
-function Helper_GetBaseListenExample(word) {
+function Helper_GetBaseListenExampleRecord(word, options) {
 	var head = Helper_BaseListenHead(word);
 	if (!head) return null;
-	var key = head.toLowerCase();
-	if (Object.prototype.hasOwnProperty.call(Helper_BaseListenExampleCache, key)) {
-		return Helper_BaseListenExampleCache[key];
-	}
+	options = options || {};
 	var index = Helper_BaseListenExampleIndex || Helper_BaseListenBuildIndex();
 	if (!index || !index.refs.length) return null;
 	var tokens = Helper_BaseListenTokenize(head);
-	if (!tokens.length) {
-		Helper_BaseListenExampleCache[key] = null;
-		return null;
-	}
+	if (!tokens.length) return null;
 	var seq = tokens.map(function (t) { return t.lower; });
 	var candidates = [];
 	var seen = new Set();
@@ -375,7 +375,7 @@ function Helper_GetBaseListenExample(word) {
 			candidates.push(arr[i]);
 		}
 	}
-	candidates.sort(function (a, b) { return a.order - b.order; });
+	var matches = [];
 	var i, m;
 	if (seq.length === 1) {
 		var forms = Helper_BaseListenWordForms(seq[0]);
@@ -383,11 +383,7 @@ function Helper_GetBaseListenExample(word) {
 		candidates.sort(function (a, b) { return a.order - b.order; });
 		for (i = 0; i < candidates.length; i++) {
 			m = Helper_BaseListenSingleMatch(candidates[i], forms);
-			if (m) {
-				var html = Helper_BaseListenHighlight(candidates[i].en, m);
-				Helper_BaseListenExampleCache[key] = html;
-				return html;
-			}
+			if (m) matches.push({ ref: candidates[i], match: m });
 		}
 	} else {
 		var firstForms = Helper_BaseListenWordForms(seq[0]);
@@ -398,13 +394,66 @@ function Helper_GetBaseListenExample(word) {
 			for (var v = 0; v < variants.length; v++) {
 				m = Helper_BaseListenPhraseMatch(candidates[i], variants[v]);
 				if (m) {
-					var html2 = Helper_BaseListenHighlight(candidates[i].en, m);
-					Helper_BaseListenExampleCache[key] = html2;
-					return html2;
+					matches.push({ ref: candidates[i], match: m });
+					break;
 				}
 			}
 		}
 	}
-	Helper_BaseListenExampleCache[key] = null;
-	return null;
+	if (!matches.length) return null;
+	var pool = matches;
+	if (options.preferAudio) {
+		var audioMatches = matches.filter(function (item) {
+			return item.ref.lesson && item.ref.lesson.type !== 'youtube' && item.ref.lesson.src;
+		});
+		if (audioMatches.length) pool = audioMatches;
+	}
+	var groups = [];
+	var groupByKey = Object.create(null);
+	pool.forEach(function (item) {
+		var lesson = item.ref.lesson || {};
+		var lessonKey = String(lesson.id || '') + '\u0001' + String(lesson.title || '') + '\u0001' + String(lesson.src || '');
+		if (!groupByKey[lessonKey]) {
+			groupByKey[lessonKey] = [];
+			groups.push(groupByKey[lessonKey]);
+		}
+		groupByKey[lessonKey].push(item);
+	});
+	var group = options.random ? groups[Math.floor(Math.random() * groups.length)] : groups[0];
+	var chosen = group[0];
+	var ref = chosen.ref;
+	var sub = ref.sub || {};
+	var lesson = ref.lesson || {};
+	var source = ref.source || {};
+	return {
+		html: Helper_BaseListenHighlight(ref.en, chosen.match),
+		text: ref.en,
+		en: ref.en,
+		vi: String(sub.vi == null ? '' : sub.vi),
+		lesson: lesson,
+		lessonId: lesson.id == null ? '' : lesson.id,
+		lessonTitle: String(lesson.title || lesson.id || ''),
+		lessonType: String(lesson.type || ''),
+		audioSrc: (lesson.type !== 'youtube' && lesson.src) ? String(lesson.src) : '',
+		route: String(source.route || ''),
+		posKey: String(source.posKey || ''),
+		moduleLabel: String(source.moduleLabel || ''),
+		subIndex: Number(ref.subIndex) || 0,
+		start: Number(sub.t) || 0,
+		end: Number(sub.e) || 0,
+		sub: sub
+	};
+}
+
+function Helper_GetBaseListenExample(word) {
+	var head = Helper_BaseListenHead(word);
+	if (!head) return null;
+	var key = head.toLowerCase();
+	if (Object.prototype.hasOwnProperty.call(Helper_BaseListenExampleCache, key)) {
+		return Helper_BaseListenExampleCache[key];
+	}
+	var record = Helper_GetBaseListenExampleRecord(word);
+	var html = record ? record.html : null;
+	Helper_BaseListenExampleCache[key] = html;
+	return html;
 }

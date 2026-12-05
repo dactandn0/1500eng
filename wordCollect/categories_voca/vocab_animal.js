@@ -1,5 +1,5 @@
 const VOCAB_ANIMAL = {
-  title: "animal",
+  title: "Animal",
   words: [
     {"word": "piglet", "type": "n", "examples": [], "pron": "/ˈpɪɡ.lɪt/", "meaning": "lợn con"},
     {"word": "pig", "type": "n", "examples": [], "pron": "/pɪɡ/", "meaning": "lợn"},

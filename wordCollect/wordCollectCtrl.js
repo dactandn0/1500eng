@@ -4,7 +4,7 @@ document.write('<script src="./wordCollect/word_family.js?v=20261126-2" type="te
 
 
 var app = angular.module("wordCollectApp", []);
-app.controller("wordCollectCtrl", function($scope, $rootScope, $timeout, $filter) {
+app.controller("wordCollectCtrl", function($scope, $rootScope, $timeout, $filter, $location, $route) {
 
 const kSTORIES = ($rootScope.VocaToUI || []).concat(typeof CATEGORIES_VOCA_DATA !== 'undefined' ? CATEGORIES_VOCA_DATA : []);
 
@@ -55,6 +55,7 @@ $scope.IsWordSavedBefore = function(word) {
 // =====================================================
 $scope.exSent = {}; // headword -> { loading, list } (cache, fetch 1 lan)
 $scope.openExHead = null; // headword dang mo example, chi 1 word mo tai 1 thoi diem
+var lessonAudio = null;
 
 $scope.wordHead = function (full) {
 	try {
@@ -64,6 +65,7 @@ $scope.wordHead = function (full) {
 };
 
 $scope.wordClick = function (ev, word) {
+	stopLessonAudio();
 	try { IndexCtrlScope.Index_Speak(ev, word.full); } catch (e) {}
 	var head = $scope.wordHead(word.full);
 	if (!($scope.exSent[head])) {
@@ -73,28 +75,142 @@ $scope.wordClick = function (ev, word) {
 	$scope.openExHead = ($scope.openExHead === head) ? null : head;
 };
 
+function examplePlainText(value) {
+	var s = (value && typeof value === 'object') ? (value.text || value.html || '') : value;
+	return String(s == null ? '' : s)
+		.replace(/<[^>]*>/g, ' ')
+		.replace(/\s+/g, ' ')
+		.trim();
+}
+
+function stopLessonAudio() {
+	if (!lessonAudio) return;
+	var audio = lessonAudio;
+	lessonAudio = null;
+	try { audio.pause(); } catch (e) {}
+	try {
+		audio.removeAttribute('src');
+		audio.load();
+	} catch (e2) {}
+}
+
+function playLessonAudio(item) {
+	stopLessonAudio();
+	if (!item || !item.audioSrc || typeof Audio === 'undefined') {
+		$scope.speakSentence(null, item);
+		return;
+	}
+	var audio = new Audio(item.audioSrc);
+	var start = Number(item.start) || 0;
+	var end = Number(item.end) || 0;
+	var settled = false;
+	lessonAudio = audio;
+	audio.preload = 'auto';
+
+	function fail() {
+		if (settled) return;
+		settled = true;
+		if (lessonAudio !== audio) return;
+		stopLessonAudio();
+		$scope.speakSentence(null, item);
+	}
+
+	function begin() {
+		if (lessonAudio !== audio || settled) return;
+		try { audio.currentTime = start; } catch (e) {}
+		var p;
+		try { p = audio.play(); } catch (e2) {
+			fail();
+			return;
+		}
+		if (p && typeof p.catch === 'function') p.catch(fail);
+	}
+
+	if (audio.readyState >= 1) begin();
+	else {
+		audio.addEventListener('loadedmetadata', begin, { once: true });
+		audio.addEventListener('error', fail, { once: true });
+	}
+	audio.addEventListener('timeupdate', function () {
+		if (end > start && audio.currentTime >= end) {
+			settled = true;
+			stopLessonAudio();
+		}
+	});
+	audio.addEventListener('ended', function () {
+		settled = true;
+		if (lessonAudio === audio) stopLessonAudio();
+	});
+}
+
+$scope.playExample = function (ev, item) {
+	if (ev) { try { ev.stopPropagation(); } catch (e) {} }
+	if (item && item.fromLesson && item.audioSrc) {
+		playLessonAudio(item);
+		return;
+	}
+	$scope.speakSentence(null, item);
+};
+
+$scope.openExampleLesson = function (ev, item) {
+	if (ev) { try { ev.stopPropagation(); } catch (e) {} }
+	if (!item || !item.fromLesson || !item.route || !item.posKey) return;
+	try {
+		localStorage.setItem(item.posKey, String(item.lessonId == null ? '' : item.lessonId) + '|' + (Number(item.subIndex) || 0));
+	} catch (e2) {}
+	stopLessonAudio();
+	$scope.$evalAsync(function () {
+		try {
+			if ($location.path() === item.route) $route.reload();
+			else $location.path(item.route);
+		} catch (e3) {
+			try { $location.path(item.route); } catch (e4) {}
+		}
+	});
+};
+
 $scope.speakSentence = function (ev, sen) {
 	if (ev) { try { ev.stopPropagation(); } catch (e) {} }
-	var txt = String(sen == null ? '' : sen).replace(/(<([^>]+)>)/ig, '');
-	if (!txt.trim()) return;
+	var txt = examplePlainText(sen);
+	if (!txt) return;
 	try {
 		if (typeof Text2SpeechReplay === 'function') Text2SpeechReplay(txt);
 		else Text2Speech(txt);
 	} catch (e) {}
 };
 
+function normalizeLocalExample(value) {
+	var html = String(value == null ? '' : value).trim();
+	if (!html) return null;
+	return { html: html, text: examplePlainText(html), fromLesson: false };
+}
+
 function fetchLocalExamples(word) {
 	var list = [];
 	if (word && Array.isArray(word.examples)) {
 		for (var i = 0; i < word.examples.length; i++) {
-			var ex = String(word.examples[i] == null ? '' : word.examples[i]).trim();
+			var ex = normalizeLocalExample(word.examples[i]);
 			if (ex) list.push(ex);
 		}
 	}
-	if (!list.length && typeof Helper_GetBaseListenExample === 'function') {
+	if (!list.length && typeof Helper_GetBaseListenExampleRecord === 'function') {
 		try {
-			var baseEx = Helper_GetBaseListenExample(word);
-			if (baseEx) list.push(baseEx);
+			var rec = Helper_GetBaseListenExampleRecord(word, { random: true, preferAudio: true });
+			if (rec && rec.html) {
+				list.push({
+					html: rec.html,
+					text: rec.text || rec.en || '',
+					fromLesson: true,
+					lessonId: rec.lessonId,
+					lessonTitle: rec.lessonTitle,
+					route: rec.route,
+					posKey: rec.posKey,
+					subIndex: rec.subIndex,
+					start: rec.start,
+					end: rec.end,
+					audioSrc: rec.audioSrc
+				});
+			}
 		} catch (e) {}
 	}
 	if (!list.length) {
@@ -103,10 +219,15 @@ function fetchLocalExamples(word) {
 			if (word && typeof word === 'object') head = $scope.wordHead(word.full || word.word || '');
 			else head = $scope.wordHead(word || '');
 			var r = IndexCtrlScope.fetchSentences(head);
-			if (r && r.length) list = r.slice(0, 2);
+			if (r && r.length) {
+				for (var j = 0; j < r.length && list.length < 2; j++) {
+					var local = normalizeLocalExample(r[j]);
+					if (local) list.push(local);
+				}
+			}
 		} catch (e2) {}
 	}
-	return list.slice(0, 2);
+	return list.slice(0, (list[0] && list[0].fromLesson) ? 1 : 2);
 }
 
 $scope.acc_isShow = function (id) {

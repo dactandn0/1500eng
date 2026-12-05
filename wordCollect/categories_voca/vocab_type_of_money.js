@@ -1,5 +1,6 @@
 const VOCAB_TYPE_OF_MONEY = {
-  title: "type of money",
+  title: "Type of money",
+  color: "#5e00f5",
   words: [
     {"word": "donation", "type": "n", "examples": [], "pron": "/dəʊˈneɪʃn/", "meaning": "tiền quyên góp"},
     {"word": "fee", "type": "n", "examples": [], "pron": "/fiː/", "meaning": "phí, học phí, tiền công"},
@@ -15,5 +16,7 @@ const VOCAB_TYPE_OF_MONEY = {
     {"word": "bribe", "type": "n", "examples": [], "pron": "/braɪb/", "meaning": "tiền hối lộ"},
     {"word": "tip", "type": "n", "examples": [], "pron": "/tɪp/", "meaning": "tiền boa, mẹo"},
     {"word": "fine", "type": "n", "examples": [], "pron": "/faɪn/", "meaning": "tiền phạt"},
+    {"word": "deposit", "type": "n", "examples": [], "pron": "/dɪˈpɒzɪt/", "meaning": "tiền cọc, tiền gửi ngân hàng"},
+    {"word": "Installment", "type": "n", "examples": [], "pron": "/ˈɪnstɔːlmənt/", "meaning": "khoản trả góp"},
   ]
 };

@@ -1,5 +1,5 @@
 const VOCAB_RESTAURANT_HOTEL = {
-  title: "restaurant, hotel",
+  title: "Restaurant, Hotel",
   words: [
     {"word": "restaurant", "type": "n", "examples": [], "pron": "/ˈrɛs.tə.rɒnt/", "meaning": "nhà hàng"},
     {"word": "main course", "type": "n", "examples": [], "pron": "/meɪn kɔːrs/", "meaning": "món chính"},

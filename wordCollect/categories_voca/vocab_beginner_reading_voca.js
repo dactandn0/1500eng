@@ -153,7 +153,6 @@ const VOCAB_BEGINNER_READING_VOCA = {
     {"word": "confirm", "type":"v", "examples": [], "pron": "/kənˈfɜːrm/", "meaning": "xác nhận"},
     {"word": "coverage", "type": "n", "examples": [], "pron": "/ˈkʌvərɪdʒ/", "meaning": "phạm vi phủ sóng, mức bảo hiểm"},
     {"word": "credit", "type": "n", "examples": [], "pron": "/ˈkredɪt/", "meaning": "tín dụng"},
-    {"word": "deposit", "type": "noun, verb", "examples": [], "meaning": "tiền gửi, tiền đặt cọc, (v) gửi tiền"},
     {"word": "enact", "type":"v", "examples": [], "meaning": "đã ban hành"},
     {"word": "faucet", "type": "n", "examples": [], "meaning": "vòi nước"},
     {"word": "indicate", "type":"v", "examples": [], "pron": "/ˈɪndɪkeɪt/", "meaning": "chỉ ra"},

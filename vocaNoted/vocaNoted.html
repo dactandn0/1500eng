@@ -27,12 +27,29 @@
           title="Remove word" aria-label="Remove word">
           <i class="fa fa-trash-o" aria-hidden="true"></i>
         </button>
-        <span class="noted-word" ng-click="Index_Speak($event, word)">{{word}}</span>
-        <button type="button" class="noted-action noted-example"
-          ng-click="showExampleModal(word, $event)"
-          title="Show examples" aria-label="Show examples">
-          <i class="fa fa-comment-o" aria-hidden="true"></i><span>Ex</span>
-        </button>
+        <span class="noted-word" ng-click="wordClick($event, word)">{{word}}</span>
+        <div class="word-examples noted-word-examples"
+          ng-if="exSent[exampleKey(word)] && exampleKey(word) === openExHead">
+          <div class="word-examples-loading" ng-if="exSent[exampleKey(word)].loading">
+            <i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Loading examples...
+          </div>
+          <div class="example-sentence" ng-repeat="s in exSent[exampleKey(word)].list track by $index"
+            ng-click="playExample($event, s)" role="button" tabindex="0" title="Tap to listen">
+            <span class="example-number">{{$index + 1}}</span>
+            <span ng-bind-html="s.html"></span>
+            <i class="fa fa-volume-up example-sentence-icon" aria-hidden="true"></i>
+            <div class="example-lesson-meta" ng-if="s.fromLesson">
+              <span class="example-lesson-note">* from lesson</span>
+              <button type="button" class="example-lesson-btn" ng-if="s.route"
+                ng-click="openExampleLesson($event, s)" title="Open lesson: {{s.lessonTitle || 'lesson'}}">
+                <i class="fa fa-external-link" aria-hidden="true"></i> Open
+              </button>
+            </div>
+          </div>
+          <div class="word-examples-empty" ng-if="!exSent[exampleKey(word)].loading && !exSent[exampleKey(word)].list.length">
+            No examples found.
+          </div>
+        </div>
       </div>
     </div>
     <div class="noted-empty" ng-if="!dataWords.length">

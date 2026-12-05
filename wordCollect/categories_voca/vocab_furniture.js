@@ -1,5 +1,5 @@
-const VOCAB_BED_ROOM = {
-  title: "bed room",
+const VOCAB_FURNITURE = {
+  title: "Furniture",
   words: [
     {"word": "lamp", "type": "n", "examples": [], "pron": "/læmp/", "meaning": "đèn"},
     {"word": "pillowcase", "type": "n", "examples": [], "pron": "/ˈpɪl.əʊ.keɪs/", "meaning": "bao gối"},

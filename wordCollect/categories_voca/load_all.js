@@ -4,7 +4,7 @@ document.write('<script src="wordCollect/categories_voca/vocab_daily_activities.
 document.write('<script src="wordCollect/categories_voca/vocab_sea.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_number.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_shopping.js?v=20261205-2" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/vocab_bed_room.js?v=20261205-2" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/VOCAB_FURNITURE.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_friends.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_kitchen.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_jewellery.js?v=20261205-2" type="text/javascript"></script>');
@@ -71,3 +71,4 @@ document.write('<script src="wordCollect/categories_voca/vocab_body_parts.js?v=2
 document.write('<script src="wordCollect/categories_voca/vocab_special_words.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_special_words_2.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_nail.js?v=20261205-3" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/vocab_phrasal_verb.js?v=20261205-4" type="text/javascript"></script>');

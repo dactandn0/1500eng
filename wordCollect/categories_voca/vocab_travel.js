@@ -24,6 +24,11 @@ const VOCAB_TRAVEL = {
     {"word": "sunglasses", "type": "n", "examples": [], "pron": "/ˈsʌŋɡlɑː.sɪz/", "meaning": "kính mát"},
     {"word": "safari", "type": "n", "examples": [], "pron": "/səˈfɑː.ri/", "meaning": "chuyến thám hiểm thiên nhiên"},
     {"word": "Voyage", "type": "n", "examples": [], "pron": "/ˈvɔɪ.ɪdʒ/", "meaning": "Chuyến hải hành"},
-    {"word": "Trip", "type": "n", "examples": [], "pron": "/trɪp/", "meaning": "Chuyến đi (ngắn ngày)"},
+    {"word": "trip", "type": "n", "examples": [], "pron": "/trɪp/", "meaning": "Chuyến đi (ngắn ngày)"},
+    {"word": "customs", "type": "n", "examples": [], "pron": "/ˈkʌstəmz/", "meaning": " hải quan, phong tục"},
+    {"word": "Layover", "type": "n", "examples": [], "pron": "/ˈleɪ.ə.vər/", "meaning": "quá cảnh (nghỉ giữa chuyến bay)"},
+    {"word": "Departure", "type": "n", "examples": [], "pron": "/ˈdeɪ.pə.tʃər/", "meaning": "chuyến đi (khởi hành)"},
+    {"word": "Round trip", "type": "n", "examples": [], "pron": "/ˈraʊnd trɪp/", "meaning": "chuyến đi khứ hồi"},
+    {"word": "Layover", "type": "n", "examples": [], "pron": "/ˈleɪ.ə.vər/", "meaning": "quá cảnh (nghỉ giữa chuyến bay)"},
   ]
 };

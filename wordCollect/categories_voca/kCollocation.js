@@ -1,80 +1,10 @@
-const kVerbForms = {
-    make:       { base: 'make',       v_ing: 'making',       v2_ed: null,          v2_irregular: 'made',     v3: 'made' },
-    get:        { base: 'get',        v_ing: 'getting',      v2_ed: null,          v2_irregular: 'got',      v3: 'got' },
-    stay:       { base: 'stay',       v_ing: 'staying',      v2_ed: 'stayed',      v2_irregular: null,       v3: 'stayed' },
-    follow:     { base: 'follow',     v_ing: 'following',    v2_ed: 'followed',    v2_irregular: null,       v3: 'followed' },
-    stick:      { base: 'stick',      v_ing: 'sticking',     v2_ed: null,          v2_irregular: 'stuck',    v3: 'stuck' },
-    grab:       { base: 'grab',       v_ing: 'grabbing',     v2_ed: 'grabbed',     v2_irregular: null,       v3: 'grabbed' },
-    skip:       { base: 'skip',       v_ing: 'skipping',     v2_ed: 'skipped',     v2_irregular: null,       v3: 'skipped' },
-    take:       { base: 'take',       v_ing: 'taking',       v2_ed: null,          v2_irregular: 'took',     v3: 'taken' },
-    run:        { base: 'run',        v_ing: 'running',      v2_ed: null,          v2_irregular: 'ran',      v3: 'run' },
-    do:         { base: 'do',         v_ing: 'doing',        v2_ed: null,          v2_irregular: 'did',      v3: 'done' },
-    keep:       { base: 'keep',       v_ing: 'keeping',      v2_ed: null,          v2_irregular: 'kept',     v3: 'kept' },
-    develop:    { base: 'develop',    v_ing: 'developing',   v2_ed: 'developed',   v2_irregular: null,       v3: 'developed' },
-    break:      { base: 'break',      v_ing: 'breaking',     v2_ed: null,          v2_irregular: 'broke',    v3: 'broken' },
-    lead:       { base: 'lead',       v_ing: 'leading',      v2_ed: null,          v2_irregular: 'led',      v3: 'led' },
-    spend:      { base: 'spend',      v_ing: 'spending',     v2_ed: null,          v2_irregular: 'spent',    v3: 'spent' },
-    maintain:   { base: 'maintain',   v_ing: 'maintaining',  v2_ed: 'maintained',  v2_irregular: null,       v3: 'maintained' },
-    strike:     { base: 'strike',     v_ing: 'striking',     v2_ed: null,          v2_irregular: 'struck',   v3: 'struck' },
-    feel:       { base: 'feel',       v_ing: 'feeling',      v2_ed: null,          v2_irregular: 'felt',     v3: 'felt' },
-    be:         { base: 'be',         v_ing: 'being',        v2_ed: null,          v2_irregular: 'was/were', v3: 'been' },
-    cheer:      { base: 'cheer',      v_ing: 'cheering',     v2_ed: 'cheered',     v2_irregular: null,       v3: 'cheered' },
-    brighten:   { base: 'brighten',   v_ing: 'brightening',  v2_ed: 'brightened',  v2_irregular: null,       v3: 'brightened' },
-    lose:       { base: 'lose',       v_ing: 'losing',       v2_ed: null,          v2_irregular: 'lost',     v3: 'lost' },
-    build:      { base: 'build',      v_ing: 'building',     v2_ed: null,          v2_irregular: 'built',    v3: 'built' },
-    boost:      { base: 'boost',      v_ing: 'boosting',     v2_ed: 'boosted',     v2_irregular: null,       v3: 'boosted' },
-    bring:      { base: 'bring',      v_ing: 'bringing',     v2_ed: null,          v2_irregular: 'brought',  v3: 'brought' },
-    pay:        { base: 'pay',        v_ing: 'paying',       v2_ed: null,          v2_irregular: 'paid',     v3: 'paid' },
-    gain:       { base: 'gain',       v_ing: 'gaining',      v2_ed: 'gained',      v2_irregular: null,       v3: 'gained' },
-    broaden:    { base: 'broaden',    v_ing: 'broadening',   v2_ed: 'broadened',   v2_irregular: null,       v3: 'broadened' },
-    improve:    { base: 'improve',    v_ing: 'improving',    v2_ed: 'improved',    v2_irregular: null,       v3: 'improved' },
-    overcome:   { base: 'overcome',   v_ing: 'overcoming',   v2_ed: null,          v2_irregular: 'overcame', v3: 'overcome' },
-    pass:       { base: 'pass',       v_ing: 'passing',      v2_ed: 'passed',      v2_irregular: null,       v3: 'passed' },
-    meet:       { base: 'meet',       v_ing: 'meeting',      v2_ed: null,          v2_irregular: 'met',      v3: 'met' },
-    turn:       { base: 'turn',       v_ing: 'turning',      v2_ed: 'turned',      v2_irregular: null,       v3: 'turned' },
-    fall:       { base: 'fall',       v_ing: 'falling',      v2_ed: null,          v2_irregular: 'fell',     v3: 'fallen' },
-    land:       { base: 'land',       v_ing: 'landing',      v2_ed: 'landed',      v2_irregular: null,       v3: 'landed' },
-    work:       { base: 'work',       v_ing: 'working',      v2_ed: 'worked',      v2_irregular: null,       v3: 'worked' },
-    hit:        { base: 'hit',        v_ing: 'hitting',      v2_ed: null,          v2_irregular: 'hit',      v3: 'hit' },
-    earn:       { base: 'earn',       v_ing: 'earning',      v2_ed: 'earned',      v2_irregular: null,       v3: 'earned' },
-    switch:     { base: 'switch',     v_ing: 'switching',    v2_ed: 'switched',    v2_irregular: null,       v3: 'switched' },
-    share:      { base: 'share',      v_ing: 'sharing',      v2_ed: 'shared',      v2_irregular: null,       v3: 'shared' },
-    set:        { base: 'set',        v_ing: 'setting',      v2_ed: null,          v2_irregular: 'set',      v3: 'set' },
-    resolve:    { base: 'resolve',    v_ing: 'resolving',    v2_ed: 'resolved',    v2_irregular: null,       v3: 'resolved' },
-    strengthen: { base: 'strengthen', v_ing: 'strengthening',v2_ed: 'strengthened', v2_irregular: null,       v3: 'strengthened' },
-    have:       { base: 'have',       v_ing: 'having',       v2_ed: null,          v2_irregular: 'had',      v3: 'had' },
-    lend:       { base: 'lend',       v_ing: 'lending',      v2_ed: null,          v2_irregular: 'lent',     v3: 'lent' },
-    clear:      { base: 'clear',      v_ing: 'clearing',     v2_ed: 'cleared',     v2_irregular: null,       v3: 'cleared' },
-    pursue:     { base: 'pursue',     v_ing: 'pursuing',     v2_ed: 'pursued',     v2_irregular: null,       v3: 'pursued' },
-    pick:       { base: 'pick',       v_ing: 'picking',      v2_ed: 'picked',      v2_irregular: null,       v3: 'picked' },
-    go:         { base: 'go',         v_ing: 'going',        v2_ed: null,          v2_irregular: 'went',     v3: 'gone' },
-    read:       { base: 'read',       v_ing: 'reading',      v2_ed: null,          v2_irregular: 'read',     v3: 'read' },
-    relieve:    { base: 'relieve',    v_ing: 'relieving',    v2_ed: 'relieved',    v2_irregular: null,       v3: 'relieved' },
-    recharge:   { base: 'recharge',   v_ing: 'recharging',   v2_ed: 'recharged',   v2_irregular: null,       v3: 'recharged' },
-    explore:    { base: 'explore',    v_ing: 'exploring',    v2_ed: 'explored',    v2_irregular: null,       v3: 'explored' },
-    catch:      { base: 'catch',      v_ing: 'catching',     v2_ed: null,          v2_irregular: 'caught',   v3: 'caught' },
-    save:       { base: 'save',       v_ing: 'saving',       v2_ed: 'saved',       v2_irregular: null,       v3: 'saved' },
-    come:       { base: 'come',       v_ing: 'coming',       v2_ed: null,          v2_irregular: 'came',     v3: 'come' },
-    tell:       { base: 'tell',       v_ing: 'telling',      v2_ed: null,          v2_irregular: 'told',     v3: 'told' },
-    waste:      { base: 'waste',      v_ing: 'wasting',      v2_ed: 'wasted',      v2_irregular: null,       v3: 'wasted' },
-    bear:       { base: 'bear',       v_ing: 'bearing',      v2_ed: null,          v2_irregular: 'bore',     v3: 'borne' },
-    cease:      { base: 'cease',      v_ing: 'ceasing',      v2_ed: 'ceased',      v2_irregular: null,       v3: 'ceased' },
-    chair:      { base: 'chair',      v_ing: 'chairing',     v2_ed: 'chaired',     v2_irregular: null,       v3: 'chaired' },
-    close:      { base: 'close',      v_ing: 'closing',      v2_ed: 'closed',      v2_irregular: null,       v3: 'closed' },
-    dismiss:    { base: 'dismiss',    v_ing: 'dismissing',   v2_ed: 'dismissed',   v2_irregular: null,       v3: 'dismissed' },
-    draw:       { base: 'draw',       v_ing: 'drawing',      v2_ed: null,          v2_irregular: 'drew',     v3: 'drawn' },
-    launch:     { base: 'launch',     v_ing: 'launching',    v2_ed: 'launched',    v2_irregular: null,       v3: 'launched' },
-};
 
-const kCollocationRaw = [
-    // Danh sách cũ
+
+const kCollocation = [
     'make progress',                // tiến bộ
     'later on',                     // sau này, lát nữa
-    'get up early',                 // dậy sớm
-    'stay up late',                 // thức khuya
     'get enough sleep',             // ngủ đủ giấc
     'follow a daily routine',       // tuân theo thói quen hằng ngày
-    'stick to a tight schedule',    // bám sát lịch trình dày đặc
     'make the bed',                 // dọn giường
     'grab a quick breakfast',       // ăn sáng vội
     'skip breakfast',               // bỏ bữa sáng
@@ -99,7 +29,6 @@ const kCollocationRaw = [
     'emotionally drained',          // kiệt quệ tinh thần
     'stressed out',                 // căng thẳng tột độ
     'positive outlook',             // cái nhìn tích cực
-    'cheer someone up',             // làm ai đó vui lên
     'brighten someone\'s day',      // làm ngày của ai đó tươi sáng hơn
     'lose one\'s temper',           // mất bình tĩnh, nổi nóng
     'keep one\'s cool',             // giữ bình tĩnh
@@ -108,7 +37,6 @@ const kCollocationRaw = [
     'strong connection',            // sự gắn kết mạnh mẽ
     'build self-confidence',        // xây dựng sự tự tin
     'boost one\'s mood',            // cải thiện tâm trạng
-    'bring back happy memories',    // gợi lại kỷ niệm đẹp
     'sense of belonging',           // cảm giác thuộc về
     'outgoing personality',         // tính cách hướng ngoại
     'sense of humor',               // khiếu hài hước
@@ -136,9 +64,6 @@ const kCollocationRaw = [
     'take a test',                  // làm bài kiểm tra
     'pass an exam',                 // vượt qua kỳ thi
     'meet the deadline',            // kịp hạn chót
-    'turn in the assignment',       // nộp bài tập
-    'keep up with coursework',      // theo kịp bài vở
-    'fall behind',                  // tụt lại phía sau
     'lasting memories',             // kỷ niệm khó phai
     'build a career',               // xây dựng sự nghiệp
     'land a job',                   // kiếm được việc làm
@@ -147,7 +72,6 @@ const kCollocationRaw = [
     'heavy workload',               // khối lượng công việc lớn
     'work well under pressure',     // làm việc tốt dưới áp lực
     'hit tight deadlines',          // hoàn thành đúng hạn gấp
-    'take on new responsibilities', // đảm nhận trách nhiệm mới
     'work closely',                 // làm việc chặt chẽ
     'build professional relationships', // xây dựng quan hệ công việc
     'develop leadership skills',    // phát triển kỹ năng lãnh đạo
@@ -184,7 +108,6 @@ const kCollocationRaw = [
     'close friends',                // bạn thân
     'friends in common',            // bạn chung
     'stay in touch',                // giữ liên lạc
-    'fall out of touch',            // mất liên lạc
     'have a lot in common',         // có nhiều điểm chung
     'common interests',             // sở thích chung
     'build mutual trust',           // xây dựng lòng tin lẫn nhau
@@ -193,16 +116,13 @@ const kCollocationRaw = [
     'like minded people',           // những người cùng chí hướng
     'lasting impression',           // ấn tượng sâu sắc
     'get the conversation going',   // khơi mào cuộc trò chuyện
-    'clear up the misunderstanding',// hóa giải hiểu lầm
     'meaningful connections',       // những kết nối ý nghĩa
     'true friendships',             // tình bạn chân thành
-    'take up photography',          // bắt đầu theo đuổi nhiếp ảnh
     'develop a passion',            // nuôi dưỡng niềm đam mê
     'pursue interests',             // theo đuổi sở thích
     'spend free time',              // dành thời gian rảnh
     'make the most of',             // tận dụng tối đa
     'comfort zone',                 // vùng an toàn
-    'pick up a new skill',          // học thêm kỹ năng mới
     'daily practice',               // luyện tập hằng ngày
     'take a walk',                  // đi dạo
     'go for a stroll',              // đi dạo thong thả
@@ -310,14 +230,12 @@ const kCollocationRaw = [
     'come late',                    // đến muộn
     'come on time',                 // đến đúng giờ
     'come prepared',                // đến với sự chuẩn bị
-    'come right back',              // quay lại ngay
     'come second',                  // về nhì, đứng thứ hai
     'come to a compromise',         // đi đến thỏa hiệp
     'come to a decision',           // đi đến quyết định
     'come to an agreement',         // đi đến thống nhất
     'come to an end',               // đi đến hồi kết
     'come to a standstill',         // rơi vào bế tắc / ngừng hẳn
-    'come to terms with',           // chấp nhận, quen với điều khó khăn
     'come to a total of',           // tổng cộng lên tới
     'come under attack',            // bị tấn công
     'go abroad',                    // đi nước ngoài
@@ -334,7 +252,6 @@ const kCollocationRaw = [
     'go missing',                   // mất tích
     'go on foot',                   // đi bộ
     'go online',                    // lên mạng, trực tuyến
-    'go out of business',           // ngừng kinh doanh, phá sản
     'go overseas',                  // đi ra nước ngoài
     'go quiet',                     // im ắng hẳn, trở nên yên tĩnh
     'go sailing',                   // đi thuyền buồm
@@ -347,7 +264,6 @@ const kCollocationRaw = [
     'get drunk',                    // say xỉn
     'get frightened',               // bị hoảng sợ
     'get home',                     // về nhà
-    'get lost',                     // bị lạc
     'get married',                  // kết hôn
     'get nowhere',                  // chẳng đi đến đâu, dậm chân tại chỗ
     'get permission',               // xin phép, được phép
@@ -370,17 +286,14 @@ const kCollocationRaw = [
     'next few days',                // vài ngày tới
     'past few weeks',               // vài tuần qua
     'right on time',                // vừa vặn đúng giờ
-    'run out of time',              // hết thời gian
     'spare time',                   // thời gian rảnh rỗi
     'spend some time',              // dành chút thời gian
     'take your time',               // cứ từ từ, đừng vội
     'tell someone the time',        // cho ai biết mấy giờ
-    'time goes by',                 // thời gian trôi qua
     'time passes',                  // thời gian trôi qua
     'waste time',                   // lãng phí thời gian
     'annual turnover',              // doanh thu hằng năm
     'bear in mind',                 // ghi nhớ, lưu ý
-    'break off negotiations',       // đình chỉ đàm phán
     'cease trading',                // ngừng giao dịch / ngừng hoạt động
     'chair a meeting',              // chủ trì cuộc họp
     'close a deal',                 // chốt hợp đồng / thỏa thuận
@@ -390,13 +303,11 @@ const kCollocationRaw = [
     'draw a conclusion',            // rút ra kết luận
     'draw your attention to',       // thu hút sự chú ý của bạn tới
     'launch a new product',         // ra mắt sản phẩm mới
-    'lay off staff',                // cho nhân viên nghỉ việc (cắt giảm nhân sự)
     'go into partnership',          // hùn vốn làm ăn, hợp tác kinh doanh
     'make a loss',                  // làm ăn thua lỗ
     'make a profit',                // kiếm lời, có lãi
     'market forces',                // quy luật thị trường
     'sales figures',                // doanh số bán hàng
-    'take on staff',                // tuyển thêm nhân viên
     'a ball of string',             // một cuộn dây
     'a bar of chocolate',           // một thanh sô-cô-la
     'a bottle of water',            // một chai nước
@@ -404,40 +315,13 @@ const kCollocationRaw = [
     'a cube of sugar',              // một viên đường
     'a pack of cards',              // một bộ bài
     'a pad of paper',               // một xấp giấy viết
-];
-
-function expandCollocationNames(list, verbMap) {
-    const seen = Object.create(null);
-    const out = [];
-
-    list.forEach(function (phrase) {
-        const clean = String(phrase || '').trim();
-        if (!clean) return;
-
-        const parts = clean.split(/\s+/);
-        const first = parts[0].toLowerCase();
-        const rest = parts.slice(1).join(' ');
-        const info = verbMap[first];
-
-        const forms = info
-            ? [info.base, info.v_ing, info.v2_ed, info.v2_irregular, info.v3]
-                .filter(Boolean)
-                .flatMap(function (v) { return v.indexOf('/') !== -1 ? v.split('/') : [v]; })
-                .map(function (v) { return rest ? (v + ' ' + rest) : v; })
-            : [clean];
-
-        forms.forEach(function (item) {
-            const key = item.toLowerCase();
-            if (!seen[key]) {
-                seen[key] = true;
-                out.push(item);
-            }
-        });
-    });
-
-    return out;
-}
-
-const kCollocation = expandCollocationNames(kCollocationRaw, kVerbForms).map(function (name) {
-    return { word: name, type: 'phrase', examples: [], category_name: 'Collocation', color: '#581bff', noun: false };
+].map(name => {
+    return {
+        word: name,
+        type: 'Collocations',
+        examples: [],
+        category_name: 'Collocations',
+        color: '#7700ff',
+        noun: true
+    };
 });

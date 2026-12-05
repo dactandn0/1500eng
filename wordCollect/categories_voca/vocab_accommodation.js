@@ -1,7 +1,9 @@
 const VOCAB_ACCOMMODATION = {
-  title: "accommodation",
+  title: "Accommodation",
+  color: "#310774",
   words: [
-    {"word": "building", "type": "n", "examples": [], "pron": "/ˈbɪldɪŋ/", "meaning": "building"},
+    {"word": "accommodation", "type": "n", "examples": [], "pron": "/əˈkɒmədeɪʃn/", "meaning": "tạm trú, chỗ ở"},
+    {"word": "building", "type": "n", "examples": [], "pron": "/ˈbɪldɪŋ/", "meaning": ""},
     {"word": "colorful", "type": "a", "examples": [], "pron": "/ˈkʌlərfl/", "meaning": "đầy màu sắc"},
     {"word": "bridge", "type": "n", "examples": [], "pron": "/brɪdʒ/", "meaning": "cây cầu"},
     {"word": "sunset", "type": "n", "examples": [], "pron": "/ˈsʌnset/", "meaning": "hoàng hôn, lúc già yếu"},

@@ -46,7 +46,6 @@ function Text2SpeechStop() {
 }
 
 function Text2SpeechClean(input) {
-	console.log('Text2SpeechClean input:', input);
 	let s = (input == null ? '' : String(input));
 	try {
 		if (typeof Helper_RemoveHTMLtag === 'function') s = Helper_RemoveHTMLtag(s);

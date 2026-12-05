@@ -5,7 +5,7 @@ const VOCABULARY_DATA = [
   VOCAB_SEA, // sea (27)
   VOCAB_NUMBER, // number (22)
   VOCAB_SHOPPING, // shopping (39)
-  VOCAB_BED_ROOM, // bed room (25)
+  VOCAB_FURNITURE, // bed room (25)
   VOCAB_FRIENDS, // friends (15)
   VOCAB_KITCHEN, // kitchen (56)
   VOCAB_JEWELLERY, // jewellery (14)
@@ -72,6 +72,7 @@ const VOCABULARY_DATA = [
   VOCAB_SPECIAL_WORDS, // Special words (35)
   VOCAB_SPECIAL_WORDS_2, // Special words 2 (46)
   VOCAB_NAIL, // nail (35)
+  VOCAB_PHRASAL_VERBS, // phrasal verbs (10)
 
 ];
 

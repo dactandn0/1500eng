@@ -356,51 +356,21 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 							continue;
 						}
 
-						let j = i;
-						while (j + 1 < tokens.length && marks[j + 1]) j++;
-						const isMulti = j > i;
-						let phrase = '';
+						let spanLen = matchHighlightSeqAt(tokens, seqs, i);
+						if (spanLen < 1) spanLen = 1;
+						const isMulti = spanLen > 1;
+						const start = t.start;
+						const end = tokens[i + spanLen - 1].end;
+						const phrase = isMulti ? s.slice(start, end) : t.text;
 						let color = '';
-
-						if (!isMulti) {
-							phrase = t.text;
-							if (typeof getHighlightCategory === 'function') {
-								const cat = getHighlightCategory(phrase);
-								if (cat && cat.color) color = cat.color;
-							}
-						} else {
-							const phraseTokens = tokens.slice(i, j + 1).map(tok => tok.lower);
-							const matchedSeq = seqs
-								? seqs.find(seq => seq.length === phraseTokens.length && seq.every((v, idx) => highlightTokenMatches(v, phraseTokens[idx], true)))
-								: null;
-							if (matchedSeq) {
-								phrase = s.slice(tokens[i].start, tokens[j].end);
-								if (typeof getHighlightCategory === 'function') {
-									const cat = getHighlightCategory(phrase);
-									if (cat && cat.color) color = cat.color;
-								}
-							} else if (typeof getHighlightCategory === 'function') {
-								// Không khớp cụm seqs: fallback lấy màu theo từ hiện tại (t.text)
-								const cat = getHighlightCategory(t.text);
-								if (cat && cat.color) color = cat.color;
-							}
+						if (typeof getHighlightCategory === 'function') {
+							const cat = getHighlightCategory(phrase);
+							if (cat && cat.color) color = cat.color;
 						}
-
 						const style = color ? ' style="color:' + escapeHtmlText(color) + '"' : '';
-
-						if (!isMulti) {
-							out += '<hl_word class="watch-hl"' + style + ' data-phrase="' + escapeHtmlText(phrase) + '" ng-click="subtitleWordSpeech($event, sub)">' + escapeHtmlText(phrase) + '</hl_word>';
-							last = t.end;
-						} else if (phrase) {
-							out += '<hl_word class="watch-hl"' + style + ' data-phrase="' + escapeHtmlText(phrase) + '" ng-click="subtitleWordSpeech($event, sub)">' + escapeHtmlText(phrase) + '</hl_word>';
-							last = tokens[j].end;
-							i = j;
-						} else {
-							// Hai từ liền kề đều có mark nhưng không tạo thành cụm từ trong seqs:
-							// xử lý từ hiện tại (t.text) rồi để vòng lặp đi tiếp sang từ kế tiếp (i + 1)
-							out += '<hl_word class="watch-hl"' + style + ' data-phrase="' + escapeHtmlText(t.text) + '" ng-click="subtitleWordSpeech($event, sub)">' + escapeHtmlText(t.text) + '</hl_word>';
-							last = t.end;
-						}
+						out += '<hl_word class="watch-hl"' + style + ' data-phrase="' + escapeHtmlText(phrase) + '" ng-click="subtitleWordSpeech($event, sub)">' + escapeHtmlText(phrase) + '</hl_word>';
+						last = end;
+						if (isMulti) i += spanLen - 1;
 					}
 
 					out += escapeHtmlText(s.slice(last));

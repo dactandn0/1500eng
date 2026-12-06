@@ -5,7 +5,6 @@ const kCollocation = [
     'later on',                     // sau này, lát nữa
     'get enough sleep',             // ngủ đủ giấc
     'follow a daily routine',       // tuân theo thói quen hằng ngày
-    'make the bed',                 // dọn giường
     'grab a quick breakfast',       // ăn sáng vội
     'skip breakfast',               // bỏ bữa sáng
     'take a quick break',           // nghỉ giải lao nhanh

@@ -6,9 +6,9 @@ let WORD_FAMILY_DATA = [
 	"information (n) | misinformation (n)",
 	"natural (a) | nature (n) | naturalness (n)",
 	"photograph (n) | photography (n) | photographic (a)",
-	"archaeological (a) | archaeology (n) | archaeologist (n)",
+	"archaeological (a) | archaeology (n) | archaeologist (n)",   // khảo cổ học
 	"approach (n,v) | approachable (a)",
-	"itching (n)| itchy (a)",
+	"itching (n)| itchy (a)",				// ngứa
 	"invent (v)| inventor (n) | invention (n)",
 	"investigation (n)| investigate (v) | investigative (a) | investigatory (a)",
 	"define (v)| redefine (v)",
@@ -73,7 +73,8 @@ let WORD_FAMILY_DATA = [
 	"consumer (n)| consumption (n) | consumer (v)",
 	"mark (n)| mark (v) | marked (a) | markedly (adv)",
 	"money (n)| monetary (a) | monetarily (adv)",
-	"agriculture (n)| agricultural (a) | agriculturally (adv)",// unit 4
+	"agriculture (n)| agricultural (a) | agriculturally (adv)",
+	"culture (n)| cultural (a) | culturally (adv)",
 	"creator (n)| creation (n) | create (v) | creative (a) | creatively (adv)",
 	"excavation (n)| excavator (n) | excavate (v)",
 	"literacy (n)| illiteracy (n) | literate (a) | illiterate (a)",

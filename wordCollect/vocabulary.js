@@ -126,6 +126,9 @@ let SAME_SOUND_DATA = [
     "shape | share | sharp",
     "shop | shot | shot",
     "shell | shelf | shell",
+
+    "feel | fuse | field",
+    "fate | face | fake",
 ];
 
 function getWordSameSound(word)

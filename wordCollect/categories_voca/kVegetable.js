@@ -1,95 +1,67 @@
-/*
-Just declare Singular NOUNs to create a list.
-*/
-
-const kVegetableNouns = [
-// Củ, quả & các loại rau dạng quả (Roots, Tubers & Fruit Vegetables)
-'carrot',          // cà rốt
-'potato',          // khoai tây
-'sweet potato',    // khoai lang
-'yam',             // khoai mỡ/khoai từ
-'tomato',          // cà chua
-'cucumber',        // dưa chuột
-'eggplant',        // cà tím
-'zucchini',        // bí ngòi
-'pumpkin',         // bí đỏ
-'butternut squash',// bí hồ lô
-'bell pepper',     // ớt chuông
-'chili pepper',    // ớt
-'corn',            // ngô/bắp
-'pea',             // đậu Hà Lan
-'green bean',      // đậu que/đậu xanh
-'okra',            // đậu bắp
-'winter melon',    // bí đao
-'bitter melon',    // mướp đắng/khổ qua
-'daikon',          // củ cải trắng
-'radish',          // củ cải
-'turnip',          // củ cải tròn (turnip)
-'beet',            // củ dền
-'avocado',         // quả bơ
-'mushroom',        // nấm
-
-// Rau ăn lá & các loại rau họ cải (Leafy Greens & Cruciferous)
-'cabbage',         // bắp cải
-'brussels sprout', // cải mầm Brussels
-'lettuce',         // xà lách
-'romaine lettuce', // xà lách Romaine
-'iceberg lettuce', // xà lách cuộn (iceberg)
-'spinach',         // rau chân vịt/cải bó xôi
-'water spinach',   // rau muống
-'kale',            // cải xoăn
-'arugula',         // rau arugula (xà lách rocket)
-'bok choy',        // cải thìa
-'broccoli',        // bông cải xanh
-'cauliflower',     // súp lơ trắng
-'bite-sized floret',// bông súp lơ (cắt nhỏ vừa ăn)
-'florets',         // các nhánh/bông nhỏ (của súp lơ/bông cải)
-'celery',          // cần tây
-'asparagus',       // măng tây
-
-// Hành, tỏi & các loại rau thơm (Alliums & Herbs)
-'onion',           // hành tây
-'yellow onion',    // hành tây vàng
-'red onion',       // hành tây tím
-'green onion',     // hành lá
-'shallot',         // hành tím/hành hương
-'leek',            // tỏi tây
-'garlic',          // tỏi
-'ginger',          // gừng
-'coriander',       // rau mùi/ngò rí
-'cilantro',        // rau mùi/ngò rí
-'culantro',        // ngò gai/mùi tàu
-'parsley',         // ngò tây (parsley)
-'basil',           // húng quế
-'rosemary',        // hương thảo
-'thyme',           // cỏ xạ hương
-'mint',            // bạc hà
-
-'coleslaw',        // salad bắp cải
-'riced cauliflower'// súp lơ trắng băm nhỏ (dạng hạt cơm)
-];
-
-const kVegetableOthers = [
-  'ripe', // adjective (chín)
-  'steaming', // gerund / verb (hấp)
-  'juicing', // gerund / verb (ép nước)
-];
-
-const kVegetable = [
-  ...kVegetableNouns.map((name) => ({
-    word: name,
-    type: 'noun',
-    examples: [],
-    category_name: 'Vegetable',
-    color: '#ff5303',
-    noun: true,
-  })),
-  ...kVegetableOthers.map((name) => ({
-    word: name,
-    type: name === 'ripe' ? 'adjective' : 'verb',
-    examples: [],
-    category_name: 'Vegetable',
-    color: '#ff5303',
-    noun: false,
-  }))
-];
+const kVegetable = {
+  title: "Vegetable",
+  color: "#166619",
+  words: [
+    {"word": "carrot", "type": "n", "examples": [], "pron": "/ˈkær.ət/", "meaning": "cà rốt"},
+    {"word": "potato", "type": "n", "examples": [], "pron": "/pəˈteɪ.toʊ/", "meaning": "khoai tây"},
+    {"word": "sweet potato", "type": "n", "examples": [], "pron": "/ˌswiːt pəˈteɪ.toʊ/", "meaning": "khoai lang"},
+    {"word": "yam", "type": "n", "examples": [], "pron": "/jæm/", "meaning": "khoai mỡ/khoai từ"},
+    {"word": "tomato", "type": "n", "examples": [], "pron": "/təˈmeɪ.toʊ/", "meaning": "cà chua"},
+    {"word": "cucumber", "type": "n", "examples": [], "pron": "/ˈkjuː.kʌm.bər/", "meaning": "dưa chuột"},
+    {"word": "eggplant", "type": "n", "examples": [], "pron": "/ˈeɡ.plænt/", "meaning": "cà tím"},
+    {"word": "zucchini", "type": "n", "examples": [], "pron": "/zuːˈkiː.ni/", "meaning": "bí ngòi"},
+    {"word": "pumpkin", "type": "n", "examples": [], "pron": "/ˈpʌmp.kɪn/", "meaning": "bí đỏ"},
+    {"word": "butternut squash", "type": "n", "examples": [], "pron": "/ˌbʌt.ər.nʌt ˈskwɑːʃ/", "meaning": "bí hồ lô"},
+    {"word": "bell pepper", "type": "n", "examples": [], "pron": "/ˈbel ˌpep.ər/", "meaning": "ớt chuông"},
+    {"word": "chili pepper", "type": "n", "examples": [], "pron": "//", "meaning": "ớt"},
+    {"word": "corn", "type": "n", "examples": [], "pron": "/kɔːrn/", "meaning": "ngô/bắp"},
+    {"word": "pea", "type": "n", "examples": [], "pron": "/piː/", "meaning": "đậu Hà Lan"},
+    {"word": "green bean", "type": "n", "examples": [], "pron": "/ˌɡriːn ˈbiːn/", "meaning": "đậu que/đậu xanh"},
+    {"word": "okra", "type": "n", "examples": [], "pron": "/ˈoʊ.krə/", "meaning": "đậu bắp"},
+    {"word": "winter melon", "type": "n", "examples": [], "pron": "/ˌwɪn.tər ˈmel.ən/", "meaning": "bí đao"},
+    {"word": "bitter melon", "type": "n", "examples": [], "pron": "/ˌbɪt.ər ˈmel.ən/", "meaning": "mướp đắng/khổ qua"},
+    {"word": "daikon", "type": "n", "examples": [], "pron": "/ˈdaɪ.kɑːn/", "meaning": "củ cải trắng"},
+    {"word": "radish", "type": "n", "examples": [], "pron": "/ˈræd.ɪʃ/", "meaning": "củ cải"},
+    {"word": "turnip", "type": "n", "examples": [], "pron": "/ˈtɜː.nɪp/", "meaning": "củ cải tròn (turnip)"},
+    {"word": "beet", "type": "n", "examples": [], "pron": "/biːt/", "meaning": "củ dền"},
+    {"word": "avocado", "type": "n", "examples": [], "pron": "/ˌæv.əˈkɑː.doʊ/", "meaning": "quả bơ"},
+    {"word": "mushroom", "type": "n", "examples": [], "pron": "/ˈmʌʃ.ruːm/", "meaning": "nấm"},
+    {"word": "cabbage", "type": "n", "examples": [], "pron": "/ˈkæb.ɪdʒ/", "meaning": "bắp cải"},
+    {"word": "brussels sprout", "type": "n", "examples": [], "pron": "/ˌbrʌs.əlz ˈspraʊt/", "meaning": "cải mầm Brussels"},
+    {"word": "lettuce", "type": "n", "examples": [], "pron": "/ˈlet.ɪs/", "meaning": "xà lách"},
+    {"word": "romaine lettuce", "type": "n", "examples": [], "pron": "/roʊˈmeɪn ˌlet.ɪs/", "meaning": "xà lách Romaine"},
+    {"word": "iceberg lettuce", "type": "n", "examples": [], "pron": "/ˌaɪs.bɜːrɡ ˈlet.ɪs/", "meaning": "xà lách cuộn (iceberg)"},
+    {"word": "spinach", "type": "n", "examples": [], "pron": "/ˈspɪn.ɪtʃ/", "meaning": "rau chân vịt/cải bó xôi"},
+    {"word": "water spinach", "type": "n", "examples": [], "pron": "/ˌwɑː.tər ˈspɪn.ɪtʃ/", "meaning": "rau muống"},
+    {"word": "kale", "type": "n", "examples": [], "pron": "/keɪl/", "meaning": "cải xoăn"},
+    {"word": "arugula", "type": "n", "examples": [], "pron": "/əˈruː.ɡjə.lə/", "meaning": "rau arugula (xà lách rocket)"},
+    {"word": "bok choy", "type": "n", "examples": [], "pron": "/ˌbɑːk ˈtʃɔɪ/", "meaning": "cải thìa"},
+    {"word": "broccoli", "type": "n", "examples": [], "pron": "/ˈbrɑː.kəl.i/", "meaning": "bông cải xanh"},
+    {"word": "cauliflower", "type": "n", "examples": [], "pron": "/ˈkɑː.liˌflaʊ.ər/", "meaning": "súp lơ trắng"},
+    {"word": "bite-sized floret", "type": "n", "examples": [], "pron": "//", "meaning": "bông súp lơ (cắt nhỏ vừa ăn)"},
+    {"word": "florets", "type": "n", "examples": [], "pron": "//", "meaning": "các nhánh/bông nhỏ (của súp lơ/bông cải)"},
+    {"word": "celery", "type": "n", "examples": [], "pron": "/ˈsel.ər.i/", "meaning": "cần tây"},
+    {"word": "asparagus", "type": "n", "examples": [], "pron": "/əˈspær.ə.ɡəs/", "meaning": "măng tây"},
+    {"word": "onion", "type": "n", "examples": [], "pron": "/ˈʌn.jən/", "meaning": "hành tây"},
+    {"word": "yellow onion", "type": "n", "examples": [], "pron": "//", "meaning": "hành tây vàng"},
+    {"word": "red onion", "type": "n", "examples": [], "pron": "//", "meaning": "hành tây tím"},
+    {"word": "green onion", "type": "n", "examples": [], "pron": "//", "meaning": "hành lá"},
+    {"word": "shallot", "type": "n", "examples": [], "pron": "/ʃəˈlɑːt/", "meaning": "hành tím/hành hương"},
+    {"word": "leek", "type": "n", "examples": [], "pron": "/liːk/", "meaning": "tỏi tây"},
+    {"word": "garlic", "type": "n", "examples": [], "pron": "/ˈɡɑːr.lɪk/", "meaning": "tỏi"},
+    {"word": "ginger", "type": "n", "examples": [], "pron": "/ˈdʒɪn.dʒər/", "meaning": "gừng"},
+    {"word": "coriander", "type": "n", "examples": [], "pron": "/ˌkɔːr.iˈæn.dər/", "meaning": "rau mùi/ngò rí"},
+    {"word": "cilantro", "type": "n", "examples": [], "pron": "/səˈlæn.troʊ/", "meaning": "rau mùi/ngò rí"},
+    {"word": "culantro", "type": "n", "examples": [], "pron": "//", "meaning": "ngò gai/mùi tàu"},
+    {"word": "parsley", "type": "n", "examples": [], "pron": "/ˈpɑːrs.li/", "meaning": "ngò tây (parsley)"},
+    {"word": "basil", "type": "n", "examples": [], "pron": "/ˈbeɪ.zəl/", "meaning": "húng quế"},
+    {"word": "rosemary", "type": "n", "examples": [], "pron": "/ˈroʊz.mer.i/", "meaning": "hương thảo"},
+    {"word": "thyme", "type": "n", "examples": [], "pron": "/taɪm/", "meaning": "cỏ xạ hương"},
+    {"word": "mint", "type": "n", "examples": [], "pron": "/mɪnt/", "meaning": "bạc hà"},
+    {"word": "coleslaw", "type": "n", "examples": [], "pron": "/ˈkoʊl.slɑː/", "meaning": "salad bắp cải"},
+    {"word": "riced cauliflower", "type": "n", "examples": [], "pron": "//", "meaning": "súp lơ trắng băm nhỏ (dạng hạt cơm)"},
+    {"word": "ripe", "type": "adj", "examples": [], "pron": "/raɪp/", "meaning": "chín"},
+    {"word": "steaming", "type": "v", "examples": [], "pron": "/ˈstiː.mɪŋ/", "meaning": "hấp"},
+    {"word": "juicing", "type": "v", "examples": [], "pron": "/ˈdʒuː.sɪŋ/", "meaning": "ép nước"}
+  ]
+};

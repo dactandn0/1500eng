@@ -1,5 +1,6 @@
 const VOCAB_4K_BOOK1 = {
   title: "4k Book1",
+  color: "#21c00c",
   words: [
     {"word": "afraid", "type": "a", "examples": [], "pron": "/əˈfreɪd/", "meaning": "sợ"},
     {"word": "agree with/about/on", "type":"v", "examples": [], "pron": "/əˈɡriː/", "meaning": "đồng ý"},
@@ -12,12 +13,12 @@ const VOCAB_4K_BOOK1 = {
     {"word": "exterminator", "type":"n", "examples": [], "pron": "/ɪkˈstɜːrmɪneɪtər/", "meaning": "người diệt côn trùng, người tàn sát"},
     {"word": "health", "type":"n", "examples": [], "pron": "/helθ/", "meaning": "sức khỏe"},
     {"word": "fitness", "type":"n", "examples": [], "pron": "/ˈfɪtnəs/", "meaning": "sự thích hợp, tài năng, tư cách, sức khỏe tốt"},
-    {"word": "comfortable", "type": "a", "examples": [], "pron": "/ˈkʌmftərbəl/", "meaning": "tiện lợi"},
+    {"word": "comfortable", "type": "a", "examples": [], "pron": "/ˈkʌmftərbəl/", "meaning": "tiện lợi [+V_ing]"},
     {"word": "globalization", "type": "a", "examples": [], "pron": "/ˌɡləʊbələˈzeɪʃn/", "meaning": "toàn cầu hóa"},
     {"word": "conducive", "type": "a", "examples": [], "pron": "/kənˈduːsɪv/", "meaning": "có lợi"},
     {"word": "globalised", "type": "a", "examples": [], "pron": "/ˈɡləʊbəlaɪz/", "meaning": "toàn cầu hóa"},
     {"word": "sedentary", "type": "a", "examples": [], "pron": "/ˈsednteri/", "meaning": "ít vận động"},
-    {"word": "facility", "type":"n", "examples": [], "pron": "/fəˈsɪləti/", "meaning": "cơ sở, thuận tiện"},
+    {"word": "facility", "type":"n", "examples": [], "pron": "/fəˈsɪləti/", "meaning": "cơ sở, thuận tiện"},
     {"word": "user-friendly", "type": "a", "examples": [], "pron": "/ˌjuːzər ˈfrendli/", "meaning": "easy to use"},
     {"word": "eco-friendly", "type": "a", "examples": [], "pron": "/ˌiːkoʊ ˈfrendli/", "meaning": "thân thiện với môi trường"},
     {"word": "eradicate", "type":"v", "examples": [], "pron": "/ɪˈrædɪkeɪt/", "meaning": "xóa bỏ, tiêu diệt"},
@@ -401,7 +402,7 @@ const VOCAB_4K_BOOK1 = {
     {"word": "hero", "type":"v", "examples": [], "pron": "/ˈhɪrəʊ/", "meaning": "anh hùng"},
     {"word": "hurry", "type":"v", "examples": [], "pron": "/ˈhɜːri/", "meaning": "vội vã"},
     {"word": "inform", "type":"v", "examples": [], "pron": "/ɪnˈfɔːrm/", "meaning": "thông báo"},
-    {"word": "leaves", "type":"n", "examples": [], "meaning": "lá (plural of leaf)"},
+    {"word": "leaves", "type":"n", "examples": [], "pron": "/liːvz/", "meaning": "leaf (lá cây)"},
     {"word": "leave", "type":"v", "examples": [], "pron": "/liːv/", "meaning": "để lại, rời đi (vacate)"},
     {"word": "vacate", "type":"v", "examples": [], "pron": "/ˈveɪkeɪt/", "meaning": "để lại, rời đi (leave)"},
     {"word": "locate", "type":"v", "examples": [], "pron": "/ˈləʊkeɪt/", "meaning": "định vị trí"},
@@ -454,5 +455,6 @@ const VOCAB_4K_BOOK1 = {
     {"word": "lately", "type": "adverb", "examples": [], "meaning": "gần đây"},
     {"word": "importance", "type":"n", "examples": [], "pron": "/ɪmˈpɔːrtns/", "meaning": "tầm quan trọng"},
     {"word": "major", "type": "a", "examples": [], "pron": "/ˈmeɪdʒər/", "meaning": "chính"},
+    {"word": "truly", "type": "adv", "examples": [], "pron": "/ˈtruːli/", "meaning": "thật sự, chân thật, thanh thật, trung thực, thật lòng"},
   ]
 };

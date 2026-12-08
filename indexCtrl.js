@@ -704,11 +704,12 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 		}
 
 		function doShowToast(content, isLongText, touchedWord, category) {
-			let btnSave = '<button class="btn btn-sm btn-success" onclick="saveFromToastr()">Save</button>'
+			const canSave = !(isLongText || Helper_IsWordSavedBefore(touchedWord));
+			let btnSave = '<div class="toast-footer">' +
+				(canSave ? '<button class="btn btn-sm btn-success toast-save-btn" onclick="saveFromToastr()">Save</button>' : '') +
+				'</div>';
 			let toasterTimeout = toastTimeoutFor(touchedWord, isLongText);
-			if (isLongText || Helper_IsWordSavedBefore(touchedWord)) {
-				btnSave = ''
-			} else saveFromToastVal = content;
+			if (canSave) saveFromToastVal = content;
 			const cats = Array.isArray(category) ? category : (category ? [category] : []);
 			if (cats.length) {
 				const badges = cats.map(cat => {
@@ -781,9 +782,9 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 					if (last && !last.querySelector('.tts-engine-note')) {
 						const div = document.createElement('div');
 						div.className = 'tts-engine-note';
-						div.style.cssText = 'font-size:.72rem;font-style:italic;opacity:.75;margin-top:.25rem;';
 						div.textContent = 'TTS: ' + nice;
-						last.appendChild(div);
+						const footer = last.querySelector('.toast-footer');
+						(footer || last).appendChild(div);
 					}
 				} catch (e) { }
 			}, 1500);

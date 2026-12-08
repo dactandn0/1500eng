@@ -1,80 +1,65 @@
-const kHousing = [
-    // Danh sách gốc (đã chỉnh lại chú thích chuẩn Mỹ)
-    'Apartment',        // căn hộ (thường là đi thuê)
-    'Dormitory',        // ký túc xá (thường gọi tắt là Dorm)
-    'Villa',            // biệt thự nghỉ dưỡng
-    'Mansion',          // dinh thự / biệt thự lớn
-    'Low-rise',         // toà nhà thấp tầng (thay cho Low block)
-    'Cottage',          // nhà nhỏ ở vùng quê / nhà tranh
-    'Hut',              // lều / chòi
-    'Basement',         // tầng hầm
-    'Castle',           // lâu đài
-    'Temple',           // đền
-    'Pagoda',           // chùa
-    'Cabin',            // nhà gỗ (thường ở trong rừng/núi)
-    'Skyscraper',       // nhà chọc trời
-    'Palace',           // cung điện    
-    'Townhouse',        // nhà phố
+const kHousing = {
+  title: "Housing",
+  words: [
+    {"word": "Apartment", "pron": "/əˈpɑːrt.mənt/", "type": "n", "examples": [], "meaning": "căn hộ (thường là đi thuê)"},
+    {"word": "Dormitory", "pron": "/ˈdɔːr.mə.tɔːr.i/", "type": "n", "examples": [], "meaning": "ký túc xá (thường gọi tắt là Dorm)"},
+    {"word": "Villa", "pron": "/ˈvɪl.ə/", "type": "n", "examples": [], "meaning": "biệt thự nghỉ dưỡng"},
+    {"word": "Mansion", "pron": "/ˈmæn.ʃən/", "type": "n", "examples": [], "meaning": "dinh thự / biệt thự lớn"},
+    {"word": "Low-rise", "pron": "/ˈloʊ.raɪz/", "type": "n", "examples": [], "meaning": "toà nhà thấp tầng (thay cho Low block)"},
+    {"word": "Cottage", "pron": "/ˈkɑː.tɪdʒ/", "type": "n", "examples": [], "meaning": "nhà nhỏ ở vùng quê / nhà tranh"},
+    {"word": "Hut", "pron": "/hʌt/", "type": "n", "examples": [], "meaning": "lều / chòi"},
+    {"word": "Basement", "pron": "/ˈbeɪs.mənt/", "type": "n", "examples": [], "meaning": "tầng hầm"},
+    {"word": "Castle", "pron": "/ˈkæs.əl/", "type": "n", "examples": [], "meaning": "lâu đài"},
+    {"word": "Temple", "pron": "/ˈtem.pəl/", "type": "n", "examples": [], "meaning": "đền"},
+    {"word": "Pagoda", "pron": "/pəˈɡoʊ.də/", "type": "n", "examples": [], "meaning": "chùa"},
+    {"word": "Cabin", "pron": "/ˈkæb.ɪn/", "type": "n", "examples": [], "meaning": "nhà gỗ (thường ở trong rừng/núi)"},
+    {"word": "Skyscraper", "pron": "/ˈskaɪˌskreɪ.pər/", "type": "n", "examples": [], "meaning": "nhà chọc trời"},
+    {"word": "Palace", "pron": "/ˈpæl.ɪs/", "type": "n", "examples": [], "meaning": "cung điện"},
+    {"word": "Townhouse", "pron": "/ˈtaʊn.haʊs/", "type": "n", "examples": [], "meaning": "nhà phố"},
+    {"word": "Condo", "pron": "/ˈkɑːn.doʊ/", "type": "n", "examples": [], "meaning": "căn hộ chung cư (sở hữu riêng)"},
+    {"word": "Studio", "pron": "/ˈstuː.di.oʊ/", "type": "n", "examples": [], "meaning": "căn hộ studio (1 phòng thông suốt)"},
+    {"word": "Duplex", "pron": "/ˈduː.pleks/", "type": "n", "examples": [], "meaning": "nhà song lập (2 hộ chung 1 khối nhà)"},
+    {"word": "Penthouse", "pron": "/ˈpent.haʊs/", "type": "n", "examples": [], "meaning": "căn hộ áp mái"},
+    {"word": "Single-family home", "pron": "/ˌsɪŋ.ɡəlˈfæm.əl.i ˌhoʊm/", "type": "n", "examples": [], "meaning": "nhà riêng độc lập"},
+    {"word": "Mobile home", "pron": "/ˈmoʊ.bəl ˌhoʊm/", "type": "n", "examples": [], "meaning": "nhà di động"},
+    {"word": "Bungalow", "pron": "/ˈbʌŋ.ɡə.loʊ/", "type": "n", "examples": [], "meaning": "nhà gỗ 1 tầng có hiên"},
+    {"word": "Loft", "pron": "/lɑːft/", "type": "n", "examples": [], "meaning": "căn hộ gác xép / trần cao"},
+    {"word": "Row house", "pron": "/ˈroʊ ˌhaʊs/", "type": "n", "examples": [], "meaning": "nhà ống liền kề"},
+    {"word": "Ranch house", "pron": "/ˈræntʃ ˌhaʊs/", "type": "n", "examples": [], "meaning": "nhà trệt trải dài kiểu Mỹ"},
+    {"word": "High-rise", "pron": "/ˈhaɪ.raɪz/", "type": "n", "examples": [], "meaning": "tòa nhà cao tầng"},
+    {"word": "Nursing home", "pron": "/ˈnɜːr.sɪŋ ˌhoʊm/", "type": "n", "examples": [], "meaning": "viện dưỡng lão"},
+    {"word": "Shelter", "pron": "/ˈʃel.tər/", "type": "n", "examples": [], "meaning": "nhà tạm trú"}
+  ]
+};
 
-    // Bổ sung từ thông dụng ở Mỹ
-    'Condo',            // căn hộ chung cư (sở hữu riêng)
-    'Studio',           // căn hộ studio (1 phòng thông suốt)
-    'Duplex',           // nhà song lập (2 hộ chung 1 khối nhà)
-    'Penthouse',        // căn hộ áp mái
-    'Single-family home', // nhà riêng độc lập
-    'Mobile home',      // nhà di động
-    'Bungalow',         // nhà gỗ 1 tầng có hiên
-    'Loft',             // căn hộ gác xép / trần cao
-    'Row house',        // nhà ống liền kề
-    'Ranch house',      // nhà trệt trải dài kiểu Mỹ
-    'High-rise',        // tòa nhà cao tầng
-    'Nursing home',     // viện dưỡng lão
-    'Shelter'           // nhà tạm trú
-].map(name => {
-    return {
-        word: name,
-        type: 'n',
-        examples: [],
-        category_name: 'Housing',
-        color: '#f7aa47',
-        noun: true
-    };
-});
-
-
-// 2. Các phòng & bộ phận của ngôi nhà (House Part)
-const kHousePart = [
-    'Living room',        // phòng khách
-    'Bedroom',            // phòng ngủ
-    'Kitchen',            // nhà bếp
-    'Bathroom',           // phòng tắm / nhà vệ sinh
-    'Dining room',        // phòng ăn
-    'Laundry room',       // phòng giặt ủi
-    'Guest room',         // phòng cho khách
-    'Home office',        // phòng làm việc tại nhà
-    'Nursery',            // phòng em bé
-    'Basement',           // tầng hầm
-    'Attic',              // gác mái
-    'Garage',             // nhà để xe
-    'Hallway',            // hành lang
-    'Closet',             // tủ âm tường / phòng chứa quần áo
-    'Pantry',             // kho chứa thực phẩm khô
-    'Porch',              // hiên trước nhà
-    'Patio',              // sân hiên lát gạch sau nhà
-    'Deck',               // sàn gỗ ngoài trời sau nhà
-    'Balcony',            // ban công
-    'Stairs',             // cầu thang
-    'Entryway',           // lối vào / tiền sảnh
-    'Mudroom',            // phòng đệm để giày dép, áo khoác
-    'Fireplace',          // lò sưởi
-    'Driveway',           // đường lái xe vào gara
-    'Backyard',           // sân sau
-    'Front yard'          // sân trước
-].map(name => ({
-    word: name,
-    type: 'noun',
-    examples: [],
-    category_name: 'House Part',
-    color: '#a5391b', // Đổi sang màu cam san hô để phân biệt với Housing
-    noun: true
-}));
+const kHousePart = {
+  title: "House Part",
+  words: [
+    {"word": "Living room", "pron": "/ˈlɪv.ɪŋ ˌruːm/", "type": "n", "examples": [], "meaning": "phòng khách"},
+    {"word": "Bedroom", "pron": "/ˈbed.ruːm/", "type": "n", "examples": [], "meaning": "phòng ngủ"},
+    {"word": "Kitchen", "pron": "/ˈkɪtʃ.ən/", "type": "n", "examples": [], "meaning": "nhà bếp"},
+    {"word": "Bathroom", "pron": "/ˈbæθ.ruːm/", "type": "n", "examples": [], "meaning": "phòng tắm / nhà vệ sinh"},
+    {"word": "Dining room", "pron": "/ˈdaɪ.nɪŋ ˌruːm/", "type": "n", "examples": [], "meaning": "phòng ăn"},
+    {"word": "Laundry room", "pron": "/ˈlɔːn.dri ˌruːm/", "type": "n", "examples": [], "meaning": "phòng giặt ủi"},
+    {"word": "Guest room", "pron": "/ˈɡest ˌruːm/", "type": "n", "examples": [], "meaning": "phòng cho khách"},
+    {"word": "Home office", "pron": "/ˌhoʊm ˈɑː.fɪs/", "type": "n", "examples": [], "meaning": "phòng làm việc tại nhà"},
+    {"word": "Nursery", "pron": "/ˈnɜːr.sər.i/", "type": "n", "examples": [], "meaning": "phòng em bé"},
+    {"word": "Basement", "pron": "/ˈbeɪs.mənt/", "type": "n", "examples": [], "meaning": "tầng hầm"},
+    {"word": "Attic", "pron": "/ˈæt.ɪk/", "type": "n", "examples": [], "meaning": "gác mái"},
+    {"word": "Garage", "pron": "/ɡəˈrɑːʒ/", "type": "n", "examples": [], "meaning": "nhà để xe"},
+    {"word": "Hallway", "pron": "/ˈhɑːl.weɪ/", "type": "n", "examples": [], "meaning": "hành lang"},
+    {"word": "Closet", "pron": "/ˈklɑː.zɪt/", "type": "n", "examples": [], "meaning": "tủ âm tường / phòng chứa quần áo"},
+    {"word": "Pantry", "pron": "/ˈpæn.tri/", "type": "n", "examples": [], "meaning": "kho chứa thực phẩm khô"},
+    {"word": "Porch", "pron": "/pɔːrtʃ/", "type": "n", "examples": [], "meaning": "hiên trước nhà"},
+    {"word": "Patio", "pron": "/ˈpæt.i.oʊ/", "type": "n", "examples": [], "meaning": "sân hiên lát gạch sau nhà"},
+    {"word": "Deck", "pron": "/dek/", "type": "n", "examples": [], "meaning": "sàn gỗ ngoài trời sau nhà"},
+    {"word": "Balcony", "pron": "/ˈbæl.kə.ni/", "type": "n", "examples": [], "meaning": "ban công"},
+    {"word": "Stairs", "pron": "/sterz/", "type": "n", "examples": [], "meaning": "cầu thang"},
+    {"word": "Entryway", "pron": "/ˈen.tri.weɪ/", "type": "n", "examples": [], "meaning": "lối vào / tiền sảnh"},
+    {"word": "Mudroom", "pron": "/ˈmʌd.ruːm/", "type": "n", "examples": [], "meaning": "phòng đệm để giày dép, áo khoác"},
+    {"word": "Fireplace", "pron": "/ˈfaɪər.pleɪs/", "type": "n", "examples": [], "meaning": "lò sưởi"},
+    {"word": "Driveway", "pron": "/ˈdraɪv.weɪ/", "type": "n", "examples": [], "meaning": "đường lái xe vào gara"},
+    {"word": "Backyard", "pron": "/ˌbækˈjɑːrd/", "type": "n", "examples": [], "meaning": "sân sau"},
+    {"word": "Front yard", "pron": "/ˌfrʌnt ˈjɑːrd/", "type": "n", "examples": [], "meaning": "sân trước"}
+  ]
+};

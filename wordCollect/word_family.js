@@ -1,4 +1,5 @@
 let WORD_FAMILY_DATA = [
+	"true (a) | truly (adv) | truth (n) | truthful (a) | truthfulness (n)",
 	"fortunate (a) | unfortunate (a)",
 	"unlucky (a) | lucky (a)",
 	"enjoyable (a) | enjoy (v)",
@@ -21,15 +22,17 @@ let WORD_FAMILY_DATA = [
 	"conservation (n)| conserve (v)",
 	"defense (n)| defender (n)| defend (n)",
 	"environment (n)| environmental (a)| environmentally (adv)",
-	"erosion (n)| erode (v)",
+	"erosion (n)| erode (v)",			// xói mòn
 	"extent (n)| extend (v)",
 	"extensive (a)| extensively (adv)",
 	"pollution (n)| pollutant (n)| pollute (v)",
 	"stability (n)| stabilize (v)| stable (a)",
 	"evolution (n)| evolve (v)| evolutionary (a)",
 	"fascination (n)| fascinate (v)| fascinating (a)",
-	"migration (n)| migrant (n)| migrate (v)| migratory (a)",
-	"navigation (n)| navigator (n)| navigate (v)| navigational (a)",
+	"migration (n)| migrant (n)| migrate (v)| migratory (a)",			// di cư
+	"navigation (n)| navigator (n)| navigate (v)| navigational (a)",	// điều hướng
+	"observation (n)| observer (n)| observe (v)| observant (a)",
+	"adaptation (n)| adapt (v)| adaptable (a)",
 	"observation (n)| observer (n)| observe (v)| observant (a)",
 	"adaptation (n)| adapt (v)| adaptable (a)",
 	"diversity (n)| diversification (n)| diversify (v)| diverse (a)",
@@ -67,9 +70,10 @@ let WORD_FAMILY_DATA = [
 	"disruption (n)| disrupt (v)| disruptive (a)",
 	"expansion (n)| expand (v)| expandable (a)",
 	"operation (n)| operator (n)| operate (v)",
+	"importance (n)| important (a)| importantly (adv)",
 	"appeal (n,v) | appealing (a)",
 	"class (n)| classification (n)| classify (v)",
-	"commuter (n)| commute (n,v)",
+	"commuter (n)| commute (n,v)",					// đi lại
 	"consumer (n)| consumption (n) | consumer (v)",
 	"mark (n)| mark (v) | marked (a) | markedly (adv)",
 	"money (n)| monetary (a) | monetarily (adv)",
@@ -80,6 +84,8 @@ let WORD_FAMILY_DATA = [
 	"literacy (n)| illiteracy (n) | literate (a) | illiterate (a)",
 	"mythology (n)| myth (n) | mythological (a)",
 	"specialty (n)| specialization (n) | specialize (v) | specialized (a)",
+	"difficulty (n)| difficult (a) | difficultly (adv)",
+	"kindness (n)| kind (a) | kindly (adv)",
 ]
 
 

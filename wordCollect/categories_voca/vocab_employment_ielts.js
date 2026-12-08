@@ -1,5 +1,5 @@
 const VOCAB_EMPLOYMENT_IELTS = {
-  title: "Employment (Ielts)",
+  title: "Employment",
   words: [
     {"word": "a blue-collar worker", "type": "", "examples": [], "pron": "/ə ˈbluː ˈkɒlə ˈwɜːkər/", "meaning": "Người làm việc chân tay"},
     {"word": "a white-collar worker", "type": "", "examples": [], "pron": "/ə ˈwaɪt ˈkɒlə ˈwɜːkər/", "meaning": "Nhân viên văn phòng"},

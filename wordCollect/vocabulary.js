@@ -1,4 +1,13 @@
+const VOCAB_EXPRESSIONS = { title: 'Expressions', color: '#7700ff', words: kExpressions };
+const VOCAB_COLLOCATIONS = { title: 'Collocations', color: '#7700ff', words: kCollocation };
+
 const VOCABULARY_DATA = [
+  kVegetable, // Vegetable (61)
+  kClothAccessory, // Cloth Accessory (96)
+  VOCAB_EXPRESSIONS, // Expressions (63)
+  kHousing, // Housing (28)
+  VOCAB_COLLOCATIONS, // Collocations (311)
+  kHousePart, // House Part (26)
   VOCAB_CONJUNCTION, // conjunction (12)
   VOCAB_SCHOOL_SUPPLIES, // school supplies (47)
   VOCAB_DAILY_ACTIVITIES, // daily activities (56)
@@ -67,7 +76,6 @@ const VOCABULARY_DATA = [
   VOCAB_4K_BOOK3, // 4k Book3 (51)
   VOCAB_4K_BOOK4, // 4k Book4 (496)
   VOCAB_BEGINNER_READING_VOCA, // Beginner_reading_voca (273)
-  VOCAB_JEWELRY, // Jewelry (6)
   VOCAB_BODY_PARTS, // Body Parts (48)
   VOCAB_SPECIAL_WORDS, // Special words (35)
   VOCAB_SPECIAL_WORDS_2, // Special words 2 (46)
@@ -82,7 +90,7 @@ let SAME_SOUND_DATA = [
     // /w/ + vowel, different endings
     "word | work | worse | worth",
     "walk | wall | want | wash",
-    "way | wait | wake | wave | wipe",    // lối
+    "way | wait | wake | wave | wipe",
     "week | weed | wheel | weave",
 
     // /b/ + vowel, different endings

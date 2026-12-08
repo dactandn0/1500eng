@@ -151,7 +151,7 @@ function Helper_VocaWordToFull(w) {
 	var s = String(w.word || w.name || '').trim();
 	var type = String(w.type || w.pos || '').trim();
 	if (type) s += ' (' + type + ')';
-	var pron = String(w.pronunciation || w.ipa || '').trim();
+	var pron = String(w.pronunciation || w.pron || w.ipa || '').trim();
 	if (pron) s += ' ' + pron;
 	var meaning = String(w.meaning || w.vi || '').trim();
 	if (meaning) s += ' ' + meaning;
@@ -163,7 +163,7 @@ function Helper_VocaWordToSlice(w) {
 	var word = isObj ? String(w.word || w.name || '').trim() : String(w == null ? '' : w).trim();
 	var type = isObj ? String(w.type || '').trim() : '';
 	var meaning = isObj ? String(w.meaning || '').trim() : '';
-	var pronunciation = isObj ? String(w.pronunciation || '').trim() : '';
+	var pronunciation = isObj ? String(w.pronunciation || w.pron || w.ipa || '').trim() : '';
 	var full = Helper_VocaWordToFull(w);
 	var p1 = word + (type ? ' (' + type + ')' : '');
 	if (typeof Helper_hlUncNoun === 'function') p1 = Helper_hlUncNoun(p1);

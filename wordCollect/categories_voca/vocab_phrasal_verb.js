@@ -85,6 +85,7 @@ const VOCAB_PHRASAL_VERBS_RAW = {
         { "word": "get up", "type": "v", "examples": [], "pron": "/ɡet ˈʌp/", "meaning": "thức dậy" },
         { "word": "stay up", "type": "v", "examples": [], "pron": "/steɪ ˈʌp/", "meaning": "thức, không đi ngủ" },
         { "word": "stay up late", "type": "v", "examples": [], "pron": "/steɪ ˈʌp ˈleɪt/", "meaning": "thức khuya" },
+        { "word": "stay out late", "type": "v", "examples": [], "pron": "/steɪ ˈaʊt ˈleɪt/", "meaning": "đi/ở lại tới khuya" },
         { "word": "stick to", "type": "v", "examples": [], "pron": "/stɪk tuː/", "meaning": "bám sát, kiên trì theo" },
         { "word": "cheer up", "type": "v", "examples": [], "pron": "/tʃɪər ˈʌp/", "meaning": "làm ai đó vui lên, phấn chấn lên" },
         { "word": "bring back", "type": "v", "examples": [], "pron": "/brɪŋ ˈbæk/", "meaning": "gợi lại, mang trở lại" },

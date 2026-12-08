@@ -1,5 +1,6 @@
 const VOCAB_ANIMAL = {
   title: "Animal",
+  color:  "#rgb(252, 43, 35)",
   words: [
     {"word": "piglet", "type": "n", "examples": [], "pron": "/ˈpɪɡ.lɪt/", "meaning": "lợn con"},
     {"word": "pig", "type": "n", "examples": [], "pron": "/pɪɡ/", "meaning": "lợn"},
@@ -19,7 +20,7 @@ const VOCAB_ANIMAL = {
     {"word": "rabbit", "type": "n", "examples": [], "pron": "/ˈræb.ɪt/", "meaning": "thỏ"},
     {"word": "owl", "type": "n", "examples": [], "pron": "/aʊl/", "meaning": "cú"},
     {"word": "deer", "type": "n", "examples": [], "pron": "/dɪr/", "meaning": "hươu, nai"},
-    {"word": "bat", "type": "n", "examples": [], "meaning": "bæt/ dơi"},
+    {"word": "bat", "type": "n", "examples": [], "meaning": "bæt/ dơi", "pron": "/bæt/"},
     {"word": "monkey", "type": "n", "examples": [], "pron": "/ˈmʌŋ.ki/", "meaning": "khỉ"},
     {"word": "snake", "type": "n", "examples": [], "pron": "/sneɪk/", "meaning": "rắn"},
     {"word": "lizard", "type": "n", "examples": [], "pron": "/ˈlɪz.ərd/", "meaning": "thằn lằn"},
@@ -34,12 +35,11 @@ const VOCAB_ANIMAL = {
     {"word": "snail", "type": "n", "examples": [], "pron": "/sneɪl/", "meaning": "ốc sên"},
     {"word": "crow", "type": "n", "examples": [], "pron": "/kroʊ/", "meaning": "quạ"},
     {"word": "migration", "type": "n", "examples": [], "pron": "/maɪˈɡreɪʃn/", "meaning": "di cư"},
-    {"word": "stray", "type": "noun, adjective, verb", "examples": [], "pron": "/streɪ/", "meaning": "đi lạc,trẻ (con vật) đi lạc"},
+    {"word": "stray", "type": "n, a, v", "examples": [], "pron": "/streɪ/", "meaning": "đi lạc,trẻ (con vật) đi lạc"},
     {"word": "parrot", "type": "n", "examples": [], "pron": "/ˈpær.ət/", "meaning": "vẹt"},
     {"word": "Sow", "type": "n", "examples": [], "pron": "/saʊ/", "meaning": "Lợn cái"},
-    {"word": "Animal", "type": "n", "examples": [], "pron": "/ˈæn.ɪ.məl/", "meaning": "Động vật"},
-    {"word": "Mink", "type": "n", "examples": [], "pron": "/mɪŋk/", "meaning": "Chồn vizon"},
-    {"word": "Tiger", "type": "n", "examples": [], "pron": "/ˈtaɪ.ɡər/", "meaning": "Hổ"},
-    {"word": "Lion", "type": "n", "examples": [], "pron": "/ˈlaɪ.ən/", "meaning": "Sư tử"},
+    {"word": "mink", "type": "n", "examples": [], "pron": "/mɪŋk/", "meaning": "Chồn vizon"},
+    {"word": "tiger", "type": "n", "examples": [], "pron": "/ˈtaɪ.ɡər/", "meaning": "Hổ"},
+    {"word": "lion", "type": "n", "examples": [], "pron": "/ˈlaɪ.ən/", "meaning": "Sư tử"},
   ]
 };

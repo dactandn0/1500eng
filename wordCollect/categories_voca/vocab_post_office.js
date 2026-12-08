@@ -20,5 +20,6 @@ const VOCAB_POST_OFFICE = {
     {"word": "Speedy", "type": "a", "examples": [], "pron": "/ˈspiːdi/", "meaning": "Nhanh chóng"},
     {"word": "Staff", "type": "n", "examples": [], "pron": "/stæf/", "meaning": "Nhân viên"},
     {"word": "Surface mail", "type": "n", "examples": [], "pron": "/ˈsɜːrfɪs meɪl/", "meaning": "Thư gửi bằng đường bộ"},
+    {"word": "express", "type": "v,a", "examples": [], "pron": "/ɪkˈsprɛs/", "meaning": "v. phát biểu - diễn tả, a. tốc hành -phát nhanh"},
   ]
 };

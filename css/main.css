@@ -2193,6 +2193,26 @@ input:focus {
   line-height: 1.5;
 }
 
+.toast-footer {
+  display: flex;
+  align-items: center;
+  flex-wrap: nowrap;
+  gap: 0.3rem;
+  margin-top: 0.3rem;
+}
+
+.toast-footer:empty {
+  display: none;
+}
+
+.toast-footer .tts-engine-note {
+  margin: 0;
+  font-size: 0.72rem;
+  font-style: italic;
+  opacity: 0.75;
+  white-space: nowrap;
+}
+
 .toast-hints {
   margin-top: 0.45rem;
   padding-top: 0.4rem;
@@ -2238,6 +2258,13 @@ input:focus {
   border: 1px solid #e6c96c;
   border-radius: 8px;
   font-weight: 700;
+}
+
+.toast-message .btn.btn-success.toast-save-btn {
+  padding: 0.08rem 0.42rem;
+  font-size: 0.72rem;
+  line-height: 1.35;
+  border-radius: 6px;
 }
 
 .toast-message .btn.btn-success:hover {

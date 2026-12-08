@@ -1,107 +1,102 @@
-const kClothAccessory = [
-    'jacket',			// áo khoác
-    'tie',				// cà vạt
-    'shirt',			// váy
-    'shorts',			// quần short, quần đùi (số nhiều)
-    't-shirt',			// áo thun
-    'blouse',			// áo kiểu sơ mi nữ
-    'dress',			// váy
-    'skirt',			// váy
-    'pants',			// quần
-    'sock',			    // tất
-    'shoes',			// giày
-    'boots',			// bốt	
-    'sandals',			// dép		
-    'sneaker',					
-    'hat',				// mũ
-    'scarf',			// khăn quàng
-    'glasses',			// kính
-    'bag',				// túi xách
-    'belt',				// dây lưng
-    'ring',				// nhẫn
-    'bracelet',			// vòng tay
-    'necklace',			// dây chuyền
-    'earring',			// khuyên tai
-    'cap',				// mũ baseball
-    'hoodie',			// áo khoác có mũ
-    'sweater',			// áo knitted
-    'coat',				// áo choàng
-    'vest',
-    'suit',
-
-    'tank top',
-    'polo shirt',
-    'sweatshirt',
-    'cardigan',
-    'pullover',
-    'turtleneck',
-    'crop top',
-    'button-down shirt',
-    'long-sleeved shirt',
-    'short-sleeved shirt',
-
-    'jeans',
-    'leggings',
-    'sweatpants',
-    'trousers',
-    'khakis',
-    'track pants',
-
-    'raincoat',
-    'windbreaker',
-    'overcoat',
-    'parka',
-    'blazer',
-    'leather jacket',
-    'denim jacket',
-    'puffer jacket',
-
-    'flip-flop',		// dép xỏ ngón
-    'loafer',			// giày lười
-    'high heel',
-    'dress shoe',
-    'athletic shoe',
-    'running shoe',
-    'slipper',
-    'cleat',
-
-    'beanie',			// mũ len
-    'beret',			// mũ nồi
-    'sun hat',			// mũ rộng vành
-    'baseball cap',		// mũ lưỡi trai
-
-    'watch',
-    'wallet',			// ví
-    'purse',			// ví/ túi xách phụ nữ
-    'backpack',
-    'handbag',
-    'tote bag',
-    'briefcase',
-    'glove',
-    'mitten',
-    'bow tie',			// cà vạt nơ
-    'hairband',			// băng đô
-    'headband',			//	băng đô
-    'hair clip',		// kẹp tóc
-    'hair tie',			// dây buộc tóc
-    'brooch',			// trâm cài áo
-    'anklet',			// vòng chân
-    'pendant',			// mặt dây chuyền
-    'wristband',		// vòng tay thể thao
-
-    'swimsuit',
-    'bathing suit',
-    'underwear',
-    'bra',				// áo ngực
-    'boxer shorts',		// quần đùi nam
-	'panties',			// quần lót nữ
-	'lingerie',			// đồ lót nữ
-    'pajamas',			// đồ ngủ  (số nhiều)
-    'bathrobe',			// áo choàng tắm
-    'apron',			// tạp dề
-    'nightgown',		// váy ngủ
-    'tights',			// quần tất (số nhiều)
-    'stocking'			// tất dài, vớ dài
-].map(function (name) {
-	return { word: name, type: 'noun', examples: [], category_name: 'ClothAccessory', color: '#003cff', noun: true };
-});
+const kClothAccessory = {
+    title: "Cloth Accessory",
+    color: "#ce147a",
+    words: [
+        { "word": "jacket", "pron": "/ˈdʒæk.ɪt/", "type": "n", "examples": [], "meaning": "áo khoác" },
+        { "word": "tie", "pron": "/taɪ/", "type": "n", "examples": [], "meaning": "cà vạt" },
+        { "word": "shirt", "pron": "/ʃɜːrt/", "type": "n", "examples": [], "meaning": "áo sơ mi" },
+        { "word": "shorts", "pron": "/ʃɔːrts/", "type": "n", "examples": [], "meaning": "quần short, quần đùi (số nhiều)" },
+        { "word": "t-shirt", "pron": "/ˈtiː.ʃɜːrt/", "type": "n", "examples": [], "meaning": "áo thun" },
+        { "word": "blouse", "pron": "/blaʊz/", "type": "n", "examples": [], "meaning": "áo kiểu sơ mi nữ" },
+        { "word": "dress", "pron": "/dres/", "type": "n", "examples": [], "meaning": "váy" },
+        { "word": "skirt", "pron": "/skɜːrt/", "type": "n", "examples": [], "meaning": "chân váy" },
+        { "word": "pants", "pron": "/pænts/", "type": "n", "examples": [], "meaning": "quần dài" },
+        { "word": "sock", "pron": "/sɑːk/", "type": "n", "examples": [], "meaning": "tất, vớ" },
+        { "word": "shoes", "pron": "/ʃuːz/", "type": "n", "examples": [], "meaning": "giày" },
+        { "word": "boots", "pron": "/buːts/", "type": "n", "examples": [], "meaning": "bốt" },
+        { "word": "sandals", "pron": "/ˈsæn.dəlz/", "type": "n", "examples": [], "meaning": "dép" },
+        { "word": "sneaker", "pron": "/ˈsniː.kər/", "type": "n", "examples": [], "meaning": "giày thể thao" },
+        { "word": "hat", "pron": "/hæt/", "type": "n", "examples": [], "meaning": "mũ" },
+        { "word": "scarf", "pron": "/skɑːrf/", "type": "n", "examples": [], "meaning": "khăn quàng cổ" },
+        { "word": "glasses", "pron": "/ˈɡlæs.ɪz/", "type": "n", "examples": [], "meaning": "kính mắt" },
+        { "word": "bag", "pron": "/bæɡ/", "type": "n", "examples": [], "meaning": "túi xách" },
+        { "word": "belt", "pron": "/belt/", "type": "n", "examples": [], "meaning": "thắt lưng, dây lưng" },
+        { "word": "ring", "pron": "/rɪŋ/", "type": "n", "examples": [], "meaning": "nhẫn" },
+        { "word": "bracelet", "pron": "/ˈbreɪs.lət/", "type": "n", "examples": [], "meaning": "vòng tay" },
+        { "word": "necklace", "pron": "/ˈnek.ləs/", "type": "n", "examples": [], "meaning": "dây chuyền" },
+        { "word": "earring", "pron": "/ˈɪr.ɪŋ/", "type": "n", "examples": [], "meaning": "khuyên tai, bông tai" },
+        { "word": "cap", "pron": "/kæp/", "type": "n", "examples": [], "meaning": "mũ lưỡi trai, mũ kết" },
+        { "word": "hoodie", "pron": "/ˈhʊd.i/", "type": "n", "examples": [], "meaning": "áo khoác có mũ" },
+        { "word": "sweater", "pron": "/ˈswet.ər/", "type": "n", "examples": [], "meaning": "áo len" },
+        { "word": "coat", "pron": "/koʊt/", "type": "n", "examples": [], "meaning": "áo choàng, áo khoác dài" },
+        { "word": "vest", "pron": "/vest/", "type": "n", "examples": [], "meaning": "áo gi-lê, áo vest" },
+        { "word": "suit", "pron": "/suːt/", "type": "n", "examples": [], "meaning": "bộ com-lê, bộ vest" },
+        { "word": "tank top", "pron": "/ˈtæŋk ˌtɑːp/", "type": "n", "examples": [], "meaning": "áo ba lỗ" },
+        { "word": "polo shirt", "pron": "/ˈpoʊ.loʊ ˌʃɜːrt/", "type": "n", "examples": [], "meaning": "áo thun có cổ (áo polo)" },
+        { "word": "sweatshirt", "pron": "/ˈswet.ʃɜːrt/", "type": "n", "examples": [], "meaning": "áo nỉ chui đầu" },
+        { "word": "cardigan", "pron": "/ˈkɑːr.də.ɡən/", "type": "n", "examples": [], "meaning": "áo len cardigan cài nút" },
+        { "word": "pullover", "pron": "/ˈpʊlˌoʊ.vər/", "type": "n", "examples": [], "meaning": "áo len chui đầu" },
+        { "word": "turtleneck", "pron": "/ˈtɜːr.təl.nek/", "type": "n", "examples": [], "meaning": "áo cổ lọ" },
+        { "word": "crop top", "pron": "/ˈkrɑːp ˌtɑːp/", "type": "n", "examples": [], "meaning": "áo croptop (áo lửng)" },
+        { "word": "button-down shirt", "pron": "/ˌbʌt.ənˈdaʊn ˌʃɜːrt/", "type": "n", "examples": [], "meaning": "áo sơ mi cài nút" },
+        { "word": "long-sleeved shirt", "pron": "/ˌlɔːŋˈsliːvd ˌʃɜːrt/", "type": "n", "examples": [], "meaning": "áo dài tay" },
+        { "word": "short-sleeved shirt", "pron": "/ˌʃɔːrtˈsliːvd ˌʃɜːrt/", "type": "n", "examples": [], "meaning": "áo ngắn tay" },
+        { "word": "jeans", "pron": "/dʒiːnz/", "type": "n", "examples": [], "meaning": "quần jean, quần bò" },
+        { "word": "leggings", "pron": "/ˈleɡ.ɪŋz/", "type": "n", "examples": [], "meaning": "quần legging" },
+        { "word": "sweatpants", "pron": "/ˈswet.pænts/", "type": "n", "examples": [], "meaning": "quần nỉ thể thao" },
+        { "word": "trousers", "pron": "/ˈtraʊ.zərz/", "type": "n", "examples": [], "meaning": "quần tây, quần âu" },
+        { "word": "khakis", "pron": "/ˈkæk.iz/", "type": "n", "examples": [], "meaning": "quần kaki" },
+        { "word": "track pants", "pron": "/ˈtræk ˌpænts/", "type": "n", "examples": [], "meaning": "quần thể thao (track pants)" },
+        { "word": "raincoat", "pron": "/ˈreɪn.koʊt/", "type": "n", "examples": [], "meaning": "áo mưa dạng áo khoác" },
+        { "word": "windbreaker", "pron": "/ˈwɪndˌbreɪ.kər/", "type": "n", "examples": [], "meaning": "áo khoác gió" },
+        { "word": "overcoat", "pron": "/ˈoʊ.vər.koʊt/", "type": "n", "examples": [], "meaning": "áo khoác dạ dài, áo bành tô" },
+        { "word": "parka", "pron": "/ˈpɑːr.kə/", "type": "n", "examples": [], "meaning": "áo khoác parka (chống rét/gió)" },
+        { "word": "blazer", "pron": "/ˈbleɪ.zər/", "type": "n", "examples": [], "meaning": "áo blazer" },
+        { "word": "leather jacket", "pron": "/ˈleð.ər ˌdʒæk.ɪt/", "type": "n", "examples": [], "meaning": "áo khoác da" },
+        { "word": "denim jacket", "pron": "/ˈden.ɪm ˌdʒæk.ɪt/", "type": "n", "examples": [], "meaning": "áo khoác jean" },
+        { "word": "puffer jacket", "pron": "/ˈpʌf.ər ˌdʒæk.ɪt/", "type": "n", "examples": [], "meaning": "áo khoác phao" },
+        { "word": "flip-flop", "pron": "/ˈflɪp.flɑːp/", "type": "n", "examples": [], "meaning": "dép xỏ ngón" },
+        { "word": "loafer", "pron": "/ˈloʊ.fər/", "type": "n", "examples": [], "meaning": "giày lười" },
+        { "word": "high heel", "pron": "/ˌhaɪ ˈhiːl/", "type": "n", "examples": [], "meaning": "giày cao gót" },
+        { "word": "dress shoe", "pron": "/ˈdres ˌʃuː/", "type": "n", "examples": [], "meaning": "giày tây, giày da công sở" },
+        { "word": "athletic shoe", "pron": "/æθˈlet.ɪk ˌʃuː/", "type": "n", "examples": [], "meaning": "giày thể thao" },
+        { "word": "running shoe", "pron": "/ˈrʌn.ɪŋ ˌʃuː/", "type": "n", "examples": [], "meaning": "giày chạy bộ" },
+        { "word": "slipper", "pron": "/ˈslɪp.ər/", "type": "n", "examples": [], "meaning": "dép đi trong nhà" },
+        { "word": "cleat", "pron": "/kliːt/", "type": "n", "examples": [], "meaning": "giày đinh thể thao" },
+        { "word": "beanie", "pron": "/ˈbiː.ni/", "type": "n", "examples": [], "meaning": "mũ len" },
+        { "word": "beret", "pron": "/bəˈreɪ/", "type": "n", "examples": [], "meaning": "mũ nồi, mũ bê-rê" },
+        { "word": "sun hat", "pron": "/ˈsʌn ˌhæt/", "type": "n", "examples": [], "meaning": "mũ rộng vành che nắng" },
+        { "word": "baseball cap", "pron": "/ˈbeɪs.bɔːl ˌkæp/", "type": "n", "examples": [], "meaning": "mũ lưỡi trai" },
+        { "word": "watch", "pron": "/wɑːtʃ/", "type": "n", "examples": [], "meaning": "đồng hồ đeo tay" },
+        { "word": "wallet", "pron": "/ˈwɑː.lɪt/", "type": "n", "examples": [], "meaning": "ví" },
+        { "word": "purse", "pron": "/pɜːrs/", "type": "n", "examples": [], "meaning": "ví, túi xách nữ" },
+        { "word": "backpack", "pron": "/ˈbæk.pæk/", "type": "n", "examples": [], "meaning": "ba lô" },
+        { "word": "handbag", "pron": "/ˈhænd.bæɡ/", "type": "n", "examples": [], "meaning": "túi xách tay" },
+        { "word": "tote bag", "pron": "/ˈtoʊt ˌbæɡ/", "type": "n", "examples": [], "meaning": "túi tote" },
+        { "word": "briefcase", "pron": "/ˈbriːf.keɪs/", "type": "n", "examples": [], "meaning": "cặp công sở, cặp xách tài liệu" },
+        { "word": "glove", "pron": "/ɡlʌv/", "type": "n", "examples": [], "meaning": "găng tay" },
+        { "word": "mitten", "pron": "/ˈmɪt.ən/", "type": "n", "examples": [], "meaning": "găng tay hở ngón / găng tay liền ngón" },
+        { "word": "bow tie", "pron": "/ˈboʊ ˌtaɪ/", "type": "n", "examples": [], "meaning": "nơ đeo cổ, cà vạt nơ" },
+        { "word": "hairband", "pron": "/ˈher.bænd/", "type": "n", "examples": [], "meaning": "băng đô" },
+        { "word": "headband", "pron": "/ˈhed.bænd/", "type": "n", "examples": [], "meaning": "băng đô, băng buộc đầu" },
+        { "word": "hair clip", "pron": "/ˈher ˌklɪp/", "type": "n", "examples": [], "meaning": "kẹp tóc" },
+        { "word": "hair tie", "pron": "/ˈher ˌtaɪ/", "type": "n", "examples": [], "meaning": "dây buộc tóc" },
+        { "word": "brooch", "pron": "/broʊtʃ/", "type": "n", "examples": [], "meaning": "trâm cài áo" },
+        { "word": "anklet", "pron": "/ˈæŋ.klət/", "type": "n", "examples": [], "meaning": "lắc chân, vòng chân" },
+        { "word": "pendant", "pron": "/ˈpen.dənt/", "type": "n", "examples": [], "meaning": "mặt dây chuyền" },
+        { "word": "wristband", "pron": "/ˈrɪst.bænd/", "type": "n", "examples": [], "meaning": "vòng tay thể thao, băng cổ tay" },
+        { "word": "swimsuit", "pron": "/ˈswɪm.suːt/", "type": "n", "examples": [], "meaning": "đồ bơi" },
+        { "word": "bathing suit", "pron": "/ˈbeɪ.ðɪŋ ˌsuːt/", "type": "n", "examples": [], "meaning": "đồ bơi" },
+        { "word": "underwear", "pron": "/ˈʌn.dər.wer/", "type": "n", "examples": [], "meaning": "đồ lót, đồ mặc trong" },
+        { "word": "bra", "pron": "/brɑː/", "type": "n", "examples": [], "meaning": "áo ngực" },
+        { "word": "boxer shorts", "pron": "/ˈbɑːk.sər ˌʃɔːrts/", "type": "n", "examples": [], "meaning": "quần đùi nam, quần boxer" },
+        { "word": "panties", "pron": "/ˈpæn.tiz/", "type": "n", "examples": [], "meaning": "quần lót nữ" },
+        { "word": "lingerie", "pron": "/ˌlɑːn.ʒəˈreɪ/", "type": "n", "examples": [], "meaning": "đồ lót nữ (cao cấp/ren)" },
+        { "word": "pajamas", "pron": "/pəˈdʒɑː.məz/", "type": "n", "examples": [], "meaning": "đồ ngủ (số nhiều)" },
+        { "word": "bathrobe", "pron": "/ˈbæθ.roʊb/", "type": "n", "examples": [], "meaning": "áo choàng tắm" },
+        { "word": "apron", "pron": "/ˈeɪ.prən/", "type": "n", "examples": [], "meaning": "tạp dề" },
+        { "word": "nightgown", "pron": "/ˈnaɪt.ɡaʊn/", "type": "n", "examples": [], "meaning": "váy ngủ" },
+        { "word": "tights", "pron": "/taɪts/", "type": "n", "examples": [], "meaning": "quần tất (số nhiều)" },
+        { "word": "stocking", "pron": "/ˈstɑː.kɪŋ/", "type": "n", "examples": [], "meaning": "tất dài, vớ dài" }
+    ]
+};

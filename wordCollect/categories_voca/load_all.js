@@ -66,9 +66,15 @@ document.write('<script src="wordCollect/categories_voca/vocab_4k_book2.js?v=202
 document.write('<script src="wordCollect/categories_voca/vocab_4k_book3.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_4k_book4.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_beginner_reading_voca.js?v=20261205-2" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/vocab_jewelry.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_body_parts.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_special_words.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_special_words_2.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_nail.js?v=20261205-3" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_phrasal_verb.js?v=20261205-4" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/kVegetable.js?v=20261205-3" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/kClothAccessory.js?v=20261205-3" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/kExpressions.js?v=20261205-1" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/kHousing.js?v=20261205-3" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/kCollocation.js?v=20261205-1" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/kNail.js?v=20261205-1" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/categories_other.js?v=20261205-6" type="text/javascript"></script>');

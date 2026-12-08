@@ -7,14 +7,7 @@ const kOther = filterUniqueHighlights(kApp_Categories).map(function (name) {
 	return { word: name, type: 'word', examples: [], category_name: 'Other', color: '#ee02e2', noun: false };
 });
 
-kApp_Categories = (typeof kVegetable !== 'undefined' ? kVegetable : [])
-	.concat(typeof kClothAccessory !== 'undefined' ? kClothAccessory : [])
-	.concat(typeof kExpressions !== 'undefined' ? kExpressions : [])
-	.concat(typeof kHousing !== 'undefined' ? kHousing : [])
-	.concat(typeof kCollocation !== 'undefined' ? kCollocation : [])
-	.concat(typeof kHousePart !== 'undefined' ? kHousePart : [])
-	.concat(typeof kNail !== 'undefined' ? kNail : [])
-	.concat(kOther);
+kApp_Categories = kOther;
 
 function filterUniqueHighlights(raw) {
 	const seen = Object.create(null);
@@ -180,16 +173,26 @@ function getBaseHighlightEntries() {
 	raw.forEach(function (item) {
 		const isObj = item && typeof item === 'object';
 		const categoryName = isObj ? String(item.category_name || item.category || 'Other') : 'Other';
+		const type = isObj ? String(item.type || item.pos || (item.noun ? 'noun' : '')).trim() : 'word';
 		const explicitNoun = isObj && (item.noun === true || item.isNoun === true);
 		const explicitNotNoun = isObj && (item.noun === false || item.isNoun === false);
+		let noun = false;
+		if (isObj) {
+			if (explicitNotNoun) noun = false;
+			else if (explicitNoun) noun = true;
+			else if (type) noun = /\b(n|noun)\b/i.test(type);
+			else noun = categoryName === 'Vegetable';
+		}
 		const entry = isObj
 			? {
 				name: String(item.word || item.name || '').trim(),
-				type: String(item.type || (item.noun ? 'noun' : '')).trim(),
+				type: type,
 				examples: Array.isArray(item.examples) ? item.examples : [],
 				category_name: categoryName,
 				color: String(item.color || '').trim() || '#ff5303',
-				noun: explicitNotNoun ? false : (explicitNoun || categoryName === 'Vegetable')
+				noun: noun,
+				pron: String(item.pron || item.pronunciation || item.ipa || '').trim(),
+				meaning: String(item.meaning || item.vi || '').trim()
 			}
 			: {
 				name: String(item == null ? '' : item).trim(),
@@ -197,7 +200,9 @@ function getBaseHighlightEntries() {
 				examples: [],
 				category_name: 'Other',
 				color: '#ff5303',
-				noun: false
+				noun: false,
+				pron: '',
+				meaning: ''
 			};
 		const key = String(categoryName || 'Other').toLowerCase() + '\u0000' + entry.name.toLowerCase();
 		if (!entry.name || seenByCategory[key]) return;
@@ -324,7 +329,9 @@ const CATEGORIES_VOCA_DATA = (function () {
 			examples: entry.examples || [],
 			category_name: entry.category_name,
 			color: entry.color,
-			noun: entry.noun
+			noun: entry.noun,
+			pron: entry.pron || '',
+			meaning: entry.meaning || '',
 		});
 	});
 	return order.map(function (name) { return byName[name]; });

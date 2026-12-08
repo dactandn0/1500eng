@@ -628,7 +628,7 @@ let SynonymData = [
 		mean: "hoàn toàn, tuyệt đối"
 	},
 	{
-		words:"near | close | nearby | adjacent",
+		words: "near | close | nearby | adjacent",
 		casual: "near",
 		type: "prep,adv,a",
 		mean: "gần, lân cận"
@@ -700,10 +700,16 @@ let SynonymData = [
 		mean: "cho thấy, trưng bày"
 	},
 	{
-		words: "tell | inform | let someone know",
+		words: "express | convey | communicate",
+		casual: "express",
+		type: "v",
+		mean: "biểu đạt, làm rõ"
+	},
+	{
+		words: "tell | inform | notify",
 		casual: "tell",
 		type: "v",
-		mean: "nói cho biết, thông báo"
+		mean: "nói, kể, thông báo"
 	},
 	{
 		words: "job | occupation | work | profession | career",
@@ -712,7 +718,7 @@ let SynonymData = [
 		mean: "công việc, nghề nghiệp"
 	},
 	{
-		words:"funny | humorous | amusing | comical | hilarious",
+		words: "funny | humorous | amusing | comical | hilarious",
 		casual: "funny",
 		type: "a",
 		mean: "hài hước, buồn cười"

@@ -1,5 +1,5 @@
 const VOCAB_FLOWERS = {
-  title: "flowers",
+  title: "Flowers",
   words: [
     {"word": "lotus", "type": "n", "examples": [], "pron": "/ˈloʊtəs/", "meaning": "hoa sen"},
     {"word": "lily", "type": "adverb", "examples": [], "pron": "/ˈlɪli/", "meaning": "hoa loa kèn"},

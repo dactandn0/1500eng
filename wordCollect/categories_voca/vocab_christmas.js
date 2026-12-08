@@ -1,5 +1,5 @@
 const VOCAB_CHRISTMAS = {
-  title: "christmas",
+  title: "Christmas",
   words: [
     {"word": "winter", "type": "n", "examples": [], "pron": "/ˈwɪn.tər/", "meaning": "mùa đông"},
     {"word": "sack", "type": "n", "examples": [], "pron": "/sæk/", "meaning": "bao, túi"},

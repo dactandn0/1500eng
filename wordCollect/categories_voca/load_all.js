@@ -61,10 +61,16 @@ document.write('<script src="wordCollect/categories_voca/vocab_accommodation.js?
 document.write('<script src="wordCollect/categories_voca/vocab_employment_ielts.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_technology_ielts.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_advertising_ielts.js?v=20261205-2" type="text/javascript"></script>');
+
+
 document.write('<script src="wordCollect/categories_voca/vocab_4k_book1.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_4k_book2.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_4k_book3.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_4k_book4.js?v=20261205-2" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/vocab_4k_book5.js?v=20261205-2" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/vocab_4k_book6.js?v=20261205-2" type="text/javascript"></script>');
+
+
 document.write('<script src="wordCollect/categories_voca/vocab_beginner_reading_voca.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_body_parts.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_special_words.js?v=20261205-2" type="text/javascript"></script>');

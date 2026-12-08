@@ -71,10 +71,14 @@ const VOCABULARY_DATA = [
   VOCAB_EMPLOYMENT_IELTS, // Employment (Ielts) (101)
   VOCAB_TECHNOLOGY_IELTS, // Technology (Ielts) (106)
   VOCAB_ADVERTISING_IELTS, // Advertising (Ielts) (105)
-  VOCAB_4K_BOOK1, // 4k Book1 (453)
-  VOCAB_4K_BOOK2, // 4k Book2 (152)
-  VOCAB_4K_BOOK3, // 4k Book3 (51)
-  VOCAB_4K_BOOK4, // 4k Book4 (496)
+
+  VOCAB_4K_BOOK1, 
+  VOCAB_4K_BOOK2,
+  VOCAB_4K_BOOK3, 
+  VOCAB_4K_BOOK4, 
+  VOCAB_4K_BOOK5, 
+  VOCAB_4K_BOOK6,
+
   VOCAB_BEGINNER_READING_VOCA, // Beginner_reading_voca (273)
   VOCAB_BODY_PARTS, // Body Parts (48)
   VOCAB_SPECIAL_WORDS, // Special words (35)

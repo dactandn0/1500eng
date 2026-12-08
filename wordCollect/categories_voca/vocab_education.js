@@ -1,5 +1,5 @@
 const VOCAB_EDUCATION = {
-  title: "education",
+  title: "Education",
   words: [
     {"word": "boarding school", "type": "n", "examples": [], "meaning": "ˈbɔːrd.ɪŋ skuːl/ trường nội trú"},
     {"word": "public school", "type": "n", "examples": [], "pron": "/ˈpʌb.lɪk skuːl/", "meaning": "trường công lập"},

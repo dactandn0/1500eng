@@ -1,5 +1,5 @@
 const VOCAB_ENERGY = {
-  title: "energy",
+  title: "Energy",
   words: [
     {"word": "charcoal", "type": "n", "examples": [], "pron": "/ˈtʃɑːrkoʊl/", "meaning": "than củi"},
     {"word": "gasoline", "type": "n", "examples": [], "pron": "/ˈɡæsəliːn/", "meaning": "xăng"},

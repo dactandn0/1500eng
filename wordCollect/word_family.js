@@ -41,6 +41,7 @@ let WORD_FAMILY_DATA = [
 	"stress (n,v)| stressor (n)| stressful (a)",
 	"violence (n)| violent (a)| violently (adv)",
 	"complication (n)| complicate (v)| complicated (a)",
+	"comfortable (a)| uncomfortable (a)",
 	"coordination (n)| coordinate (v)| coordinated (a)",
 	"demonstration (n)| demonstrate (v)| demonstrative (a)",
 	"performance (n)| performer (n)| perform (v)",

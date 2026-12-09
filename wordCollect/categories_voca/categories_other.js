@@ -260,10 +260,8 @@ function getHighlightEntries() {
 	entries.forEach(function (entry) {
 		const tokens = normalizeHighlightWord(entry.name).split(' ');
 		addToIndex(tokens[0], entry);
-		if (tokens.length === 1 && entry.noun === true) {
-			const plural = highlightPluralForm(tokens[0]);
-			if (plural && plural !== tokens[0]) addToIndex(plural, entry);
-		}
+		const plural = highlightPluralForm(tokens[0]);
+		if (plural && plural !== tokens[0]) addToIndex(plural, entry);
 	});
 	return entries;
 }
@@ -278,8 +276,9 @@ function getHighlightCategories(word) {
 	if (!key) return [];
 	const keyTokens = key.split(/\s+/);
 	getHighlightEntries();
-	const candidates = (highlightEntriesByFirstToken && highlightEntriesByFirstToken[keyTokens[0]])
-		|| (keyTokens.length === 1 ? getHighlightEntries() : []);
+	const candidates = (keyTokens.length === 1)
+		? getHighlightEntries()
+		: ((highlightEntriesByFirstToken && highlightEntriesByFirstToken[keyTokens[0]]) || []);
 	const matches = [];
 	for (let i = 0; i < candidates.length; i++) {
 		const entry = candidates[i];
@@ -287,8 +286,7 @@ function getHighlightCategories(word) {
 		if (entryTokens.length !== keyTokens.length) continue;
 		let exact = true;
 		for (let j = 0; j < entryTokens.length; j++) {
-			const canPlural = entry.noun === true && j === entryTokens.length - 1;
-			if (!highlightTokenMatches(entryTokens[j], keyTokens[j], canPlural)) {
+			if (!highlightTokenMatches(entryTokens[j], keyTokens[j], true)) {
 				exact = false;
 				break;
 			}

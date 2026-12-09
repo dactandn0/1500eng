@@ -196,5 +196,7 @@ const VOCAB_CHARACTER = {
     { "word": "overachiever", "type": "n", "examples": [], "pron": "/ˌəʊvərəˈtʃiːvə(r)/", "meaning": "người luôn cố đạt thành tích cao" },
     { "word": "workaholic", "type": "n", "examples": [], "pron": "/ˌwɜːkəˈhɒlɪk/", "meaning": "người nghiện công việc" },
     { "word": "know-it-all", "type": "n", "examples": [], "pron": "/ˈnəʊ ɪt ɔːl/", "meaning": "người tỏ ra cái gì cũng biết" },
+    { "word": "comfortable", "type": "a", "examples": [], "pron": "/ˈkʌm.fɔː.tə.bəl/", "meaning": "Thân thiện, dễ chịu [V_ing]" },
+    { "word": "uncomfortable", "type": "a", "examples": [], "pron": "/ʌnˈkʌm.fə.tə.bəl/", "meaning": "khó chịu, không thoải mái [V_ing]" }
   ]
 };

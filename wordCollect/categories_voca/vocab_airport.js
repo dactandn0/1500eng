@@ -1,7 +1,7 @@
 const VOCAB_AIRPORT = {
   title: "airport",
   words: [
-    {"word": "aboard", "type": "adverb, preposition", "examples": [], "pron": "/əˈbɔːd/", "meaning": "trên phương tiện, ngoại quốc"},
+    {"word": "aboard", "type": "adv, prep", "examples": [], "pron": "/əˈbɔːd/", "meaning": "trên tàu/xe, ra ngoại quốc"},
     {"word": "oxygen mask", "type": "n", "examples": [], "pron": "/ˈɒk.sɪ.dʒən mɑːsk/", "meaning": "mặt nạ thở oxy"},
     {"word": "serve", "type": "", "examples": [], "pron": "/sɜːv/", "meaning": "phục vụ (thức ăn)"},
     {"word": "window seat", "type": "", "examples": [], "pron": "/ˈwɪn.dəʊ siːt/", "meaning": "ghế cạnh cửa sổ"},

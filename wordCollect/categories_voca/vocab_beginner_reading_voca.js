@@ -252,7 +252,6 @@ const VOCAB_BEGINNER_READING_VOCA = {
     {"word": "sub-part /'sɅbpa:t/", "type": "n", "examples": [], "meaning": "phần phụ"},
     {"word": "tutorial", "type": "n, a", "examples": [], "pron": "/tju:'to:rial/", "meaning": "(a,n) hướng dẫn"},
     {"word": "volunteer", "type": "n", "examples": [], "pron": "/volǝn'tiǝ/", "meaning": "(n) tình nguyện"},
-    {"word": "abundant", "type": "a", "examples": [], "pron": "/ǝ'bandǝnt/", "meaning": "(a) nhiều"},
     {"word": "aggressive", "type": "a", "examples": [], "pron": "/ǝ'gresiv/", "meaning": "(a) hung hăng"},
     {"word": "brushy", "type": "a", "examples": [], "pron": "/'brafi/", "meaning": "(a) bụi rậm"},
     {"word": "cavity", "type": "n", "examples": [], "pron": "/'kæviti/", "meaning": "(n) khoang"},

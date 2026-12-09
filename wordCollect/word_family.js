@@ -45,6 +45,7 @@ let WORD_FAMILY_DATA = [
 	"demonstration (n)| demonstrate (v)| demonstrative (a)",
 	"performance (n)| performer (n)| perform (v)",
 	"tolerance (n)| tolerant (a)| tolerate (v)",
+	"protester (n)| protest (v)| protesting (a)",
 	"vision (n)| visual (a)| visually (adv)",
 	"development (n)| developer (n)| develop (v)",
 	"entertainment (n)| entertainer (n)| entertain (v)| entertaining (a)",

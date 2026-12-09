@@ -22,7 +22,7 @@ const VOCAB_TRANSPORTATION = {
     {"word": "one-way street", "type": "n", "examples": [], "pron": "/wʌn weɪ striːt/", "meaning": "đường một chiều"},
     {"word": "t-junction", "type": "n", "examples": [], "pron": "/tiːˈdʒʌŋkʃn/", "meaning": "ngã ba"},
     {"word": "roundabout", "type": "n", "examples": [], "pron": "/ˈraʊndəbaʊt/", "meaning": "bùng binh"},
-    {"word": "accident", "type": "n", "examples": [], "pron": "/ˈæksɪdənt/", "meaning": "tai nạn"},
+    {"word": "accident", "type": "n", "examples": [], "pron": "/ˈæksɪdənt/", "meaning": "tai nạn, tình cờ, ngẫu nhiên"},
     {"word": "breathalyser", "type": "n", "examples": [], "pron": "/ˈbreθəlaɪzər/", "meaning": "thiết bị kiểm tra độ cồn trong hơi thở"},
     {"word": "parking-meter", "type": "n", "examples": [], "pron": "/ˈpɑːrkɪŋ ˈmiːtər/", "meaning": "đồng hồ đỗ xe"},
     {"word": "car park", "type": "n", "examples": [], "pron": "/kɑːr pɑːrk/", "meaning": "bãi đỗ xe"},

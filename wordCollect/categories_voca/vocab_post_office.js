@@ -1,5 +1,5 @@
 const VOCAB_POST_OFFICE = {
-  title: "post office",
+  title: "Post Office",
   words: [
     {"word": "advanced", "type": "a", "examples": [], "pron": "/ədˈvænst/", "meaning": "tiên tiến"},
     {"word": "equip", "type": "v", "examples": [], "pron": "/ɪˈkwɪp/", "meaning": "trang bị"},

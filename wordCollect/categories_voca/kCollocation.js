@@ -29,8 +29,6 @@ const kCollocation = [
     'stressed out',                 // căng thẳng tột độ
     'positive outlook',             // cái nhìn tích cực
     'brighten someone\'s day',      // làm ngày của ai đó tươi sáng hơn
-    'lose one\'s temper',           // mất bình tĩnh, nổi nóng
-    'keep one\'s cool',             // giữ bình tĩnh
     'bitterly disappointed',        // thất vọng tràn trề
     'fear of failure',              // nỗi sợ thất bại
     'strong connection',            // sự gắn kết mạnh mẽ

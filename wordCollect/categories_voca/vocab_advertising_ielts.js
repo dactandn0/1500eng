@@ -2,7 +2,6 @@ const VOCAB_ADVERTISING_IELTS = {
   title: "Advertising (Ielts)",
   words: [
     {"word": "Cold call", "type": "v", "examples": [], "pron": "/koʊld kɔːl/", "meaning": "Gọi điện không mời trước"},
-    {"word": "Acquisition", "type": "", "examples": [], "pron": "/ˌæk.wəˈzɪʃ.ən/", "meaning": "Sự mua, sự thu được"},
     {"word": "Ad campaign", "type": "", "examples": [], "pron": "/æd kæmˈpeɪn/", "meaning": "Chiến dịch quảng cáo"},
     {"word": "Ad copy", "type": "", "examples": [], "pron": "/æd ˈkɒpi/", "meaning": "Bản quảng cáo"},
     {"word": "Ad placement", "type": "", "examples": [], "pron": "/æd ˈpleɪsmənt/", "meaning": "Vị trí đặt quảng cáo"},

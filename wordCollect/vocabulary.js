@@ -85,6 +85,7 @@ const VOCABULARY_DATA = [
   VOCAB_SPECIAL_WORDS_2, // Special words 2 (46)
   VOCAB_NAIL, // nail (35)
   VOCAB_PHRASAL_VERBS, // phrasal verbs (10)
+  VOCAB_IDIOMS,
 
 ];
 

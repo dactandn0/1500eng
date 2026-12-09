@@ -1,5 +1,5 @@
 const VOCAB_WEDDING = {
-  title: "wedding",
+  title: "Wedding",
   words: [
     {"word": "bride", "type": "n", "examples": [], "pron": "/braɪd/", "meaning": "cô dâu"},
     {"word": "vow", "type": "n", "examples": [], "pron": "/vaʊ/", "meaning": "lời thề"},

@@ -1,5 +1,5 @@
 const VOCAB_CHARACTER = {
-  title: "character",
+  title: "Character",
   category_name: 'character',
   color: '#8ac0c0',
   words: [

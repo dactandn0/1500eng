@@ -86,6 +86,7 @@ const VOCABULARY_DATA = [
   VOCAB_NAIL, // nail (35)
   VOCAB_PHRASAL_VERBS, // phrasal verbs (10)
   VOCAB_IDIOMS,
+  VOCAB_HISTORY,
 
 ];
 

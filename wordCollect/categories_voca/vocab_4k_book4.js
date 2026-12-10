@@ -578,7 +578,6 @@ const VOCAB_4K_BOOK4 = {
     {"word": "pollute", "type": "v", "examples": [], "pron": "/pəˈluːt/", "meaning": "làm ô nhiễm"},
     {"word": "ridicule", "type": "n, v", "examples": [], "pron": "/ˈrɪd.ə.kjuːl/", "meaning": "sự chế giễu, sự lố bịch, chế giễu/nhạo báng"},
     {"word": "solar", "type": "a", "examples": [], "pron": "/ˈsoʊ.lər/", "meaning": "thuộc mặt trời, năng lượng mặt trời"},
-    {"word": "territory", "type": "n", "examples": [], "pron": "/ˈter.ə.tɔːr.i/", "meaning": "lãnh thổ, địa bàn/phạm vi"},
     {"word": "tournament", "type": "n", "examples": [], "pron": "/ˈtʊr.nə.mənt/", "meaning": "giải đấu"},
     {"word": "transportation", "type": "n", "examples": [], "pron": "/ˌtræn.spərˈteɪ.ʃən/", "meaning": "giao thông vận tải, sự vận chuyển"},
     {"word": "bill", "type": "n, v", "examples": [], "pron": "/bɪl/", "meaning": "hóa đơn, dự luật, tờ tiền giấy, mỏ (chim), lập hóa đơn/quảng cáo"},

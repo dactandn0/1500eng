@@ -1,5 +1,5 @@
 const VOCAB_VEGETABLE = {
-  title: "vegetable",
+  title: "Vegetable",
   words: [
     {"word": "tomato", "type": "n", "examples": [], "pron": "/təˈmɑːtəʊ/", "meaning": "cà chua"},
     {"word": "spinach", "type": "n", "examples": [], "pron": "/ˈspɪnɪtʃ/", "meaning": "rau chân vịt"},

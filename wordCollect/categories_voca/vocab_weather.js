@@ -1,5 +1,5 @@
 const VOCAB_WEATHER = {
-  title: "weather",
+  title: "Weather",
   words: [
     {
       "word": "weather",

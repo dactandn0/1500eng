@@ -12,6 +12,9 @@ const YTB_DATA = [
 	{ title: 'NhặtDa', url: 'https://www.facebook.com/reel/987666564006459' },
 	{ title: 'SonGel', url: 'https://www.facebook.com/reel/306863618476107' },
 	{ title: 'SonGel2', url: 'https://www.facebook.com/reel/1867283677641527' },
+
+	// eng
+	{ title: 'DailyActivies', url: 'https://www.facebook.com/reel/1926605448052379' },
 ];
 
 // Danh sach anh: them { title, src } vao IMG_DATA.

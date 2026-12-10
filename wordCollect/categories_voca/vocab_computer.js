@@ -32,8 +32,6 @@ const VOCAB_COMPUTER = {
     {"word": "search", "type":"v", "examples": [], "pron": "/sɜːtʃ/", "meaning": "tìm kiếm (thông tin)"},
     {"word": "screen", "type": "n", "examples": [], "pron": "/skriːn/", "meaning": "màn hình"},
     {"word": "electric", "type": "a", "examples": [], "pron": "/ɪˈlektrɪk/", "meaning": "thuộc về điện"},
-    {"word": "revolution", "type": "n", "examples": [], "pron": "/revəˈluːʃn/", "meaning": "cuộc cách mạng"},
-    {"word": "revolutionary", "type": "n", "examples": [], "meaning": "nhà cách mạng | (a) thuộc cách mạng, khởi nghĩa"},
     {"word": "relatively", "type": "adverb", "examples": [], "pron": "/ˈrelətɪvli/", "meaning": "tùy theo, tương đối"},
     {"word": "efficient", "type": "a", "examples": [], "pron": "/ɪˈfɪʃnt/", "meaning": "có hiệu quả"},
     {"word": "efficiency", "type": "n", "examples": [], "meaning": "ɪˈfɪʃnsi/ hiệu quả, năng lực, năng suất"},

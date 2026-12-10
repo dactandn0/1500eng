@@ -1326,7 +1326,7 @@ input:focus {
 
 .word-collect-page .track-pager-bar {
   gap: 0.45rem;
-  margin-bottom: 0.2rem;
+  margin: 0.75rem;
 }
 
 .word-collect-page .track-page-btn {

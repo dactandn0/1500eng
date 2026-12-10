@@ -79,7 +79,6 @@ const VOCAB_4K_BOOK6 = {
     {"word": "overwork", "type": "v, n", "examples": [], "pron": "/ˌoʊ.vərˈwɜːrk/ (v), /ˈoʊ.vər.wɜːrk/ (n)", "meaning": "làm việc quá sức, sự làm việc quá sức"},
     {"word": "particular", "type": "a, n", "examples": [], "pron": "/pərˈtɪk.jə.lər/", "meaning": "cụ thể/riêng biệt, kỹ tính/khắt khe, chi tiết/điểm riêng"},
     {"word": "pungent", "type": "a", "examples": [], "pron": "/ˈpʌn.dʒənt/", "meaning": "hăng, cay nồng, sắc sảo/sâu cay (lời nói)"},
-    {"word": "snore", "type": "v, n", "examples": [], "pron": "/snɔːr/", "meaning": "ngáy, tiếng ngáy"},
     {"word": "soundly", "type": "adv", "examples": [], "pron": "/ˈsaʊnd.li/", "meaning": "kỹ lưỡng/chắc chắn, ngon giấc/sâu giấc"},
     {"word": "superintendent", "type": "n", "examples": [], "pron": "/ˌsuː.pər.ɪnˈten.dənt/", "meaning": "người giám sát/quản lý, thanh tra, quản lý tòa nhà"},
     {"word": "alternate", "type": "v, a, n", "examples": [], "pron": "/ˈɔːl.tər.neɪt/ (v), /ɔːlˈtɜː.nət/ (a, n)", "meaning": "luân phiên, xen kẽ, người/vật thay thế"},

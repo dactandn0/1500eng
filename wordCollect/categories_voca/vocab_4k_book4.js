@@ -304,7 +304,6 @@ const VOCAB_4K_BOOK4 = {
     {"word": "variety", "type": "n", "examples": [], "pron": "/vəˈraɪ.ə.t̬i/", "meaning": "sự đa dạng, nhiều loại, giống/loại"},
     {"word": "altogether", "type": "adv", "examples": [], "pron": "/ˌɔːl.təˈɡeð.ər/", "meaning": "hoàn toàn, tổng cộng, nhìn chung"},
     {"word": "bind", "type": "v, n", "examples": [], "pron": "/baɪnd/", "meaning": "buộc, trói, đóng sách, gắn kết, tình thế khó xử"},
-    {"word": "bruise", "type": "n, v", "examples": [], "pron": "/bruːz/", "meaning": "vết bầm tím, làm bầm tím, làm tổn thương"},
     {"word": "custom", "type": "n, a", "examples": [], "pron": "/ˈkʌs.təm/", "meaning": "phong tục, tập quán, thói quen, làm theo đặt hàng"},
     {"word": "disobedient", "type": "a", "examples": [], "pron": "/ˌdɪs.əˈbiː.di.ənt/", "meaning": "không vâng lời, ngang bướng"},
     {"word": "foresee", "type": "v", "examples": [], "pron": "/fɔːrˈsiː/", "meaning": "thấy trước, dự đoán trước"},

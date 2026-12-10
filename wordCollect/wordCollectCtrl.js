@@ -193,13 +193,9 @@ function isValidExampleEnding(item) {
 
 function fetchLocalExamples(word) {
 	var list = [];
-	if (word && Array.isArray(word.examples)) {
-		for (var i = 0; i < word.examples.length; i++) {
-			var ex = normalizeLocalExample(word.examples[i]);
-			if (ex && isValidExampleEnding(ex)) list.push(ex);
-		}
-	}
-	if (!list.length && typeof Helper_GetBaseListenExampleRecord === 'function') {
+
+	// From LessionStr
+	if (typeof Helper_GetBaseListenExampleRecord === 'function') {
 		try {
 			var rec = Helper_GetBaseListenExampleRecord(word, { random: true, preferAudio: true });
 			if (rec && rec.html) {
@@ -220,6 +216,19 @@ function fetchLocalExamples(word) {
 			}
 		} catch (e) {}
 	}
+
+	// From data Json
+	if (word && Array.isArray(word.examples)) {
+		for (var i = 0; i < word.examples.length; i++) {
+			var ex = normalizeLocalExample(word.examples[i]);
+			if (ex && isValidExampleEnding(ex)) 
+			{
+				list.push(ex);
+			}
+		}
+	}
+
+	/* from kAllStories
 	if (!list.length) {
 		try {
 			var head = '';
@@ -234,6 +243,7 @@ function fetchLocalExamples(word) {
 			}
 		} catch (e2) {}
 	}
+	*/
 	return list.slice(0, (list[0] && list[0].fromLesson) ? 1 : 2);
 }
 

@@ -34,7 +34,6 @@ const VOCAB_SPECIAL_WORDS_2 = {
     {"word": "carpet", "type": "n", "examples": [], "meaning": "thảm"},
     {"word": "rug", "type": "n", "examples": [], "meaning": "thảm nhỏ"},
     {"word": "shutter", "type": "n", "examples": [], "meaning": "cửa chớp"},
-    {"word": "alley", "type": "n", "examples": [], "meaning": "ngõ hẻm"},
     {"word": "hallway", "type": "n", "examples": [], "meaning": "hành lang"},
     {"word": "lobby", "type": "n", "examples": [], "meaning": "sảnh"},
     {"word": "foyer", "type": "n", "examples": [], "meaning": "tiền sảnh"},
@@ -44,7 +43,6 @@ const VOCAB_SPECIAL_WORDS_2 = {
     {"word": "gate", "type": "n", "examples": [], "meaning": "cổng"},
     {"word": "fence", "type": "n", "examples": [], "meaning": "hàng rào"},
     {"word": "railing", "type": "n", "examples": [], "meaning": "lan can, tay vịn"},
-    {"word": "aisle", "type": "n", "examples": [], "meaning": "lối đi giữa hàng ghế"},
     {"word": "restroom", "type": "n", "examples": [], "meaning": "nhà vệ sinh (US), toilet (UK)"},
     {"word": "vulnerability", "type": "n", "examples": [], "meaning": "sự yếu đuối, lỗ hổng"},
   ]

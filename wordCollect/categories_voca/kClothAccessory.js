@@ -19,7 +19,6 @@ const kClothAccessory = {
         { "word": "hat", "pron": "/hæt/", "type": "n", "examples": [], "meaning": "mũ" },
         { "word": "scarf", "pron": "/skɑːrf/", "type": "n", "examples": [], "meaning": "khăn quàng cổ" },
         { "word": "glasses", "pron": "/ˈɡlæs.ɪz/", "type": "n", "examples": [], "meaning": "kính mắt" },
-        { "word": "bag", "pron": "/bæɡ/", "type": "n", "examples": [], "meaning": "túi xách" },
         { "word": "belt", "pron": "/belt/", "type": "n", "examples": [], "meaning": "thắt lưng, dây lưng" },
         { "word": "ring", "pron": "/rɪŋ/", "type": "n", "examples": [], "meaning": "nhẫn" },
         { "word": "bracelet", "pron": "/ˈbreɪs.lət/", "type": "n", "examples": [], "meaning": "vòng tay" },

@@ -29,8 +29,8 @@ let WORD_FAMILY_DATA = [
 	"stability (n)| stabilize (v)| stable (a)",
 	"evolution (n)| evolve (v)| evolutionary (a)",
 	"fascination (n)| fascinate (v)| fascinating (a)",
-	"migration (n)| migrant (n)| migrate (v)| migratory (a)",			// di cư
-	"navigation (n)| navigator (n)| navigate (v)| navigational (a)",	// điều hướng
+	"migration (n)| migrant (n)| migrate (v)| migratory (a)",							// di cư
+	"navigation (n)| navigator (n)| navigate (v)| navigational (a)",					// điều hướng
 	"observation (n)| observer (n)| observe (v)| observant (a)",
 	"adaptation (n)| adapt (v)| adaptable (a)",
 	"observation (n)| observer (n)| observe (v)| observant (a)",
@@ -47,6 +47,7 @@ let WORD_FAMILY_DATA = [
 	"performance (n)| performer (n)| perform (v)",
 	"tolerance (n)| tolerant (a)| tolerate (v)",
 	"peace (n)| peaceful (a)| peacefully (adv)",
+	"anxiety (n)| anxious (a)| anxiously (adv)",
 	"protester (n)| protest (v)| protesting (a)",
 	"vision (n)| visual (a)| visually (adv)",
 	"development (n)| developer (n)| develop (v)",
@@ -90,6 +91,8 @@ let WORD_FAMILY_DATA = [
 	"specialty (n)| specialization (n) | specialize (v) | specialized (a)",
 	"difficulty (n)| difficult (a) | difficultly (adv)",
 	"kindness (n)| kind (a) | kindly (adv)",
+	"consistency (n)| consistent (a) | consistently (adv)",
+	"responsibility (n)| responsible (a) | responsibly (adv) | inresponsible (a) | irresponsibly (adv)",
 ]
 
 

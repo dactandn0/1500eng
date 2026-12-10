@@ -1,5 +1,5 @@
-const VOCAB_JOB_CAREER_VOCATION = {
-  title: "job/career/vocation",
+const VOCAB_CAREER = {
+  title: "Career",
   words: [
     {"word": "dancer", "type": "n", "examples": [], "pron": "/ˈdæn.sər/", "meaning": "vũ công"},
     {"word": "designer", "type": "n", "examples": [], "pron": "/dɪˈzaɪ.nər/", "meaning": "nhà thiết kế"},

@@ -185,12 +185,7 @@ function normalizeLocalExample(value) {
 	return { html: html, text: examplePlainText(html), fromLesson: false };
 }
 
-// chi lấy sentence end with "." or "?"
-function isValidExampleEnding(item) {
-	var plain = examplePlainText(item);
-	return /[.?\s]*[.]$|[.?]$/.test(plain) ? /[.]$|\?$/.test(plain.replace(/["')\]\s]+$/g, '')) : false;
-}
-
+// CAREFULLY: examples depend on subtitle audio -> dont cut them
 function fetchLocalExamples(word) {
 	var list = [];
 
@@ -212,7 +207,7 @@ function fetchLocalExamples(word) {
 					end: rec.end,
 					audioSrc: rec.audioSrc
 				};
-				if (isValidExampleEnding(lessonEx)) list.push(lessonEx);
+				list.push(lessonEx);
 			}
 		} catch (e) {}
 	}
@@ -221,10 +216,7 @@ function fetchLocalExamples(word) {
 	if (word && Array.isArray(word.examples)) {
 		for (var i = 0; i < word.examples.length; i++) {
 			var ex = normalizeLocalExample(word.examples[i]);
-			if (ex && isValidExampleEnding(ex)) 
-			{
-				list.push(ex);
-			}
+			list.push(ex);
 		}
 	}
 

@@ -3,7 +3,6 @@ const VOCAB_CHARACTER = {
   category_name: 'character',
   color: '#8ac0c0',
   words: [
-    { "word": "anxious", "type": "a", "examples": [], "pron": "/'ænkfǝs/", "meaning": "lo lắng" },
     { "word": "naughty", "type": "a", "examples": [], "pron": "/'no:ti/", "meaning": "nghịch ngợm" },
     { "word": "stubborn", "type": "a", "examples": [], "pron": "/'stʌbǝn/", "meaning": "bướng bỉnh" },
     { "word": "impatient", "type": "a", "examples": [], "pron": "/imipenfant/", "meaning": "thiếu kiên nhẫn" },
@@ -40,7 +39,6 @@ const VOCAB_CHARACTER = {
     { "word": "slick", "type": "noun, adjective", "examples": [], "pron": "/slɪk/", "meaning": "trơn, mượt" },
     { "word": "pile", "type": "n", "examples": [], "pron": "/paɪl/", "meaning": "đống" },
     { "word": "introvert", "type": "n", "examples": [], "pron": "/ˈɪn.trə.vɜːt/", "meaning": "người hướng nội" },
-    { "word": "anxiety", "type": "n", "examples": [], "pron": "/æŋˈzaɪəti/", "meaning": "lo lắng" },
     { "word": "funny", "type": "a", "examples": [], "pron": "/'fʌni/", "meaning": "Buồn cười, khôi hài, làm bạn phải bật cười (Humorous)" },
     { "word": "honest", "type": "a", "examples": [], "pron": "/'pnist/", "meaning": "thật thà" },
     { "word": "fearless", "type": "a", "examples": [], "pron": "/'fiǝlis/", "meaning": "dũng cảm" },
@@ -112,6 +110,7 @@ const VOCAB_CHARACTER = {
     { "word": "patient", "type": "a", "examples": [], "pron": "/'perfant/", "meaning": "kiên nhẫn" },
     { "word": "placid", "type": "a", "examples": [], "pron": "/'plæsid/", "meaning": "điềm tĩnh" },
     { "word": "blackguardly", "type": "a", "examples": [], "pron": "/'blæga:dli/", "meaning": "đểu cáng" },
+
     // Merged from kPersonality
     { "word": "confident", "type": "a", "examples": [], "pron": "/ˈkɒnfɪdənt/", "meaning": "tự tin" },
     { "word": "adventurous", "type": "a", "examples": [], "pron": "/ədˈventʃərəs/", "meaning": "thích phiêu lưu" },
@@ -130,7 +129,11 @@ const VOCAB_CHARACTER = {
     { "word": "driven", "type": "a", "examples": [], "pron": "/ˈdrɪvn/", "meaning": "có ý chí phấn đấu" },
     { "word": "proactive", "type": "a", "examples": [], "pron": "/ˌprəʊˈæktɪv/", "meaning": "chủ động" },
     { "word": "disciplined", "type": "a", "examples": [], "pron": "/ˈdɪsəplɪnd/", "meaning": "có kỷ luật" },
-    { "word": "consistent", "type": "a", "examples": [], "pron": "/kənˈsɪstənt/", "meaning": "kiên trì, ổn định" },
+
+    { "word": "consistent", "type": "a", "examples": [], "pron": "/kənˈsɪstənt/", "meaning": "nhất quán, đều đặn (with sth, in doing sth)" },
+    { "word": "consistency", "type": "n", "examples": [], "pron": "/kənˈsɪs.tən.si/", "meaning": "tính nhất quán, sự kiên định, độ đặc/sệt" },
+
+    { "word": "adapt", "type": "v", "examples": [], "pron": "/əˈdæpt/", "meaning": "thích nghi" },
     { "word": "adaptable", "type": "a", "examples": [], "pron": "/əˈdæptəbl/", "meaning": "dễ thích nghi" },
     { "word": "flexible", "type": "a", "examples": [], "pron": "/ˈfleksəbl/", "meaning": "linh hoạt" },
     { "word": "organized", "type": "a", "examples": [], "pron": "/ˈɔːɡənaɪzd/", "meaning": "ngăn nắp, có tổ chức" },
@@ -168,6 +171,8 @@ const VOCAB_CHARACTER = {
     { "word": "fake", "type": "a", "examples": [], "pron": "/feɪk/", "meaning": "giả tạo" },
     { "word": "flaky", "type": "a", "examples": [], "pron": "/ˈfleɪki/", "meaning": "hay thất hứa, thiếu đáng tin" },
     { "word": "unreliable", "type": "a", "examples": [], "pron": "/ˌʌnrɪˈlaɪəbl/", "meaning": "không đáng tin" },
+    { "word": "responsible", "type": "a", "examples": [], "pron": "/rɪˈspɒnsəbl/", "meaning": "chịu trách nhiệm" },
+    { "word": "responsibility", "type": "n", "examples": [], "pron": "/rɪˈspɒnsəbɪləti/", "meaning": "trách nhiệm" },
     { "word": "irresponsible", "type": "a", "examples": [], "pron": "/ˌɪrɪˈspɒnsəbl/", "meaning": "vô trách nhiệm" },
     { "word": "forgetful", "type": "a", "examples": [], "pron": "/fəˈɡetfl/", "meaning": "hay quên" },
     { "word": "gossipy", "type": "a", "examples": [], "pron": "/ˈɡɒsɪpi/", "meaning": "thích buôn chuyện" },

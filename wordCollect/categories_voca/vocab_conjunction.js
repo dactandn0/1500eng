@@ -1,5 +1,5 @@
 const VOCAB_CONJUNCTION = {
-  title: "conjunction",
+  title: "conj",
   words: [
     {"word": "once", "type": "conjunction", "examples": [], "meaning": "một khi / ngay khi / sau khi"},
     {"word": "as soon as", "type": "conjunction", "examples": [], "meaning": "ngay khi / ngay sau khi"},

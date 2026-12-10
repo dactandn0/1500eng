@@ -14,7 +14,6 @@ const VOCAB_HOMETOWN = {
     {"word": "farm", "type":"n", "examples": [], "pron": "/fɑːm/", "meaning": "trang trại"},
     {"word": "plow", "type": "v", "examples": [], "pron": "/plaʊ/", "meaning": "cày"},
     {"word": "cultural", "type": "a", "examples": [], "pron": "/ˈkʌltʃərəl/", "meaning": "thuộc văn hóa"},
-    {"word": "agriculture", "type":"n", "examples": [], "pron": "/ˈæɡ.rɪ.kʌl.tʃər/", "meaning": "nông nghiệp"},
     {"word": "peaceful", "type": "a", "examples": [], "pron": "/ˈpiːs.fəl/", "meaning": "yên bình"},
     {"word": "bay", "type":"n", "examples": [], "pron": "/beɪ/", "meaning": "vịnh"},
     {"word": "hill", "type":"n", "examples": [], "pron": "/hɪl/", "meaning": "ngọn đồi"},

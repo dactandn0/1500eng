@@ -62,7 +62,7 @@ const VOCABULARY_DATA = [
   VOCAB_PLANT, // plant (16)
   VOCAB_SEAFOOD, // seafood (16)
   VOCAB_ENERGY, // energy (12)
-  VOCAB_JOB_CAREER_VOCATION, // job/career/vocation (38)
+  VOCAB_CAREER, // 
   VOCAB_DIET, // diet (18)
   VOCAB_STREET, // street (19)
   VOCAB_POST_OFFICE, // post office (19)

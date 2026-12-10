@@ -6,7 +6,7 @@ const VOCAB_KITCHEN = {
     {"word": "dishwashing liquid", "type": "n", "examples": [], "pron": "/ˈlɪkwɪd/"},
     {"word": "steamer", "type": "n", "examples": [], "pron": "/ˈstiː.mər/", "meaning": "nồi hấp"},
     {"word": "colander", "type": "n", "examples": [], "pron": "/ˈkɒl.ən.dər/", "meaning": "rây lọc dạng rổ"},
-    {"word": "lid", "type": "n", "examples": [], "pron": "/lɪd/", "meaning": "nắp, vung"},
+    {"word": "lid", "type": "n", "examples": [], "pron": "/lɪd/", "meaning": "cái nắp, mí mắt"},
     {"word": "blender", "type": "n", "examples": [], "pron": "/ˈblen.dər/", "meaning": "máy xay sinh tố"},
     {"word": "pot", "type": "n", "examples": [], "pron": "/pɒt/", "meaning": "nồi"},
     {"word": "toast", "type": "n", "examples": [], "pron": "/ˈtəʊ.stər/", "meaning": "bánh nướng"},

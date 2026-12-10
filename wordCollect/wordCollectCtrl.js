@@ -292,7 +292,13 @@ $scope.preProcess = function () {
 		});
 		$scope.totalWords += words.length;
 	}
-}
+
+	$scope.storyTitles.sort(function (a, b) {
+		return String(a.title || '').localeCompare(String(b.title || ''), undefined, {
+			sensitivity: 'base'
+		});
+	});
+};
 
 $scope.loadData = function () {
 	$scope.preProcess();

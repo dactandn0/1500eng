@@ -92,6 +92,10 @@ const VOCABULARY_DATA = [
 
 let SAME_SOUND_DATA = [
     "mop | map | mat",
+    "wrist | read",
+    "fish | fist",
+    "piece | peace | peas",
+    "waist | wait | wipe",
 
     // /w/ + vowel, different endings
     "word | work | worse | worth",

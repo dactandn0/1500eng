@@ -185,19 +185,25 @@ function normalizeLocalExample(value) {
 	return { html: html, text: examplePlainText(html), fromLesson: false };
 }
 
+// chi lấy sentence end with "." or "?"
+function isValidExampleEnding(item) {
+	var plain = examplePlainText(item);
+	return /[.?\s]*[.]$|[.?]$/.test(plain) ? /[.]$|\?$/.test(plain.replace(/["')\]\s]+$/g, '')) : false;
+}
+
 function fetchLocalExamples(word) {
 	var list = [];
 	if (word && Array.isArray(word.examples)) {
 		for (var i = 0; i < word.examples.length; i++) {
 			var ex = normalizeLocalExample(word.examples[i]);
-			if (ex) list.push(ex);
+			if (ex && isValidExampleEnding(ex)) list.push(ex);
 		}
 	}
 	if (!list.length && typeof Helper_GetBaseListenExampleRecord === 'function') {
 		try {
 			var rec = Helper_GetBaseListenExampleRecord(word, { random: true, preferAudio: true });
 			if (rec && rec.html) {
-				list.push({
+				var lessonEx = {
 					html: rec.html,
 					text: rec.text || rec.en || '',
 					fromLesson: true,
@@ -209,7 +215,8 @@ function fetchLocalExamples(word) {
 					start: rec.start,
 					end: rec.end,
 					audioSrc: rec.audioSrc
-				});
+				};
+				if (isValidExampleEnding(lessonEx)) list.push(lessonEx);
 			}
 		} catch (e) {}
 	}
@@ -222,7 +229,7 @@ function fetchLocalExamples(word) {
 			if (r && r.length) {
 				for (var j = 0; j < r.length && list.length < 2; j++) {
 					var local = normalizeLocalExample(r[j]);
-					if (local) list.push(local);
+					if (local && isValidExampleEnding(local)) list.push(local);
 				}
 			}
 		} catch (e2) {}

@@ -83,7 +83,7 @@ let WORD_FAMILY_DATA = [
 	"mark (n)| mark (v) | marked (a) | markedly (adv)",
 	"money (n)| monetary (a) | monetarily (adv)",
 	"agriculture (n)| agricultural (a) | agriculturally (adv)",
-	"culture (n)| cultural (a) | culturally (adv)",
+	"culture (n)| cultural (a) | culturally (adv)",   //
 	"creator (n)| creation (n) | create (v) | creative (a) | creatively (adv)",
 	"excavation (n)| excavator (n) | excavate (v)",
 	"literacy (n)| illiteracy (n) | literate (a) | illiterate (a)",
@@ -92,7 +92,9 @@ let WORD_FAMILY_DATA = [
 	"difficulty (n)| difficult (a) | difficultly (adv)",
 	"kindness (n)| kind (a) | kindly (adv)",
 	"consistency (n)| consistent (a) | consistently (adv)",
-	"responsibility (n)| responsible (a) | responsibly (adv) | inresponsible (a) | irresponsibly (adv)",
+	"responsibility (n)| responsible (a) | responsibly (adv) | inresponsible (a) | irresponsibly (adv)",   // trách nhiệm
+	"cooperative (a)| cooperate (v) | cooperation (n) | cooperatively (adv)",   // hợp tác
+	"curious (a)| curiosity (n) | curiously (adv)",   // tò mò												
 ]
 
 

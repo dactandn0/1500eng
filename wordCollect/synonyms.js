@@ -88,6 +88,13 @@ let SynonymData = [
 		mean: "mùa thu"
 	},
 	{
+		words: "participate | join",
+		casual: "join",
+		type: "v",
+		mean: "tham gia"
+	}
+	,
+	{
 		words: "good health | fitness",
 		casual: "fitness",
 		type: "n",

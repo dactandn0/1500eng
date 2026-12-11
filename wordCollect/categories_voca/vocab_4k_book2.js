@@ -487,7 +487,7 @@ const VOCAB_4K_BOOK2 = {
     {"word": "shore", "type": "n", "examples": [], "pron": "/ʃɔːr/", "meaning": "bờ biển, bờ hồ"},
     {"word": "appeal", "type": "n, v", "examples": [], "pron": "/əˈpiːl/", "meaning": "sự hấp dẫn, lời kêu gọi, kháng cáo"},
     {"word": "client", "type": "n", "examples": [], "pron": "/ˈklaɪ.ənt/", "meaning": "khách hàng"},
-    {"word": "downtown", "type": "adv, a, n", "examples": [], "pron": "/ˌdaʊnˈtaʊn/", "meaning": "khu trung tâm thành phố"},
+    {"word": "downtown", "type": "adv, a, n", "examples": [], "pron": "/ˌdaʊnˈtaʊn/", "meaning": "khu trung tâm thương mại"},
     {"word": "embarrass", "type": "v", "examples": [], "pron": "/ɪmˈber.əs/", "meaning": "làm lúng túng, làm ngượng"},
     {"word": "formula", "type": "n", "examples": [], "pron": "/ˈfɔːr.mjə.lə/", "meaning": "công thức"},
     {"word": "found", "type": "v", "examples": [], "pron": "/faʊnd/", "meaning": "thành lập, sáng lập"},

@@ -143,6 +143,8 @@ let SAME_SOUND_DATA = [
 
     "feel | fuse | field",
     "fate | face | fake",
+
+    "free | freeze",
 ];
 
 function getWordSameSound(word)

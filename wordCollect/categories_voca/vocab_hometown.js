@@ -17,7 +17,7 @@ const VOCAB_HOMETOWN = {
     {"word": "peaceful", "type": "a", "examples": [], "pron": "/ˈpiːs.fəl/", "meaning": "yên bình"},
     {"word": "bay", "type":"n", "examples": [], "pron": "/beɪ/", "meaning": "vịnh"},
     {"word": "hill", "type":"n", "examples": [], "pron": "/hɪl/", "meaning": "ngọn đồi"},
-    {"word": "rainforest", "type":"n", "examples": [], "pron": "/ˈreɪnfɔːrɪst/", "meaning": "rừng mưa nhiệt đới [forest in tropical area]"},
+    {"word": "rainforest", "type":"n", "examples": [], "pron": "/ˈreɪnfɔːrɪst/", "meaning": "rừng mưa nhiệt đới"},
     {"word": "forest", "type":"n", "examples": [], "pron": "/ˈfɒr.ɪst/", "meaning": "rừng"},
     {"word": "mountain", "type":"n", "examples": [], "pron": "/ˈmaʊn.tɪn/", "meaning": "núi"},
     {"word": "port", "type":"n", "examples": [], "pron": "/pɔːt/", "meaning": "bến cảng"},

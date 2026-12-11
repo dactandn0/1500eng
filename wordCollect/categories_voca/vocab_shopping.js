@@ -5,8 +5,6 @@ const VOCAB_SHOPPING = {
     {"word": "cashier", "type": "n", "examples": [], "pron": "/kæʃˈɪər/", "meaning": "nhân viên thu ngân"},
     {"word": "attendant", "type": "n", "examples": [], "pron": "/əˈten.dənt/", "meaning": "người phục vụ"},
     {"word": "manager", "type": "n", "examples": [], "pron": "/ˈmæn.ɪ.dʒər/", "meaning": "giám đốc, quản lý"},
-    {"word": "wallet", "type": "n", "examples": [], "pron": "/ˈwɒl.ɪt/", "meaning": "ví tiền"},
-    {"word": "purse", "type": "n", "examples": [], "pron": "/pɜːs/", "meaning": "ví tiền (nữ)"},
     {"word": "counter", "type": "n", "examples": [], "pron": "/ˈkaʊn.tər/", "meaning": "quầy hàng"},
     {"word": "barcode reader", "type": "n", "examples": [], "pron": "/ˈbɑːkəʊdˈriː.dər/", "meaning": "máy đọc mã vạch"},
     {"word": "receipt", "type": "n", "examples": [], "pron": "/rɪˈsiːt/", "meaning": "biên lai"},

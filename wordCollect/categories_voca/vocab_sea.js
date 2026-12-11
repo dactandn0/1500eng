@@ -27,6 +27,7 @@ const VOCAB_SEA = {
     {"word": "starfish", "type": "n", "examples": [], "pron": "/ˈstɑːrfɪʃ/", "meaning": "sao biển"},
     {"word": "turtle", "type": "n", "examples": [], "pron": "/ˈtɜːtl/", "meaning": "rùa biển"},
     {"word": "crab", "type": "n", "examples": [], "pron": "/kræb/", "meaning": "cua"},
-    {"word": "Seal", "type": "n", "examples": [], "pron": "/siːl/", "meaning": "Hải cẩu"},
+    {"word": "seal", "type": "n, v", "examples": [], "meaning": "n. hải cẩu, giấy niêm | (v) niêm phong, săn bắt hải cẩu"},
+
   ]
 };

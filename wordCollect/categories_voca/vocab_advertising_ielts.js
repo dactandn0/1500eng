@@ -28,7 +28,7 @@ const VOCAB_ADVERTISING_IELTS = {
     {"word": "Commercial", "type": "", "examples": [], "pron": "/kəˈmɜːrʃəl/", "meaning": "Thương mại"},
     {"word": "Commercial break", "type": "", "examples": [], "pron": "/kəˈmɜːrʃəl breɪk/", "meaning": "Quảng cáo"},
     {"word": "Commercial channel", "type": "", "examples": [], "pron": "/kəˈmɜːrʃəl ˈtʃænəl/", "meaning": "Kênh truyền hình quảng cáo"},
-    {"word": "Company", "type": "", "examples": [], "pron": "/ˈkʌmpəni/", "meaning": "Các công ty"},
+    {"word": "Company", "type": "n, v", "examples": [], "pron": "/ˈkʌmpəni/", "meaning": "công ty, đoàn thể, v. buôn, hùn vốn chung"},
     {"word": "Competition", "type": "", "examples": [], "pron": "/ˌkɒmpɪˈtɪʃən/", "meaning": "Sự cạnh tranh, cuộc thi"},
     {"word": "Competitor", "type": "", "examples": [], "pron": "/kəmˈpɛtɪtər/", "meaning": "Đối thủ cạnh tranh"},
     {"word": "Consumer", "type": "", "examples": [], "pron": "/kənˈsjuːmər/", "meaning": "Người tiêu dùng"},

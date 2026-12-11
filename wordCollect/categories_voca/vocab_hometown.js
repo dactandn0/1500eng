@@ -1,5 +1,5 @@
 const VOCAB_HOMETOWN = {
-  title: "hometown",
+  title: "Town",
   words: [
     {"word": "village", "type":"n", "examples": [], "pron": "/ˈvɪl.ɪdʒ/", "meaning": "ngôi làng"},
     {"word": "countryside", "type":"n", "examples": [], "pron": "/ˈkʌn.tri.saɪd/", "meaning": "nông thôn"},

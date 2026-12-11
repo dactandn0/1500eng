@@ -2,12 +2,12 @@ const VOCAB_EXPRESSIONS = { title: 'Expressions', color: '#7700ff', words: kExpr
 const VOCAB_COLLOCATIONS = { title: 'Collocations', color: '#7700ff', words: kCollocation };
 
 const VOCABULARY_DATA = [
-  kVegetable, // Vegetable (61)
+  kVegetablePlant, // Vegetable (61)
   kClothAccessory, // Cloth Accessory (96)
   VOCAB_EXPRESSIONS, // Expressions (63)
   kHousing, // Housing (28)
   VOCAB_COLLOCATIONS, // Collocations (311)
-  kHousePart, // House Part (26)
+  kHouseAreaPart, // House Part (26)
   VOCAB_CONJUNCTION, // conjunction (12)
   VOCAB_SCHOOL_SUPPLIES, // school supplies (47)
   VOCAB_DAILY_ACTIVITIES, // daily activities (56)
@@ -33,7 +33,6 @@ const VOCABULARY_DATA = [
   VOCAB_AIRPORT, // airport (14)
   VOCAB_TYPE_OF_MONEY, // type of money (14)
   VOCAB_HEATH, // heath (51)
-  VOCAB_VEGETABLE, // vegetable (25)
   VOCAB_TIME, // time (15)
   VOCAB_PUBLIC_TRANSPORT, // public transport (33)
   VOCAB_TRANSPORTATION, // transportation (51)
@@ -52,14 +51,12 @@ const VOCABULARY_DATA = [
   VOCAB_RESTAURANT_HOTEL, // restaurant, hotel (33)
   VOCAB_SCHOOL, // school (28)
   VOCAB_WEATHER, // weather (30)
-  VOCAB_CLOTHES, // clothes (40)
   VOCAB_EDUCATION, // education (50)
   VOCAB_FAMILY, // family (37)
   VOCAB_FRUIT, // fruit (42)
   VOCAB_ANIMAL, // animal (40)
   VOCAB_INSECT, // insect (18)
   VOCAB_STUDYING, // studying (12)
-  VOCAB_PLANT, // plant (16)
   VOCAB_SEAFOOD, // seafood (16)
   VOCAB_ENERGY, // energy (12)
   VOCAB_CAREER, // 
@@ -82,7 +79,6 @@ const VOCABULARY_DATA = [
   VOCAB_BEGINNER_READING_VOCA, // Beginner_reading_voca (273)
   VOCAB_BODY_PARTS, // Body Parts (48)
   VOCAB_SPECIAL_WORDS, // Special words (35)
-  VOCAB_SPECIAL_WORDS_2, // Special words 2 (46)
   VOCAB_NAIL, // nail (35)
   VOCAB_PHRASAL_VERBS, // phrasal verbs (10)
   VOCAB_IDIOMS,

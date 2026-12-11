@@ -15,7 +15,9 @@ const VOCAB_TYPE_OF_MONEY = {
     {"word": "wage", "type": "n", "examples": [], "pron": "/weɪdʒ/", "meaning": "tiền công theo giờ"},
     {"word": "bribe", "type": "n", "examples": [], "pron": "/braɪb/", "meaning": "tiền hối lộ"},
     {"word": "tip", "type": "n", "examples": [], "pron": "/tɪp/", "meaning": "tiền boa, mẹo"},
-    {"word": "fine", "type": "n", "examples": [], "pron": "/faɪn/", "meaning": "tiền phạt"},
+    
+    {"word": "fine", "type": "a", "examples": [], "meaning": "ổn thỏa | (v) phạt tiền s.o + money"},
+
     {"word": "deposit", "type": "n", "examples": [], "pron": "/dɪˈpɒzɪt/", "meaning": "tiền cọc, tiền gửi ngân hàng"},
     {"word": "Installment", "type": "n", "examples": [], "pron": "/ˈɪnstɔːlmənt/", "meaning": "khoản trả góp"},
   ]

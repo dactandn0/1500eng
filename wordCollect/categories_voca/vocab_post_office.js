@@ -12,7 +12,6 @@ const VOCAB_POST_OFFICE = {
     {"word": "service", "type": "n", "examples": [], "pron": "/ˈsɜːrvɪs/", "meaning": "dịch vụ"},
     {"word": "spacious", "type": "a", "examples": [], "pron": "/ˈspeɪʃəs/", "meaning": "rộng rãi"},
     {"word": "subscribe", "type": "v", "examples": [], "pron": "/səbˈskraɪb/", "meaning": "đặt mua"},
-    {"word": "thoughtful", "type": "a", "examples": [], "pron": "/ˈθɔːtfəl/", "meaning": "ân cần, chu đáo"},
     {"word": "transfer", "type": "v", "examples": [], "pron": "/trænsˈfɜːr/", "meaning": "chuyển"},
     {"word": "transmit", "type": "v", "examples": [], "pron": "/trænzˈmɪt/", "meaning": "truyền"},
     {"word": "well-trained", "type": "a", "examples": [], "pron": "/wɛl treɪnd/", "meaning": "được đào tạo bài bản"},

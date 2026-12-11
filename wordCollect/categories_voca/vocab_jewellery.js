@@ -3,7 +3,6 @@ const VOCAB_JEWELLERY = {
   words: [
     { "word": "earring", "type": "n", "examples": [], "pron": "/ˈɪə.rɪŋ/", "meaning": "bông tai" },
     { "word": "necklace", "type": "n", "examples": [], "pron": "/ˈnek.ləs/", "meaning": "dây chuyền" },
-    { "word": "bracelet", "type": "n", "examples": [], "pron": "/ˈbreɪ.slət/", "meaning": "vòng tay" },
     { "word": "hair clip", "type": "n", "examples": [], "pron": "/ˈheə klɪp/", "meaning": "kẹp tóc" },
     { "word": "wedding ring", "type": "n", "examples": [], "pron": "/ˈwed.ɪŋ rɪŋ/", "meaning": "nhẫn cưới" },
     { "word": "jeweller", "type": "n", "examples": [], "pron": "/ˈdʒuː.ə.lɚ/", "meaning": "thợ kim hoàn" },

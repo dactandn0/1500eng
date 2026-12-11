@@ -2,7 +2,6 @@ const kHousing = {
   title: "Housing",
   words: [
     { "word": "Apartment", "pron": "/əˈpɑːrt.mənt/", "type": "n", "examples": [], "meaning": "căn hộ (thường là đi thuê)" },
-    { "word": "Dormitory", "pron": "/ˈdɔːr.mə.tɔːr.i/", "type": "n", "examples": [], "meaning": "ký túc xá (thường gọi tắt là Dorm)" },
     { "word": "Villa", "pron": "/ˈvɪl.ə/", "type": "n", "examples": [], "meaning": "biệt thự nghỉ dưỡng" },
     { "word": "Mansion", "pron": "/ˈmæn.ʃən/", "type": "n", "examples": [], "meaning": "dinh thự / biệt thự lớn" },
     { "word": "Low-rise", "pron": "/ˈloʊ.raɪz/", "type": "n", "examples": [], "meaning": "toà nhà thấp tầng (thay cho Low block)" },
@@ -60,7 +59,7 @@ const kHousing = {
   ]
 };
 
-const kHousePart = {
+const kHouseAreaPart = {
   title: "House Part",
   words: [
     { "word": "Living room", "pron": "/ˈlɪv.ɪŋ ˌruːm/", "type": "n", "examples": [], "meaning": "phòng khách" },
@@ -76,7 +75,6 @@ const kHousePart = {
     { "word": "Attic", "pron": "/ˈæt.ɪk/", "type": "n", "examples": [], "meaning": "gác mái" },
     { "word": "Garage", "pron": "/ɡəˈrɑːʒ/", "type": "n", "examples": [], "meaning": "nhà để xe" },
     { "word": "Hallway", "pron": "/ˈhɑːl.weɪ/", "type": "n", "examples": [], "meaning": "hành lang" },
-    { "word": "Closet", "pron": "/ˈklɑː.zɪt/", "type": "n", "examples": [], "meaning": "tủ âm tường / phòng chứa quần áo" },
     { "word": "Pantry", "pron": "/ˈpæn.tri/", "type": "n", "examples": [], "meaning": "kho chứa thực phẩm khô" },
     { "word": "Porch", "pron": "/pɔːrtʃ/", "type": "n", "examples": [], "meaning": "hiên trước nhà" },
     { "word": "Patio", "pron": "/ˈpæt.i.oʊ/", "type": "n", "examples": [], "meaning": "sân hiên lát gạch sau nhà" },

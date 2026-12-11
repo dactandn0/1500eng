@@ -23,7 +23,6 @@ document.write('<script src="wordCollect/categories_voca/vocab_wedding.js?v=2026
 document.write('<script src="wordCollect/categories_voca/vocab_airport.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_type_of_money.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_heath.js?v=20261205-2" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/vocab_vegetable.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_time.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_public_transport.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_transportation.js?v=20261205-2" type="text/javascript"></script>');
@@ -42,14 +41,12 @@ document.write('<script src="wordCollect/categories_voca/vocab_love.js?v=2026120
 document.write('<script src="wordCollect/categories_voca/vocab_restaurant_hotel.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_school.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_weather.js?v=20261205-2" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/vocab_clothes.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_education.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_family.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_fruit.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_animal.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_insect.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_studying.js?v=20261205-2" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/vocab_plant.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_seafood.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_energy.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_career.js?v=20261205-2" type="text/javascript"></script>');
@@ -73,8 +70,9 @@ document.write('<script src="wordCollect/categories_voca/vocab_4k_book6.js?v=202
 
 document.write('<script src="wordCollect/categories_voca/vocab_beginner_reading_voca.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_body_parts.js?v=20261205-2" type="text/javascript"></script>');
+
 document.write('<script src="wordCollect/categories_voca/vocab_special_words.js?v=20261205-2" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/vocab_special_words_2.js?v=20261205-2" type="text/javascript"></script>');
+
 document.write('<script src="wordCollect/categories_voca/vocab_nail.js?v=20261205-3" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_phrasal_verb.js?v=20261205-4" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/kVegetable.js?v=20261205-3" type="text/javascript"></script>');

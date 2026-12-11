@@ -54,7 +54,6 @@ const VOCAB_DAILY_ACTIVITIES = {
     { "word": "wash your face", "type":"v", "examples": [], "pron": "/wɒʃ jɔːr feɪs/", "meaning": "Rửa mặt" },
     { "word": "wash the dishes", "type":"v", "examples": [], "pron": "/wɔʃ ðə dɪʃ/", "meaning": "Rửa chén" },
     { "word": "watch television", "type":"v", "examples": [], "pron": "/wɔtʃ ‘teli,viʤn/", "meaning": "Xem tivi" },
-    { "word": "sleepy", "type": "a", "examples": [], "meaning": "buồn ngủ" },
     { "word": "sleep in", "type": "phrasal verb", "examples": [], "meaning": "ngủ nướng" },
     { "word": "bedtime", "type": "n", "examples": [], "meaning": "giờ đi ngủ" },
     { "word": "fall asleep", "type": "phrasal verb", "examples": [], "meaning": "thiếp đi" },

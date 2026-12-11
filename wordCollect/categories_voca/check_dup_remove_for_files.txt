@@ -1,0 +1,6 @@
+vocab_4k_book1.js
+vocab_4k_book2.js
+vocab_4k_book3.js
+vocab_4k_book4.js
+vocab_4k_book5.js
+vocab_4k_book6.js

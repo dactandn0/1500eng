@@ -23,7 +23,6 @@ const VOCAB_CHARACTER = {
     { "word": "chatty", "type": "a", "examples": [], "pron": "/ˈtʃæti/", "meaning": "thích trò chuyện" },
     { "word": "cheeky", "type": "a", "examples": [], "pron": "/ˈtʃiːki/", "meaning": "xấc xược, bướng bỉnh đáng yêu/hỗn" },
     { "word": "cheerful", "type": "a", "examples": [], "pron": "/ˈtʃɪəfl/", "meaning": "vui tươi" },
-    { "word": "chill", "type": "a", "examples": [], "pron": "/tʃɪl/", "meaning": "thoải mái, dễ chịu" },
     { "word": "clingy", "type": "a", "examples": [], "pron": "/ˈklɪŋi/", "meaning": "bám dính, quá quấn quýt" },
     { "word": "close-minded", "type": "a", "examples": [], "pron": "/ˌkləʊz ˈmaɪndɪd/", "meaning": "bảo thủ, không cởi mở" },
     { "word": "compassionate", "type": "a", "examples": [], "pron": "/kəmˈpæʃənət/", "meaning": "giàu lòng trắc ẩn" },

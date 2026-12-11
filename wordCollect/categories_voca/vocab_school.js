@@ -14,7 +14,6 @@ const VOCAB_SCHOOL = {
     {"word": "physics", "type": "n", "examples": [], "meaning": "môn vật lý"},
     {"word": "history", "type": "n", "examples": [], "pron": "/ˈhɪs.tər.i/", "meaning": "môn lịch sử"},
     {"word": "economy", "type": "n", "examples": [], "meaning": "nền kinh tế"},
-    {"word": "grumpy", "type": "a", "examples": [], "meaning": "cáu kỉnh"},
     {"word": "compulsory", "type": "a", "examples": [], "meaning": "bắt buộc"},
     {"word": "economics", "type": "n", "examples": [], "pron": "/iː.kəˈnɒm.ɪks/", "meaning": "(môn)kinh tế học"},
     {"word": "chemistry", "type": "n", "examples": [], "pron": "/ˈkɛm.ɪ.stri/", "meaning": "hóa học"},

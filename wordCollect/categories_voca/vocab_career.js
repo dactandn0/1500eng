@@ -2,6 +2,7 @@ const VOCAB_CAREER = {
   title: "Career",
   words: [
     {"word": "dancer", "type": "n", "examples": [], "pron": "/ˈdæn.sər/", "meaning": "vũ công"},
+    {"word": "chef ", "type": "n", "examples": [], "pron": "/ʃɛf/", "meaning": "đầu bếp"},
     {"word": "designer", "type": "n", "examples": [], "pron": "/dɪˈzaɪ.nər/", "meaning": "nhà thiết kế"},
     {"word": "magician", "type": "n", "examples": [], "pron": "/məˈdʒɪʃ.ən/", "meaning": "nhà ảo thuật"},
     {"word": "tour guide", "type": "n", "examples": [], "pron": "/tʊr ɡaɪd/", "meaning": "hướng dẫn viên du lịch"},

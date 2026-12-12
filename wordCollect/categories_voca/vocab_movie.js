@@ -1,5 +1,5 @@
 const VOCAB_MOVIE = {
-  title: "movie",
+  title: "Movie",
   words: [
     {"word": "movie", "type": "n", "examples": [], "pron": "/ˈmuː.vi/", "meaning": "phim = film (UK)"},
     {"word": "comedy", "type": "n", "examples": [], "pron": "/ˈkɑmədi/", "meaning": "hài kịch"},
@@ -17,5 +17,10 @@ const VOCAB_MOVIE = {
     {"word": "director", "type": "n", "examples": [], "pron": "/dɪˈrɛktər/", "meaning": "đạo diễn"},
     {"word": "silent film", "type": "n", "examples": [], "pron": "/ˈsaɪlənt fɪlm/", "meaning": "phim câm"},
     {"word": "movie ticket", "type": "n", "examples": [], "pron": "/ˈmuː.vi ˈtɪk.ɪt/", "meaning": "vé xem phim"},
+    {"word": "blockbuster", "type": "n", "examples": [], "pron": "/ˈblɒk.bʌstər/", "meaning": "phim bom tấn"},
+    {"word": "documentary", "type": "n", "examples": [], "pron": "/ˈdɑːkjʊm.tər.i/", "meaning": "phim tài liệu"},
+    {"word": "acting", "type": "n", "examples": [], "pron": "/ˈæktɪŋ/", "meaning": "diễn xuất"},
+    {"word": "trailer", "type": "n", "examples": [], "pron": "/ˈtreɪlər/", "meaning": "đoạn phim quảng cáo"},
+    {"word": "cinema", "type": "n", "examples": [], "pron": "/ˈsiːnəmə/", "meaning": "rạp chiếu"},
   ]
 };

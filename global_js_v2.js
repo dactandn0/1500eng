@@ -57,7 +57,7 @@ function ValidateWord(word, minL = 2) {
 // for word3000.js
 function _scrollIntoView(idx) {
 	const ele = document.getElementsByClassName("scroll")[idx];
-	setTimeout(function() {
+	setTimeout(function () {
 		if (ele)
 			ele.scrollIntoView({
 				behavior: "smooth",
@@ -68,7 +68,7 @@ function _scrollIntoView(idx) {
 
 preprocess();
 
-window.onscroll = function() {
+window.onscroll = function () {
 	scrollFunction()
 };
 
@@ -85,7 +85,7 @@ function scrollFunction() {
 
 
 function shuffle(array) {
-	return array.sort(function() {
+	return array.sort(function () {
 		return .5 - Math.random();
 	});
 }
@@ -97,7 +97,7 @@ function isAsciiString(text) {
 
 function Helper_GetVocaFromWordFull(wordFull) {
 	wordFull = Helper_RemoveHTMLtag(wordFull);
-	
+
 	//get verb-ed, Vpp
 	if (wordFull.indexOf(kVERB_3_COL) !== -1) return wordFull.split(kVERB_3_COL)[0];
 
@@ -109,7 +109,7 @@ function Helper_GetVocaFromWordFull(wordFull) {
 	//result = wordFull.substring(0, wordFull.lastIndexOf(" "));
 	result = wordFull;
 	result = result.replace(/[\(\/].+/gi, '').trim();
-	
+
 	//console.log('wordFull: ' + wordFull);
 	//console.log(result);
 
@@ -117,7 +117,7 @@ function Helper_GetVocaFromWordFull(wordFull) {
 }
 
 // arrow up scroll
-window.topFunction = function() {
+window.topFunction = function () {
 	window.scrollTo({
 		top: 0,
 		behavior: 'smooth'
@@ -135,7 +135,7 @@ function Helper_RemoveHTMLtag(input) {
 	return rrr;
 }
 
-window.Helper_Speak = function(event, txt) {
+window.Helper_Speak = function (event, txt) {
 	const target = Helper_GetVocaFromWordFull(txt);
 	Text2Speech(target)
 }
@@ -148,13 +148,37 @@ function Helper_VocaWordToFull(w) {
 	if (w == null) return '';
 	if (typeof w === 'string') return w;
 	if (w.full) return w.full;
+
 	var s = String(w.word || w.name || '').trim();
 	var type = String(w.type || w.pos || '').trim();
 	if (type) s += ' (' + type + ')';
+
 	var pron = String(w.pronunciation || w.pron || w.ipa || '').trim();
 	if (pron) s += ' ' + pron;
+
 	var meaning = String(w.meaning || w.vi || '').trim();
 	if (meaning) s += ' ' + meaning;
+
+	var isNoun = /\b(n|noun)\b/i.test(type);
+	if (isNoun) {
+		var raw = String(w.countability || '').trim().toLowerCase();
+		var mode = '';
+
+		if (raw === 'un' || raw === 'uncountable' || raw === 'u') {
+			mode = 'uncountable';
+		} else if (raw === 'b' || raw === 'both') {
+			mode = 'both';
+		} else if (raw === 'c' || raw === 'countable' || raw === 'count') {
+			mode = 'countable';
+		} else if (w.uncountable || w.isUncountable) {
+			// Tương thích ngược với data cũ dùng "uncountable": true
+			mode = 'uncountable';
+		}
+
+		if (mode === 'uncountable') s += ' (uncount)';
+		else if (mode === 'both') s += ' (count/uncount)';
+	}
+
 	return s.trim();
 }
 

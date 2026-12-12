@@ -48,7 +48,7 @@ let WORD_FAMILY_DATA = [
 	"tolerance (n)| tolerant (a)| tolerate (v)",
 	"peace (n)| peaceful (a)| peacefully (adv)",
 	"anxiety (n)| anxious (a)| anxiously (adv)",
-	"protester (n)| protest (v)| protesting (a)",
+	"protester (n)| protest (n,v)| protesting (a)",
 	"vision (n)| visual (a)| visually (adv)",
 	"development (n)| developer (n)| develop (v)",
 	"entertainment (n)| entertainer (n)| entertain (v)| entertaining (a)",

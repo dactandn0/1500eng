@@ -490,6 +490,7 @@ const VOCAB_COLLOCATIONS_RAW = {
         { word: 'take your time', meaning: 'cứ từ từ, đừng vội' },
         { word: 'tell someone the time', meaning: 'cho ai biết mấy giờ' },
         { word: 'time passes', meaning: 'thời gian trôi qua' },
+        { word: 'take one\'s out to', meaning: 'mời ai đi đến.tới' },
         { word: 'waste time', meaning: 'lãng phí thời gian' },
         { word: 'annual turnover', meaning: 'doanh thu hằng năm' },
         { word: 'bear in mind', meaning: 'ghi nhớ, lưu ý' },

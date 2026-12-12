@@ -567,7 +567,7 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 			for (let i = 0; i < searchData.length; i++) {
 				const wordFull = searchData[i]
 				const word = Helper_GetVocaFromWordFull(wordFull).toLowerCase();
-
+				// console.log("searchData: " + wordFull + " -> " + word)
 				if (word === lookup || Helper_IsFormOfWord(word, lookup)) {
 					totalHits++
 					if (hitCount < 2) {
@@ -577,10 +577,24 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 					found = true
 				}
 			}
+
+			if (json_full.includes('(count/uncount)')) {
+				json_full = json_full.replace('(count/uncount)', '');
+				json_full += '<br><i class="text-danger">Count/Uncount</i>';
+			} else if (json_full.toLowerCase().includes('(uncount)')) {
+				json_full = json_full.replace(/\(uncount\)/i, '');
+				json_full += '<br><i class="text-danger">Uncount</i>';
+			} else {
+				json_full += '<br><i class="text-danger">Count</i>';
+			}
+
 			if (found) json_full += hintHtml + '<br><small><i>Found ' + totalHits + ' in data</i></small>'
+
 			if (!found) {
 				json_full = hintHtml
 			}
+
+
 
 			return {
 				full: json_full,

@@ -82,3 +82,5 @@ document.write('<script src="wordCollect/categories_voca/kHousing.js?v=20261205-
 document.write('<script src="wordCollect/categories_voca/kNail.js?v=20261205-1" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_history.js?v=20261205-1" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/categories_other.js?v=20261205-6" type="text/javascript"></script>');
+
+document.write('<script src="wordCollect/categories_voca/vocab_uncategorized.js?v=20261205-6" type="text/javascript"></script>');

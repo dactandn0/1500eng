@@ -16,5 +16,6 @@ const VOCAB_TIME = {
     {"word": "midnight", "type": "n", "examples": [], "pron": "/ˈmɪd.naɪt/", "meaning": "nửa đêm"},
     {"word": "dusk", "type": "n", "examples": [], "pron": "/dʌsk/", "meaning": "hoàng hôn"},
     {"word": "dawn", "type": "n", "examples": [], "pron": "/dɑːn/", "meaning": "bình minh"},
+    
   ]
 };

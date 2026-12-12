@@ -1,5 +1,4 @@
 const VOCAB_EXPRESSIONS = { title: 'Expressions', color: '#7700ff', words: kExpressions };
-const VOCAB_COLLOCATIONS = { title: 'Collocations', color: '#7700ff', words: kCollocation };
 
 const VOCABULARY_DATA = [
   kVegetablePlant, // Vegetable (61)

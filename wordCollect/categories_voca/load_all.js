@@ -13,7 +13,7 @@ document.write('<script src="wordCollect/categories_voca/vocab_living_room.js?v=
 document.write('<script src="wordCollect/categories_voca/vocab_hospital.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_computer.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_housework.js?v=20261205-2" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/vocab_shop.js?v=20261205-2" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/vocab_shop_types.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_entertainment.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_travel.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_mid_autumn_festival.js?v=20261205-2" type="text/javascript"></script>');
@@ -57,7 +57,7 @@ document.write('<script src="wordCollect/categories_voca/vocab_banking.js?v=2026
 document.write('<script src="wordCollect/categories_voca/vocab_accommodation.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_employment_ielts.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_technology_ielts.js?v=20261205-2" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/vocab_advertising_ielts.js?v=20261205-2" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/vocab_advertising.js?v=20261205-2" type="text/javascript"></script>');
 
 
 document.write('<script src="wordCollect/categories_voca/vocab_4k_book1.js?v=20261205-2" type="text/javascript"></script>');

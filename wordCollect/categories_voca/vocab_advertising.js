@@ -1,5 +1,5 @@
-const VOCAB_ADVERTISING_IELTS = {
-  title: "Advertising (Ielts)",
+const VOCAB_ADVERTISING = {
+  title: "Advertising",
   words: [
     {"word": "Cold call", "type": "v", "examples": [], "pron": "/koʊld kɔːl/", "meaning": "Gọi điện không mời trước"},
     {"word": "Ad campaign", "type": "", "examples": [], "pron": "/æd kæmˈpeɪn/", "meaning": "Chiến dịch quảng cáo"},

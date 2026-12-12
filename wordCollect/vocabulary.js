@@ -23,7 +23,7 @@ const VOCABULARY_DATA = [
   VOCAB_HOSPITAL, // hospital (30)
   VOCAB_COMPUTER, // computer (44)
   VOCAB_HOUSEWORK, // housework (20)
-  VOCAB_SHOP, // shop (17)
+  VOCAB_SHOP_TYPES, // shop (17)
   VOCAB_ENTERTAINMENT, // entertainment (11)
   VOCAB_TRAVEL, // travel (24)
   VOCAB_MID_AUTUMN_FESTIVAL, // mid-autumn festival (13)
@@ -67,7 +67,7 @@ const VOCABULARY_DATA = [
   VOCAB_ACCOMMODATION, // accommodation (36)
   VOCAB_EMPLOYMENT_IELTS, // Employment (Ielts) (101)
   VOCAB_TECHNOLOGY_IELTS, // Technology (Ielts) (106)
-  VOCAB_ADVERTISING_IELTS, // Advertising (Ielts) (105)
+  VOCAB_ADVERTISING, // Advertising (Ielts) (105)
 
   VOCAB_4K_BOOK1, 
   VOCAB_4K_BOOK2,

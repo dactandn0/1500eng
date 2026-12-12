@@ -1,5 +1,6 @@
 const VOCAB_LOVE = {
-  title: "love",
+  title: "Love",
+  color: "#ff0080",
   words: [
     { "word": "date", "type": "n", "examples": [], "pron": "/deɪt/", "meaning": "buổi hẹn hò" },
     { "word": "engagement", "type": "n", "examples": [], "pron": "/ɪnˈɡeɪdʒ.mənt/", "meaning": "đính hôn" },

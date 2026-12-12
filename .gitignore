@@ -16,3 +16,5 @@ listensrt/media/**/*.srt
 # srt sinh tu dong trong ebooks (VD: ebooks/lptd) - data js moi la nguon that
 ebooks/**/*.srt
 __pycache__/
+/wordCollect/duplicate_words.txt
+/wordCollect/removed_duplicates_log.txt

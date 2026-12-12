@@ -882,10 +882,16 @@ let SynonymData = [
 		mean: "gặp, tình cờ gặp"
 	},
 	{
-		words: "enjoy | appreciate",
-		casual: "enjoy",
+		words: "enjoy | like | love | be fond of | be keen on | savor | relish",
+		casual: "like | love",
 		type: "v",
 		mean: "thích, trân trọng"
+	},
+	{
+		words: "grateful for | appreciate | thankful for | value | recognize | acknowledge",
+		casual: "grateful for | appreciate",
+		type: "v",
+		mean: "biết ơn, trân trọng"
 	},
 	{
 		words: "remember | recall",

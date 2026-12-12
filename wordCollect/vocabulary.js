@@ -93,6 +93,8 @@ let SAME_SOUND_DATA = [
     "piece | peace | peas",
     "waist | wait | wipe",
 
+    "cold | code | coat | coast",
+
     // /w/ + vowel, different endings
     "word | work | worse | worth",
     "walk | wall | want | wash",
@@ -111,7 +113,7 @@ let SAME_SOUND_DATA = [
     "pool | pull | put | push",
 
     // /s/ + vowel, different endings
-    "seat | seed | seem | seen",
+    "seat | seed | seek",
     "sick | sip | sit | sin",
     "save | same | safe | say",
     "rice | rise | right | ripe",

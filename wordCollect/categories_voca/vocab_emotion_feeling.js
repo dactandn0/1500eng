@@ -3,8 +3,8 @@ const VOCAB_EMOTION_FEELING = {
   category_name: "feeling",
   words: [
     { "word": "angry", "type": "a", "examples": [], "pron": "/ˈæŋɡri/", "meaning": "tức giận" },
-    { "word": "anxious", "type": "a", "examples": [], "pron": "/ˈæŋkʃəs/", "meaning": "lo lắng, bồn chồn" },
     { "word": "anxiety", "type": "n", "examples": [], "pron": "/æŋˈzaɪəti/", "meaning": "sự lo lắng" },
+    { "word": "anxious", "type": "a", "examples": [], "pron": "/ˈæŋkʃəs/", "meaning": "lo lắng, bồn chồn" },
     { "word": "bored", "type": "a", "examples": [], "pron": "/bɔːd/", "meaning": "chán nản" },
     { "word": "boredom", "type": "n", "examples": [], "pron": "/ˈbɔːrdəm/", "meaning": "sự chán nản" },
     { "word": "comfortable", "type": "a", "examples": [], "pron": "/ˈkʌmfətəbl/", "meaning": "thoải mái, dễ chịu" },

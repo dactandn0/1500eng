@@ -54,7 +54,6 @@ document.write('<script src="wordCollect/categories_voca/vocab_diet.js?v=2026120
 document.write('<script src="wordCollect/categories_voca/vocab_street.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_post_office.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_banking.js?v=20261205-2" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/vocab_accommodation.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_employment_ielts.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_technology_ielts.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_advertising.js?v=20261205-2" type="text/javascript"></script>');

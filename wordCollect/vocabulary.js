@@ -63,7 +63,6 @@ const VOCABULARY_DATA = [
   VOCAB_STREET, // street (19)
   VOCAB_POST_OFFICE, // post office (19)
   VOCAB_BANKING, // banking (66)
-  VOCAB_ACCOMMODATION, // accommodation (36)
   VOCAB_EMPLOYMENT_IELTS, // Employment (Ielts) (101)
   VOCAB_TECHNOLOGY_IELTS, // Technology (Ielts) (106)
   VOCAB_ADVERTISING, // Advertising (Ielts) (105)

@@ -57,6 +57,7 @@ let WORD_FAMILY_DATA = [
 	"popularity (n)| popularize (v)| popular (a) | popularly (adv)",
 	"survival (n)| survivor (n)",
 	"trainer (n)| train (v)| trained (a)",
+	"despicable (n)| deceitful  (a)| dishonest (a) | caddish (a) | deceitfully (adv) | dishonestly (adv)",
 	"authority (n)| authorize (v)| authoritative (a)| authoritatively (adv)",
 	"deliberation (n)| deliberate (v)| deliberate (a)| deliberately (adv)",
 	"emotion (n)| emotionally (adv)| emotional (a)",

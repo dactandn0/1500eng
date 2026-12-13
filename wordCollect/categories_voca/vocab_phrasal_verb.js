@@ -6,7 +6,7 @@ const kPlaceholderForms = {
 };
 
 const kVerbForms = {
-    be: { base: 'be', v_ing: 'being', v2_ed: null, v2_irregular: 'was/were', v3: 'been' },
+    be: { base: 'be', v1_present: 'am/is/are', v_ing: 'being', v2_ed: null, v2_irregular: 'was/were', v3: 'been' },
     bear: { base: 'bear', v_ing: 'bearing', v2_ed: null, v2_irregular: 'bore', v3: 'borne' },
     boost: { base: 'boost', v_ing: 'boosting', v2_ed: 'boosted', v2_irregular: null, v3: 'boosted' },
     break: { base: 'break', v_ing: 'breaking', v2_ed: null, v2_irregular: 'broke', v3: 'broken' },
@@ -48,7 +48,7 @@ const kVerbForms = {
     have: { base: 'have', v_ing: 'having', v2_ed: null, v2_irregular: 'had', v3: 'had' },
     hit: { base: 'hit', v_ing: 'hitting', v2_ed: null, v2_irregular: 'hit', v3: 'hit' },
     improve: { base: 'improve', v_ing: 'improving', v2_ed: 'improved', v2_irregular: null, v3: 'improved' },
-    keep: { base: 'keep', v_ing: 'keeping', v2_ed: null, v2_irregular: 'kept', v3: 'kept' },
+    keep: { base: 'keep', v_ing: 'keeping', v2_ed: 'kept', v2_irregular: null, v3: 'kept' },
     land: { base: 'land', v_ing: 'landing', v2_ed: 'landed', v2_irregular: null, v3: 'landed' },
     launch: { base: 'launch', v_ing: 'launching', v2_ed: 'launched', v2_irregular: null, v3: 'launched' },
     lay: { base: 'lay', v_ing: 'laying', v2_ed: null, v2_irregular: 'laid', v3: 'laid' },
@@ -101,6 +101,8 @@ const VOCAB_PHRASAL_VERBS_RAW = {
     words: [
         { "word": "carry out", "type": "phr.v", "examples": [], "pron": "/ˈkæri ˈaʊt/", "meaning": "thực hiện, làm cho ra kết quả" },
         { "word": "set up", "type": "phr.v", "examples": [], "pron": "/ˈset ˈʌp/", "meaning": "thiết lập, sắp xếp, chuẩn bị" },
+        { "word": "call out", "type": "phr.v", "examples": [], "pron": "/kɔːl ˈaʊt/", "meaning": "chỉ trích, vạch mặt, lên án công khai" },
+        { "word": "run as", "type": "phr.v", "examples": [], "pron": "/rʌn æz/", "meaning": "ra tranh cử với tư cách" },
         { "word": "take over", "type": "phr.v", "examples": [], "pron": "/teɪk ˈəʊvər/", "meaning": "tiếp quản" },
         { "word": "take on", "type": "phr.v", "examples": ["take on new responsibilities", "take on staff"], "pron": "/teɪk ˈɒn/", "meaning": "đảm nhận, tuyển thêm" },
         { "word": "put off", "type": "phr.v", "examples": [], "pron": "/pʊt ˈɒf/", "meaning": "hoãn lại" },
@@ -195,6 +197,7 @@ const VOCAB_IDIOMS_RAW = {
 
         // other
         { "word": "keep one's cool", "type": "idm", "examples": [], "pron": "/kiːp wʌnz kuːl/", "meaning": "giữ bình tĩnh" },
+        { "word": "on full display", "type": "idm", "examples": [], "pron": "/ɒn fʊl dɪsˈpleɪ/", "meaning": "hiển thị toàn bộ, trưng bày công khai" },
     ]
 };
 
@@ -202,7 +205,11 @@ const VOCAB_COLLOCATIONS_RAW = {
     title: "Collocations",
     color: "#7700ff",
     words: [
+        { word: 'be nowhere to be found', meaning: 'không thấy đâu, bặt vô âm tín' },
+        { word: 'be filled with', meaning: 'đầy ắp, tràn ngập' },
+        { word: 'the failure to protect', meaning: 'sự thất bại trong việc bảo vệ' },
         { word: 'make progress', meaning: 'tiến bộ' },
+        { word: 'selective support', meaning: 'sự ủng hộ chọn lọc' },
         { word: 'later on', meaning: 'sau này, lát nữa' },
         { word: 'get enough sleep', meaning: 'ngủ đủ giấc' },
         { word: 'follow a daily routine', meaning: 'tuân theo thói quen hằng ngày' },
@@ -532,7 +539,9 @@ function expandCollocationNames(list, verbMap) {
         const info = verbMap[first];
 
         const forms = info
-            ? [info.base, info.v_ing, info.v2_ed, info.v2_irregular, info.v3]
+            ? Object.keys(info)
+                .filter(function (k) { return k !== 'v2_ed' || info[k]; })
+                .map(function (k) { return info[k]; })
                 .filter(Boolean)
                 .flatMap(function (v) { return v.indexOf('/') !== -1 ? v.split('/') : [v]; })
                 .map(function (v) { return rest ? (v + ' ' + rest) : v; })
@@ -554,10 +563,10 @@ function expandPhraseVariants(phrase, verbMap, placeholderMap) {
     const clean = String(phrase || '').trim();
     if (!clean) return [];
 
-    // Bước 1: Bung động từ đầu cụm qua kVerbForms
+    // Bước 1: Bung động từ đầu cụm qua kVerbForms (giữ nguyên phần đuôi như "to be found")
     let variants = expandCollocationNames(clean, verbMap);
 
-    // Bước 2: Bung các placeholder (someone's, one's, someone, ...) qua kPlaceholderForms
+    // Bước 2: Bung các placeholder (someone's, one's, someone, yourself) qua kPlaceholderForms
     Object.keys(placeholderMap || {}).forEach(function (token) {
         const replacements = placeholderMap[token];
         if (!Array.isArray(replacements) || !replacements.length) return;

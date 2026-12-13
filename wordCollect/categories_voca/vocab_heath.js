@@ -52,6 +52,7 @@ const VOCAB_HEATH = {
     { "word": "mumps", "type": "n", "examples": [], "pron": "/mʌmps/", "meaning": "bệnh quai bị" },
     { "word": "Scabies", "type": "n", "examples": [], "pron": "/ˈskeɪbiːz/", "meaning": "Bệnh ghẻ" },
     { "word": "Rheumatism", "type": "n", "examples": [], "pron": "/ˈruːmətɪzəm/", "meaning": "Bệnh thấp khớp" },
+    { "word": "injury", "type": "n", "examples": [], "pron": "/ˈɪndʒəri/", "meaning": "chấn thương, tổn thương" },
 
     { "word": "bruise", "type": "n, v", "examples": ["She got a bad bruise on her knee after falling off her bike."], "pron": "/bruːz/", "meaning": "vết bầm tím, làm bầm tím, làm tổn thương" },
     { "word": "nosebleed", "type": "n", "examples": ["He had a sudden nosebleed because of the dry air."], "pron": "/ˈnəʊz.bliːd/", "meaning": "chứng chảy máu cam" },

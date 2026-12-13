@@ -508,7 +508,6 @@ const VOCAB_4K_BOOK6 = {
     {"word": "slab", "type": "n, v", "examples": [], "pron": "/slæb/", "meaning": "tấm/phiến dày (đá, bê tông, gỗ...), cắt thành phiến"},
     {"word": "turf", "type": "n, v", "examples": [], "pron": "/tɜːrf/", "meaning": "mảng cỏ/bãi cỏ, địa bàn/lĩnh vực, lát cỏ"},
     {"word": "analogous", "type": "a", "examples": [], "pron": "/əˈnæl.ə.ɡəs/", "meaning": "tương tự, có nét tương đồng"},
-    {"word": "binoculars", "type": "n", "examples": [], "pron": "/bəˈnɑː.kjə.lərz/", "meaning": "ống nhòm"},
     {"word": "bulk", "type": "n, v, a", "examples": [], "pron": "/bʌlk/", "meaning": "khối lượng lớn/phần lớn, kích thước cồng kềnh, phình ra/làm tăng lên, mua sỉ/số lượng lớn"},
     {"word": "comprise", "type": "v", "examples": [], "pron": "/kəmˈpraɪz/", "meaning": "bao gồm, cấu thành nên"},
     {"word": "depict", "type": "v", "examples": [], "pron": "/dɪˈpɪkt/", "meaning": "miêu tả, khắc họa"},

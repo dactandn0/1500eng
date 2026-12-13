@@ -8,6 +8,10 @@ const VOCAB_UNCATEGORIZED = {
     {"word": "murder", "type": "n,v", "examples": [], "pron": "/ˈmɜː.dər/", "meaning": "giết người, vụ giết người"},
     {"word": "dedication", "type": "n", "countability": "u", "examples": [], "pron": "/dediˈkeɪʃn/", "meaning": "sự tận tụy, sự hy sinh"},
     {"word": "contribution", "type": "n",  "examples": [], "pron": "/ˌkɒntrɪˈbjuːʃn/", "meaning": "sự đóng góp, sự hi sinh"},
+    {"word": "accountability", "type": "n",  "examples": [], "pron": "/ˌæk.baʊnˈtæb.ɪl.ə.ti/", "meaning": "sự chịu trách nhiệm"},
+    {"word": "leniency", "type": "n",  "examples": [], "pron": "/ˈleniənsi/", "meaning": "sự khoan dung/ khoan hồng, sự mềm mỏng"},
+    {"word": "offender", "type": "n",  "examples": [], "pron": "/ˈɒfəndər/", "meaning": "người phạm tội" },
+    {"word": "chant", "type": "n,v",  "examples": [], "pron": "/tʃɑːnt/", "meaning": "hô vang khẩu hiệu, tụng/hát lặp lại" },
     
   ]
 };

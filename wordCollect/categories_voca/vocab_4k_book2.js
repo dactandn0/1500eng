@@ -245,7 +245,6 @@ const VOCAB_4K_BOOK2 = {
     {"word": "dictate", "type": "v, n", "examples": [], "pron": "/ˈdɪk.teɪt/", "meaning": "ra lệnh, đọc chính tả, chi phối"},
     {"word": "edge", "type": "n, v", "examples": [], "pron": "/edʒ/", "meaning": "mép, cạnh, rìa"},
     {"word": "path", "type": "n", "examples": [], "pron": "/pæθ/", "meaning": "con đường, lối đi"},
-    {"word": "resort", "type": "n, v", "examples": [], "pron": "/rɪˈzɔːrt/", "meaning": "khu nghỉ dưỡng, phải nhờ đến"},
     {"word": "shadow", "type": "n, v", "examples": [], "pron": "/ˈʃæd.oʊ/", "meaning": "cái bóng, bóng râm"},
     {"word": "succeed", "type": "v", "examples": [], "pron": "/səkˈsiːd/", "meaning": "thành công, kế nhiệm"},
     {"word": "suspect", "type": "v, n, a", "examples": [], "pron": "/səˈspekt/", "meaning": "nghi ngờ, nghi phạm"},

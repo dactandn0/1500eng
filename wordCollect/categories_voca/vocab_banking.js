@@ -57,12 +57,12 @@ const VOCAB_BANKING = {
     {"word": "Back-office", "type": "n", "examples": [], "pron": "/bæk ˈɒfɪs/", "meaning": "Văn phòng hành chính"},
     {"word": "Balance of payment", "type": "n", "examples": [], "pron": "/ˈbælɪns əv ˈpeɪmənt/", "meaning": "Cán cân thanh toán quốc tế"},
     {"word": "Balance of trade", "type": "n", "examples": [], "pron": "/ˈbælɪns əv treɪd/", "meaning": "Cán cân thương mại"},
-    {"word": "Cost of borrowing", "type": "n", "examples": [], "pron": "/kɒst əv ˈbɒroʊɪŋ/", "meaning": "Chi phí vay"},
+    {"word": "cost of borrowing", "type": "n", "examples": [], "pron": "/kɒst əv ˈbɒroʊɪŋ/", "meaning": "Chi phí vay"},
     {"word": "Consumer price index", "type": "n", "examples": [], "pron": "/kənˈsumər praɪs ˈɪndɛks/", "meaning": "Chỉ số giá tiêu dùng"},
     {"word": "Retail banking", "type": "n", "examples": [], "pron": "/ˈriːteɪl ˈbæŋkɪŋ/", "meaning": "Ngân hàng bán lẻ"},
-    {"word": "Commercial bank", "type": "n", "examples": [], "pron": "/kəˈmɜrʃəl bæŋk/", "meaning": "Ngân hàng thương mại"},
-    {"word": "Central bank", "type": "n", "examples": [], "pron": "/ˈsɛntrəl bæŋk/", "meaning": "Ngân hàng trung ương"},
-    {"word": "Treasury", "type": "n", "examples": [], "pron": "/ˈtrɛʒəri/", "meaning": "Kho bạc"},
-    {"word": "Investment bank", "type": "n", "examples": [], "pron": "/ɪnˈvɛstmənt bæŋk/", "meaning": "Ngân hàng đầu tư"},
+    {"word": "commercial bank", "type": "n", "examples": [], "pron": "/kəˈmɜrʃəl bæŋk/", "meaning": "Ngân hàng thương mại"},
+    {"word": "central bank", "type": "n", "examples": [], "pron": "/ˈsɛntrəl bæŋk/", "meaning": "Ngân hàng trung ương"},
+    {"word": "treasury", "type": "n", "examples": [], "pron": "/ˈtrɛʒəri/", "meaning": "Kho bạc"},
+    {"word": "investment bank", "type": "n", "examples": [], "pron": "/ɪnˈvɛstmənt bæŋk/", "meaning": "Ngân hàng đầu tư"},
   ]
 };

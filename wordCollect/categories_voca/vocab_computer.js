@@ -1,5 +1,5 @@
 const VOCAB_COMPUTER = {
-  title: "computer",
+  title: "Computer",
   words: [
     {"word": "battery", "type": "n", "examples": [], "pron": "/ˈbæt.ər.i/", "meaning": "pin"},
     {"word": "CD-ROM", "type": "n", "examples": [], "pron": "/ˌsiː.diːˈrɒm/", "meaning": "Đĩa CD dữ liệu"},
@@ -8,8 +8,8 @@ const VOCAB_COMPUTER = {
     {"word": "copy", "type":"v", "examples": [], "pron": "/ˈkɒp.i/", "meaning": "sao chép"},
     {"word": "database", "type": "n", "examples": [], "pron": "/ˈdeɪ.tə.beɪs/", "meaning": "cơ sở dữ liệu"},
     {"word": "delete", "type":"v", "examples": [], "pron": "/dɪˈliːt/", "meaning": "xóa, loại bỏ"},
-    {"word": "deplete", "type":"v", "examples": [], "pron": "/dɪˈpliːt/", "meaning": "cạn kiệt, dùng hết, làm tan máu"},
-    {"word": "depleted", "type": "a", "examples": [], "pron": "/dɪˈpliːt/", "meaning": "cạn kiệt, dùng hết, làm tan máu"},
+    {"word": "deplete", "type":"v", "examples": [], "pron": "/dɪp'liːt/", "meaning": "cạn kiệt, dùng hết, làm tan máu"},
+    {"word": "depleted", "type": "a", "examples": [], "pron": "/dɪp'liːt/", "meaning": "cạn kiệt, dùng hết, làm tan máu"},
     {"word": "depleted battery", "type": "n", "examples": [], "meaning": "pin cạn"},
     {"word": "Disk drive", "type": "n", "examples": [], "pron": "/ˈdɪsk ˌdraɪv/", "meaning": "Ổ đĩa"},
     {"word": "efficiency", "type": "n", "examples": [], "meaning": "ɪˈfɪʃnsi/ hiệu quả, năng lực, năng suất"},

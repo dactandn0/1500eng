@@ -134,11 +134,20 @@ function fetchExamples(wordFull) {
 	return list.slice(0, (list[0] && list[0].fromLesson) ? 1 : 2);
 }
 
-$scope.wordClick = function (ev, wordFull) {
+$scope.wordClick = function (ev, wordFull) 
+{
 	stopLessonAudio();
-	try { IndexCtrlScope.Index_Speak(ev, wordFull); } catch (e) {}
+	try 
+	{ 
+		IndexCtrlScope.Index_Speak(ev, wordFull); 
+
+	} catch (e) 
+	{}
+
 	var key = exampleKey(wordFull);
-	if (!($scope.exSent[key])) {
+
+	if (!($scope.exSent[key])) 
+		{
 		$scope.exSent[key] = { loading: false, list: fetchExamples(wordFull) };
 	}
 	$scope.openExHead = ($scope.openExHead === key) ? null : key;

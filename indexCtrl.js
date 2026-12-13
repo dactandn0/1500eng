@@ -584,17 +584,13 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 			} else if (json_full.toLowerCase().includes('(uncount)')) {
 				json_full = json_full.replace(/\(uncount\)/i, '');
 				json_full += '<br><i class="text-danger">Uncount</i>';
-			} else {
-				json_full += '<br><i class="text-danger">Count</i>';
-			}
+			} 
 
 			if (found) json_full += hintHtml + '<br><small><i>Found ' + totalHits + ' in data</i></small>'
 
 			if (!found) {
 				json_full = hintHtml
 			}
-
-
 
 			return {
 				full: json_full,

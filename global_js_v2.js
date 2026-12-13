@@ -110,9 +110,7 @@ function Helper_GetVocaFromWordFull(wordFull) {
 	result = wordFull;
 	result = result.replace(/[\(\/].+/gi, '').trim();
 
-	//console.log('wordFull: ' + wordFull);
-	//console.log(result);
-
+	console.log("Helper_GetVocaFromWordFull: " + result)
 	return result
 }
 
@@ -170,11 +168,8 @@ function Helper_VocaWordToFull(w) {
 			mode = 'both';
 		} else if (raw === 'c' || raw === 'countable' || raw === 'count') {
 			mode = 'countable';
-		} else if (w.uncountable || w.isUncountable) {
-			// Tương thích ngược với data cũ dùng "uncountable": true
-			mode = 'uncountable';
 		}
-
+		
 		if (mode === 'uncountable') s += ' (uncount)';
 		else if (mode === 'both') s += ' (count/uncount)';
 	}

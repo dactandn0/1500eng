@@ -1,8 +1,8 @@
 <section class="study-shell word-collect-page">
-	<!-- <div ng-include="'./includes/studyHeader.html'" ng-init="studyEyebrow='VOCABULARY LAB';
+	<div ng-include="'./includes/studyHeader.html'" ng-init="studyEyebrow='VOCABULARY LAB';
 		 studyTitle='Word Collection'; 
 		 studyDescription='Browse, listen to and save useful vocabulary by topic.'; studyStatus='VOCABULARY'">
-	</div> -->
+	</div>
 
 	<div class="word-collect-toolbar">
 		<label class="word-search">
@@ -24,24 +24,26 @@
 	</div>
 
 	<div class="word-collect-summary">
-		<span><strong>{{storyTitles.length}}</strong> topics</span>
-		<span><strong>{{totalWords}}</strong> words</span>
+		<span><strong>{{visibleCategories().length}}</strong> topics</span>
+		<span><strong>{{visibleWordCount()}}</strong> words</span>
 		<span ng-if="wordSearch">Filtering: <strong>{{wordSearch}}</strong></span>
 	</div>
 
-	<div ng-repeat="category in storyTitles track by $index" class="word-category" id="wcat-{{$index}}">
+	<p class="word-empty word-empty-global" ng-if="wordSearch && !visibleCategories().length">No data</p>
+
+	<div ng-repeat="category in visibleCategories() track by category.idx" class="word-category" id="wcat-{{category.idx}}">
 		<h6 class="accordion">
-			<a href ng-click="acc_click($index)" ng-class="{'is-open': acc_isShow($index)}">
+			<a href ng-click="acc_click(category.idx)" ng-class="{'is-open': acc_isShow(category.idx)}">
 				<span class="category-number">{{$index + 1}}</span>
 				<span>{{category.title}}</span>
-				<small>{{category.num}} words</small>
-				<i class="fa" ng-class="acc_isShow($index) ? 'fa-chevron-up' : 'fa-chevron-down'"
+				<small>{{wordSearch ? filteredWords(category).length : category.num}} words</small>
+				<i class="fa" ng-class="acc_isShow(category.idx) ? 'fa-chevron-up' : 'fa-chevron-down'"
 					aria-hidden="true"></i>
 			</a>
 		</h6>
 
-		<div class="accordion-content word-category-content" ng-if="acc_isShow($index)">
-			<div class="track-pager-bar" ng-show="wordPageCount(category) > 1">
+		<div class="accordion-content word-category-content" ng-if="acc_isShow(category.idx)">
+			<div class="track-pager-bar">
 				<button type="button" class="track-page-btn" ng-click="wordPrevPage(category)"
 					aria-label="Previous page">
 					<i class="fa fa-chevron-left" aria-hidden="true"></i>
@@ -49,6 +51,19 @@
 				<span class="track-page-info">{{wordPage + 1}} / {{wordPageCount(category)}}</span>
 				<button type="button" class="track-page-btn" ng-click="wordNextPage(category)" aria-label="Next page">
 					<i class="fa fa-chevron-right" aria-hidden="true"></i>
+				</button>
+				<label class="word-range">From
+					<input type="number" min="1" ng-model="category.downloadFrom" placeholder="1"
+						aria-label="Download from word index">
+				</label>
+				<label class="word-range">To
+					<input type="number" min="1" ng-model="category.downloadTo" placeholder="{{category.num}}"
+						aria-label="Download to word index">
+				</label>
+				<button type="button" class="track-page-btn word-category-download"
+					ng-click="exportCategoryDoc(category, $event)"
+					title="Tải category (Word)" aria-label="Download category Word">
+					<i class="fa fa-file-word-o" aria-hidden="true"></i>
 				</button>
 			</div>
 			<div ng-repeat="word in filteredWords(category) | limitTo:wordPageSize:(wordPage*wordPageSize)

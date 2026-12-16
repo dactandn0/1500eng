@@ -68,6 +68,15 @@ function notedExampleText(value) {
 	return String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
 }
 
+function notedLessonExample(word) {
+	if (typeof Helper_GetBaseListenExampleRecord !== 'function') return '';
+	try {
+		var rec = Helper_GetBaseListenExampleRecord(word, { preferAudio: true });
+		if (rec) return notedExampleText(rec.text || rec.en || rec.html || '');
+	} catch (e) {}
+	return '';
+}
+
 // Download giong baseListenSubtitle: tao tam #content-to-word roi goi Export2Doc.
 $scope.exportNotedDoc = function (ev) {
 	if (ev) {
@@ -84,10 +93,12 @@ $scope.exportNotedDoc = function (ev) {
 			if (w.pronunciation) line += ' ' + escapeNotedHtml(w.pronunciation);
 			if (w.meaning) line += ' - ' + escapeNotedHtml(w.meaning);
 			line += '</p>';
-			(w.examples || []).forEach(function (ex) {
-				var text = notedExampleText(ex);
-				if (text) line += '<p style="margin-left:20px">- ' + escapeNotedHtml(text) + '</p>';
-			});
+			// 1 cau vi du / 1 tu: uu tien cau lay tu lesson (baseListenSubtitle).
+			var example = notedLessonExample(w.word);
+			if (!example && w.examples && w.examples.length) {
+				example = notedExampleText(w.examples[0]);
+			}
+			if (example) line += '<p style="margin-left:20px">- ' + escapeNotedHtml(example) + '</p>';
 			rows += line;
 		});
 	});

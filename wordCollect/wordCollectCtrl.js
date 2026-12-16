@@ -41,6 +41,100 @@ $scope.wordNextPage = function (cat) {
 	$scope.wordPage = ($scope.wordPage + 1) % pc;
 };
 
+// Khi search: chi hien category co chua tu khop.
+$scope.visibleCategories = function () {
+	var list = $scope.storyTitles || [];
+	if (!$scope.wordSearch) return list;
+	return list.filter(function (cat) { return $scope.filteredWords(cat).length > 0; });
+};
+
+$scope.visibleWordCount = function () {
+	var list = $scope.visibleCategories();
+	var total = 0;
+	for (var i = 0; i < list.length; i++) total += $scope.filteredWords(list[i]).length;
+	return total;
+};
+
+function escapeWordDocHtml(s) {
+	return String(s == null ? '' : s)
+		.replace(/&/g, '&amp;')
+		.replace(/</g, '&lt;')
+		.replace(/>/g, '&gt;')
+		.replace(/"/g, '&quot;');
+}
+
+function wordDocExampleText(value) {
+	var s = (value && typeof value === 'object') ? (value.text || value.html || '') : value;
+	return String(s == null ? '' : s).replace(/<[^>]*>/g, ' ').replace(/\s+/g, ' ').trim();
+}
+
+function wordDocLessonExample(word) {
+	if (typeof Helper_GetBaseListenExampleRecord !== 'function') return '';
+	try {
+		var rec = Helper_GetBaseListenExampleRecord(word, { preferAudio: true });
+		if (rec) return wordDocExampleText(rec.text || rec.en || rec.html || '');
+	} catch (e) {}
+	return '';
+}
+
+// Download 1 category ra file Word, dung chung Export2Doc voi cac module khac.
+// from/to la index 1-based, inclusive; luon lay tu category goc (bo qua search).
+$scope.exportCategoryDoc = function (category, ev) {
+	if (ev) {
+		try { ev.preventDefault(); } catch (e) { }
+		try { ev.stopPropagation(); } catch (e2) { }
+	}
+	if (!category) return;
+	var source = Array.isArray(category.words) ? category.words : [];
+	var from = parseInt(category.downloadFrom, 10);
+	var to = parseInt(category.downloadTo, 10);
+	if (isNaN(from) || from < 1) from = 1;
+	if (isNaN(to) || to < 1) to = source.length;
+	if (from > source.length) from = source.length;
+	if (to > source.length) to = source.length;
+	var words = source.slice(from - 1, to);
+	if (!words.length) {
+		try { toastr.error('Invalid range'); } catch (e4) { }
+		return;
+	}
+	var rows = '';
+	for (var i = 0; i < words.length; i++) {
+		var w = words[i] || {};
+		var line = '<p><b>' + escapeWordDocHtml(w.word || w.full || '') + '</b>';
+		if (w.type) line += ' <i>(' + escapeWordDocHtml(w.type) + ')</i>';
+		if (w.pronunciation) line += ' ' + escapeWordDocHtml(w.pronunciation);
+		if (w.meaning) line += ' - ' + escapeWordDocHtml(w.meaning);
+		line += '</p>';
+		// 1 cau vi du / 1 tu: uu tien cau lay tu lesson (baseListenSubtitle).
+		var example = wordDocLessonExample(w.word || w.full || '');
+		if (!example && Array.isArray(w.examples) && w.examples.length) {
+			example = wordDocExampleText(w.examples[0]);
+		}
+		if (example) line += '<p style="margin-left:20px">- ' + escapeWordDocHtml(example) + '</p>';
+		rows += line;
+	}
+	var title = (category.title || 'vocabulary') + '_' + from + '_' + to;
+	var prev = document.getElementById('content-to-word');
+	if (prev) prev.id = 'content-to-word-prev';
+	var temp = document.createElement('div');
+	temp.id = 'content-to-word';
+	temp.setAttribute('title', title);
+	temp.style.display = 'none';
+	temp.innerHTML = rows || '<p></p>';
+	document.body.appendChild(temp);
+	var root = (typeof IndexCtrlScope !== 'undefined' && IndexCtrlScope.$root) ? IndexCtrlScope.$root : null;
+	var wasVoca = root ? root.bVocaOfEbook : false;
+	if (root) root.bVocaOfEbook = false;
+	try {
+		if (typeof IndexCtrlScope !== 'undefined' && typeof IndexCtrlScope.Export2Doc === 'function') IndexCtrlScope.Export2Doc();
+		else { try { toastr.error('Khong tim thay ham Export2Doc'); } catch (e3) { } }
+	} finally {
+		if (root) root.bVocaOfEbook = wasVoca;
+		if (temp.parentNode) temp.parentNode.removeChild(temp);
+		if (prev) prev.id = 'content-to-word';
+	}
+};
+
 $scope.saveNoted = function(word) {
  	IndexCtrlScope.saveNoted (word);
 }
@@ -307,6 +401,8 @@ $scope.preProcess = function () {
 			sensitivity: 'base'
 		});
 	});
+	// Giu index goc cho accordion (khi search list bi filter).
+	$scope.storyTitles.forEach(function (cat, idx) { cat.idx = idx; });
 };
 
 $scope.loadData = function () {

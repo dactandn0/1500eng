@@ -110,7 +110,6 @@ function Helper_GetVocaFromWordFull(wordFull) {
 	result = wordFull;
 	result = result.replace(/[\(\/].+/gi, '').trim();
 
-	console.log("Helper_GetVocaFromWordFull: " + result)
 	return result
 }
 

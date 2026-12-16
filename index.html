@@ -26,12 +26,12 @@
 
   <!-- TTS: Browser speechSynthesis (offline, Safari OK), xem helper/txt2speech.js -->
 
-  <link rel="stylesheet" type="text/css" href="css/main.css?v=20261205-6">
+  <link rel="stylesheet" type="text/css" href="css/main.css?v=20261216-2">
 
   <script type="text/javascript" src="const.js?v=20261106-3"></script>
 
   
-  <script type="text/javascript" src="helper/dbFunc.js?v=20260923-8"></script>
+  <script type="text/javascript" src="helper/dbFunc.js?v=20261216-3"></script>
   <script type="text/javascript" src="helper/mediaZoom.js?v=20260923-8"></script>
   <script type="text/javascript" src="helper/supaSync.js?v=20260923-8"></script>
   <script type="text/javascript" src="helper/helper.js?v=20261106-3"></script>
@@ -80,7 +80,7 @@
  -->
   <script type="text/javascript" src="ebooks/englab/preCourse/preCourseCtrl.js?v=20260923-8"></script>
   <script type="text/javascript" src="ebooks/englab/beginnerCourse/beginnerCourseCtrl.js?v=20260923-8"></script>
-  <script type="text/javascript" src="vocaNoted/vocaNotedCtrl.js?v=20261205-1"></script>
+  <script type="text/javascript" src="vocaNoted/vocaNotedCtrl.js?v=20261216-5"></script>
   <script type="text/javascript" src="listensrt/data/lst_data_voa.js?v=20260928-1"></script>
   <script type="text/javascript" src="listensrt/data/lst_data_selaa.js?v=20260928-1"></script>
   <script type="text/javascript" src="listensrt/data/lst_data_music.js?v=20260928-1"></script>
@@ -105,7 +105,7 @@
   <script type="text/javascript" src="ebooks/Friends/friendsListenCtrl.js?v=20261109-1"></script>
   <script type="text/javascript" src="ebooks/TiktokListen/tiktokListenCtrl.js?v=20261114-1"></script>
   <script type="text/javascript" src="ebooks/Nail_1/nail1ListenCtrl.js?v=20261202-1"></script>
-  <script type="text/javascript" src="indexCtrl.js?v=20261205-5"></script>
+  <script type="text/javascript" src="indexCtrl.js?v=20261216-2"></script>
   <script type="text/javascript" src="vocaNoted/configUICtrl.js?v=20261104-1"></script>
   
 </head>
@@ -203,7 +203,7 @@
 
         <div class="input-group-append">
           <button class="btn btn-sm search-action search-action-save"
-            ng-disabled="!search || !search.trim()"
+            ng-disabled="!search || !search.trim() || IsWordSavedBefore(search)"
             ng-click="saveNoted(search)">
            <i class="fa fa-bookmark" aria-hidden="true"></i><span class="sr-only">Save word</span></button>
          </div> 

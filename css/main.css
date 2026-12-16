@@ -646,6 +646,24 @@ input:focus {
   font-size: 1.1rem;
 }
 
+.noted-toolbar-actions {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+}
+
+.noted-download {
+  color: #23639a;
+  background: #edf6ff;
+  border-color: #cfe2f3;
+}
+
+.noted-download:hover {
+  color: #174c78;
+  background: #dceeff;
+  border-color: #a9cbe8;
+}
+
 .noted-delete-all {
   color: #a34b55;
   background: #fff0f1;
@@ -739,6 +757,25 @@ input:focus {
 
 .noted-word:hover {
   color: #23639a;
+}
+
+.noted-word-type {
+  margin-left: 0.35rem;
+  color: #7b8d9c;
+  font-size: 0.82rem;
+  font-style: italic;
+}
+
+.noted-word-pron {
+  margin-left: 0.35rem;
+  color: #5f7f99;
+  font-size: 0.85rem;
+}
+
+.noted-word-meaning {
+  margin-left: 0.35rem;
+  color: #7b8d9c;
+  font-size: 0.9rem;
 }
 
 .noted-empty {

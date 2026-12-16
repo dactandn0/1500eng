@@ -139,11 +139,11 @@ app.config(function ($routeProvider) {
 			controller: 'configUICtrl'
 		})
 		.when('/vocaNoted', {
-			templateUrl: 'vocaNoted/vocaNoted.html?v=20261205-1',
+			templateUrl: 'vocaNoted/vocaNoted.html?v=20261216-2',
 			controller: 'vocaNotedCtrl'
 		})
 		.when('/wordCollect', {
-			templateUrl: 'wordCollect/wordCollect.html',
+			templateUrl: 'wordCollect/wordCollect.html?v=20261216-1',
 			controller: 'wordCollectCtrl'
 		})
 		.when('/quiz', {
@@ -315,9 +315,17 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 		};
 
 		$scope.saveNoted = function (word, isFromToastr) {
-			word = removeHtmlTags(word)
+			word = removeHtmlTags(String(word == null ? '' : word)).trim()
 			if (word.length >= 2) {
-				Helper_NoteAddWordToDB(word);
+				if (Helper_IsWordSavedBefore(word)) {
+					toastr.error("Existed. Save failed")
+					return
+				}
+				const added = Helper_NoteAddWordToDB(word);
+				if (added === false) {
+					toastr.error("Existed. Save failed")
+					return
+				}
 				try { if (typeof SupaSync_save === 'function') SupaSync_save(word, ''); } catch (e) { }
 				if ($location.path().indexOf('vocaNoted') >= 0) {
 					VocaNotedCtrl.loadArray();
@@ -329,7 +337,7 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 
 				//  if (!isFromToastr) $scope.clearSearch()
 			} else {
-				toastr.error("Existed. Save failed")
+				toastr.error("Invalid word. Save failed")
 			}
 		}
 
@@ -719,7 +727,8 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 				(canSave ? '<button class="btn btn-sm btn-success toast-save-btn" onclick="saveFromToastr()">Save</button>' : '') +
 				'</div>';
 			let toasterTimeout = toastTimeoutFor(touchedWord, isLongText);
-			if (canSave) saveFromToastVal = content;
+			// Save button chi luu dung value cua field word (khong luu content toast).
+			if (canSave) saveFromToastVal = String(touchedWord == null ? '' : touchedWord).replace(/(<([^>]+)>)/ig, '').trim();
 			const cats = Array.isArray(category) ? category : (category ? [category] : []);
 			if (cats.length) {
 				const badges = cats.map(cat => {

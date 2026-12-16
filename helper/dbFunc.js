@@ -49,6 +49,7 @@ Helper_NoteFetchDB = function()
 	{
 		let dateData = dates[i]
 		const spt =  dateData.split('#')
+		if (spt.length < 2) continue
 		const words = spt[1].split('@').filter(String)
 		if ( words.length	== 0 ) continue;
 		const json = {
@@ -61,11 +62,48 @@ Helper_NoteFetchDB = function()
 	return dataWords;
 }
 
+Helper_NoteWordKey = function(word)
+{
+	let s = String(word == null ? '' : word).replace(/(<([^>]+)>)/ig, ' ').trim();
+	if (!s) return '';
+	// Legacy saved full string ("word (n) /ipa/ meaning") -> chi so sanh headword.
+	const cut = s.search(/\s+[\(\/]/);
+	if (cut > 0) s = s.substring(0, cut);
+	// Du lieu cu co the dinh meaning tieng Viet / Google translate vao sau word.
+	const viRe = /[ăâđêôơưạảấầẩẫậắằẳẵặẹẻẽếềểễệỉịọỏốồổỗộớờởỡợụủứừửữựỳỵỷỹ]/i;
+	const parts = s.split(/\s+/);
+	for (let i = 0; i < parts.length; i++) {
+		if (viRe.test(parts[i])) {
+			s = parts.slice(0, i).join(' ');
+			break;
+		}
+	}
+	s = s.replace(/\s+[-–—|]\s+.*$/, '');
+	return s.replace(/^["'“”‘’(\[{.,!?;:\s]+|["'“”‘’)\]}.,!?;:\s]+$/g, '').replace(/\s+/g, ' ').trim().toLowerCase();
+}
+
 Helper_IsWordSavedBefore = function(word) 
 {
-  const prev = Helper_SeqNoteFetchDB().toLowerCase()
-  const rs = prev.includes(word.toLowerCase())
-  return rs
+  const target = Helper_NoteWordKey(word)
+  if (!target) return false
+
+  // Check truc tiep tren raw localStorage: tranh truong hop du lieu cu bi loi
+  // format (meaning/Google translate/ky tu phan cach) lam parse bi sai.
+  const raw = Helper_SeqNoteFetchDB().toLowerCase()
+  if (raw) {
+    const esc = target.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')
+    const re = new RegExp('(^|[^a-z0-9])' + esc + '([^a-z0-9]|$)', 'i')
+    if (re.test(raw)) return true
+  }
+
+  const days = Helper_NoteFetchDB()
+  for (let i = 0; i < days.length; i++) {
+    const words = days[i].words || []
+    for (let k = 0; k < words.length; k++) {
+      if (Helper_NoteWordKey(words[k]) === target) return true
+    }
+  }
+  return false
 } 
 
 Helper_NoteRemoveWord = function(word, date) 
@@ -102,6 +140,7 @@ Helper_NoteClearDB = function()
 // add
 Helper_NoteAddWordToDB = function(word) 
 {
+	if (Helper_IsWordSavedBefore(word)) return false;
 	let prev = Helper_SeqNoteFetchDB()
 	let arr = prev.split('|').filter(String)
 	const date = Helper_GetNow()
@@ -120,4 +159,5 @@ Helper_NoteAddWordToDB = function(word)
 	}
 
 	Helper_saveDB("vocaNotedSeq", prev);
+	return true;
 }

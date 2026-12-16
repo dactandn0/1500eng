@@ -26,7 +26,7 @@ const VOCAB_COMPUTER = {
     {"word": "laptop", "type": "n", "examples": [], "pron": "/ˈlæp.tɒp/", "meaning": "máy tính xách tay 28"},
     {"word": "merge", "type":"v", "examples": [], "pron": "/mɜːdʒ/", "meaning": "sát nhập"},
     {"word": "mice", "type": "n", "examples": [], "meaning": "plural of mouse"},
-    {"word": "monitor", "type": "n", "examples": [], "pron": "/ˈmɒn.ɪ.tər/", "meaning": "màn hình"},
+    {"word": "monitor", "type": "n, v", "examples": [], "pron": "/ˈmɒn.ɪ.tər/", "meaning": "màn hình, v. giám sát, theo dõi"},
     {"word": "mouse", "type": "n", "examples": [], "pron": "/maʊs/", "meaning": "con chuột"},
     {"word": "Mouse mat", "type": "n", "examples": [], "pron": "/ˈmaʊs ˌmæt/", "meaning": "Miếng lót chuột"},
     {"word": "mouse pad", "type": "n", "examples": [], "pron": "/ˈmaʊs pæd/", "meaning": "tấm lót chuột"},

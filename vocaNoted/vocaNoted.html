@@ -8,11 +8,19 @@
       <i class="fa fa-bookmark" aria-hidden="true"></i>
       <strong>{{dataWords.length}}</strong> saved dates
     </div>
-    <button type="button" class="btn btn-sm noted-delete-all"
-      ng-show="dataWords.length > 0"
-      ng-click="showConfirmModal('Delete all records?', $event)">
-      <i class="fa fa-trash-o" aria-hidden="true"></i> Clear library
-    </button>
+    <div class="noted-toolbar-actions">
+      <button type="button" class="btn btn-sm noted-download"
+        ng-show="dataWords.length > 0"
+        ng-click="exportNotedDoc($event)"
+        title="Tải danh sách từ đã lưu (Word)" aria-label="Download saved words Word">
+        <i class="fa fa-file-word-o" aria-hidden="true"></i> Download
+      </button>
+      <button type="button" class="btn btn-sm noted-delete-all"
+        ng-show="dataWords.length > 0"
+        ng-click="showConfirmModal('Delete all records?', $event)">
+        <i class="fa fa-trash-o" aria-hidden="true"></i> Clear library
+      </button>
+    </div>
   </div>
 
   <div id="content-to-word" title="Noted vocabulary" class="noted-library">
@@ -23,17 +31,22 @@
       </div>
       <div class="noted-word-row" ng-repeat="word in dateJson.words track by $index">
         <button type="button" class="noted-action noted-remove"
-          ng-click="showConfirmModal(word, dateJson.date)"
+          ng-click="showConfirmModal(word.raw, dateJson.date)"
           title="Remove word" aria-label="Remove word">
           <i class="fa fa-trash-o" aria-hidden="true"></i>
         </button>
-        <span class="noted-word" ng-click="wordClick($event, word)">{{word}}</span>
+        <span class="noted-word" ng-click="wordClick($event, word.word)">
+          <span class="noted-word-text">{{word.word}}</span>
+          <span class="noted-word-type" ng-if="word.type">({{word.type}})</span>
+          <span class="noted-word-pron" ng-if="word.pronunciation">{{word.pronunciation}}</span>
+          <span class="noted-word-meaning" ng-if="word.meaning">{{word.meaning}}</span>
+        </span>
         <div class="word-examples noted-word-examples"
-          ng-if="exSent[exampleKey(word)] && exampleKey(word) === openExHead">
-          <div class="word-examples-loading" ng-if="exSent[exampleKey(word)].loading">
+          ng-if="exSent[exampleKey(word.word)] && exampleKey(word.word) === openExHead">
+          <div class="word-examples-loading" ng-if="exSent[exampleKey(word.word)].loading">
             <i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Loading examples...
           </div>
-          <div class="example-sentence" ng-repeat="s in exSent[exampleKey(word)].list track by $index"
+          <div class="example-sentence" ng-repeat="s in exSent[exampleKey(word.word)].list track by $index"
             ng-click="playExample($event, s)" role="button" tabindex="0" title="Tap to listen">
             <span class="example-number">{{$index + 1}}</span>
             <span ng-bind-html="s.html"></span>
@@ -46,7 +59,7 @@
               </button>
             </div>
           </div>
-          <div class="word-examples-empty" ng-if="!exSent[exampleKey(word)].loading && !exSent[exampleKey(word)].list.length">
+          <div class="word-examples-empty" ng-if="!exSent[exampleKey(word.word)].loading && !exSent[exampleKey(word.word)].list.length">
             No examples found.
           </div>
         </div>

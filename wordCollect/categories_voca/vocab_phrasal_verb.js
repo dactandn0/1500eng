@@ -72,6 +72,7 @@ const kVerbForms = {
     relieve: { base: 'relieve', v_ing: 'relieving', v2_ed: 'relieved', v2_irregular: null, v3: 'relieved' },
     rely: { base: 'rely', v_ing: 'relying', v2_ed: 'relied', v2_irregular: null, v3: 'relied' },
     resolve: { base: 'resolve', v_ing: 'resolving', v2_ed: 'resolved', v2_irregular: null, v3: 'resolved' },
+    roll: { base: 'roll', v_ing: 'rolling', v2_ed: 'rolled', v2_irregular: null, v3: 'rolled' },
     run: { base: 'run', v_ing: 'running', v2_ed: null, v2_irregular: 'ran', v3: 'run' },
     save: { base: 'save', v_ing: 'saving', v2_ed: 'saved', v2_irregular: null, v3: 'saved' },
     set: { base: 'set', v_ing: 'setting', v2_ed: null, v2_irregular: 'set', v3: 'set' },
@@ -99,6 +100,7 @@ const VOCAB_PHRASAL_VERBS_RAW = {
     title: "Phrasal Verbs",
     color: "#ff009d",
     words: [
+        { "word": "roll out", "type": "phr.v", "examples": [], "pron": "/roʊl aʊt/", "meaning": "trình bày, công khai" },
         { "word": "break off", "type": "phr.v", "examples": [], "pron": "/breɪk ˈɒf/", "meaning": "đình chỉ, chấm dứt" },
         { "word": "break up", "type": "phr.v", "examples": [], "pron": "/breɪk ˈʌp/", "meaning": "chấm dứt mối quan hệ (tình cảm)" },
         { "word": "bring back", "type": "phr.v", "examples": [], "pron": "/brɪŋ ˈbæk/", "meaning": "gợi lại, mang trở lại" },

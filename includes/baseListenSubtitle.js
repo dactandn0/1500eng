@@ -79,6 +79,33 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 						$scope.pickLesson(list[pos]);
 					} catch (e) { }
 				};
+				// Thanh dieu huong 5 o: prev2 < prev1 < current > next1 > next2
+				$scope.lessonNav = { prev2: null, prev1: null, current: null, next1: null, next2: null };
+				function buildLessonNav() {
+					const list = $scope.lessonChoices || [];
+					const n = list.length;
+					const nav = { prev2: null, prev1: null, current: null, next1: null, next2: null };
+					if (!n) { $scope.lessonNav = nav; return; }
+					let pos = 0;
+					for (let k = 0; k < n; k++) {
+						if (list[k].i === $scope.lessonIdx) { pos = k; break; }
+					}
+					const at = function (offset) {
+						if (n >= 5) return list[(pos + offset + n * 10) % n];
+						const p = pos + offset;
+						return (p >= 0 && p < n) ? list[p] : null;
+					};
+					nav.prev2 = at(-2);
+					nav.prev1 = at(-1);
+					nav.current = list[pos] || null;
+					nav.next1 = at(1);
+					nav.next2 = at(2);
+					$scope.lessonNav = nav;
+				}
+				$scope.goLesson = function (c, ev) {
+					if (ev) { try { ev.stopPropagation(); } catch (e) { } }
+					if (c) $scope.pickLesson(c);
+				};
 				// Dieu huong dropbox bang phim tren PC: len/xuong doi highlight, Enter chon, Esc dong
 				$scope.filteredLessons = function () {
 					const q = ($scope.lessonPicker.q || '').toLowerCase().trim();
@@ -686,6 +713,7 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 					teardown();
 					$scope.lessonIdx = +i || 0;
 					$scope.lesson = $scope.lessons[$scope.lessonIdx] || null;
+					buildLessonNav();
 					// giu subIdx cu de resume (doc TRUOC khi ghi de key; doi bai khac -> resumeIdx = -1)
 					let resumeIdx = -1;
 					try {

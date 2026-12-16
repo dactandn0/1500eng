@@ -4,14 +4,29 @@
 	<div ng-include="'./includes/studyHeader.html'">
 	</div>
 	<div class="copy-toast" ng-show="copyToastMsg">{{copyToastMsg}}</div>
-	<div class="listen-groups" ng-if="groupLabel" title="Nhóm bài đang bật">
-		<span>{{groupLabel}}&nbsp;&nbsp;</span>
+	<div class="listen-groups" ng-if="lessonNav.current" title="Chuyển bài nhanh">
+		<a href class="listen-group-item listen-group-prev" ng-if="lessonNav.prev2"
+			ng-click="goLesson(lessonNav.prev2, $event)" title="{{lessonNav.prev2.title}}">{{lessonNav.prev2.title}}</a>
+		<span class="listen-group-sep" ng-if="lessonNav.prev2 && lessonNav.prev1">&lt;</span>
+		<a href class="listen-group-item listen-group-prev" ng-if="lessonNav.prev1"
+			ng-click="goLesson(lessonNav.prev1, $event)" title="{{lessonNav.prev1.title}}">{{lessonNav.prev1.title}}</a>
+		<span class="listen-group-sep" ng-if="lessonNav.prev1 && lessonNav.current">&lt;</span>
+		<span class="listen-group-item is-current" title="{{lessonNav.current.title}}">{{lessonNav.current.title}}</span>
+		<span class="listen-group-sep" ng-if="lessonNav.current && lessonNav.next1">&gt;</span>
+		<a href class="listen-group-item listen-group-next" ng-if="lessonNav.next1"
+			ng-click="goLesson(lessonNav.next1, $event)" title="{{lessonNav.next1.title}}">{{lessonNav.next1.title}}</a>
+		<span class="listen-group-sep" ng-if="lessonNav.next1 && lessonNav.next2">&gt;</span>
+		<a href class="listen-group-item listen-group-next" ng-if="lessonNav.next2"
+			ng-click="goLesson(lessonNav.next2, $event)" title="{{lessonNav.next2.title}}">{{lessonNav.next2.title}}</a>
 	</div>
 
 	<style>
-		/* chu chay ten nhom bai dang bat (gon, duoi header) */
+		/* thanh dieu huong bai: prev2 < prev1 < current > next1 > next2 */
 		.listen-groups {
-			overflow: hidden;
+			display: flex;
+			align-items: center;
+			gap: .25rem;
+			overflow-x: auto;
 			white-space: nowrap;
 			font-size: .72rem;
 			color: #a77b18;
@@ -20,15 +35,51 @@
 			border-radius: 999px;
 			padding: .15rem .6rem;
 			margin: .35rem 0;
+			-webkit-overflow-scrolling: touch;
 		}
-		.listen-groups span {
-			display: inline-block;
-			padding-left: 100%;
-			animation: groupsSlide 15s linear infinite;
+		.listen-groups::-webkit-scrollbar {
+			height: 4px;
 		}
-		@keyframes groupsSlide {
-			from { transform: translateX(0); }
-			to { transform: translateX(-100%); }
+		.listen-groups::-webkit-scrollbar-thumb {
+			background: #eadcae;
+			border-radius: 999px;
+		}
+		.listen-group-item {
+			flex: 0 0 auto;
+			max-width: 9rem;
+			overflow: hidden;
+			text-overflow: ellipsis;
+			white-space: nowrap;
+			padding: .1rem .45rem;
+			border-radius: 999px;
+			color: #a77b18;
+			text-decoration: none;
+		}
+		a.listen-group-item {
+			cursor: pointer;
+			background: #ffffff;
+			border: 1px solid #f0e8cf;
+		}
+		a.listen-group-item:hover {
+			background: #fff4c9;
+			border-color: #e5c96f;
+			color: #5f470c;
+		}
+		.listen-group-item.is-current {
+			color: #5f470c;
+			background: linear-gradient(135deg, #fff4c9 0%, #ffe9a2 100%);
+			border: 1px solid #e6c96c;
+			font-weight: 700;
+		}
+		.listen-group-sep {
+			flex: 0 0 auto;
+			color: #b9a677;
+			font-weight: 700;
+		}
+		@media (max-width: 640px) {
+			.listen-group-item {
+				max-width: 6.5rem;
+			}
 		}
 		/* toast rieng nut Copy: top-center (iPhone/man hep), tu thay the + tu tat sau 2.5s */
 		.copy-toast {

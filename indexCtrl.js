@@ -160,23 +160,23 @@ app.config(function ($routeProvider) {
 			controller: 'tflListenCtrl'
 		})
 		.when('/aef5SBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261120-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261216-1',
 			controller: 'aefListenCtrl'
 		})
 		.when('/aef5WBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261120-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261216-1',
 			controller: 'aefWbListenCtrl'
 		})
 		.when('/friendsListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261120-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261216-1',
 			controller: 'friendsListenCtrl'
 		})
 		.when('/tiktokListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261120-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261216-1',
 			controller: 'tiktokListenCtrl'
 		})
 		.when('/nail1Listen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261120-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261216-1',
 			controller: 'nail1ListenCtrl'
 		})
 		.when('/book4k', {
@@ -192,11 +192,11 @@ app.config(function ($routeProvider) {
 			controller: 'subLessonCtrl'
 		})
 		.when('/listensrt', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261120-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261216-1',
 			controller: 'listensrtCtrl'
 		})
 		.when('/', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261120-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261216-1',
 			controller: 'lptdListenCtrl'
 		})
 		.when('/spkBook', {
@@ -905,19 +905,20 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 
 		}) // viewContentLoaded
 
-
 		$scope.Export2Doc = function () {
-			const preHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Export HTML To Doc</title></head><body>";
-			const postHtml = "</body></html>";
-
 			let html = '';
 			let _DOM = document.getElementById('VocaOfEbook');
 			let title = 'voca_of_ebook';
+			// File export tu wordCollect/vocaNoted: ep style gon de giam line spacing.
+			let headStyle = '';
 			if (!$rootScope.bVocaOfEbook) {
 				_DOM = document.getElementById('content-to-word');
 				if (!_DOM) return;
 				title = _DOM.getAttribute("title") || 'lesson';
+				headStyle = "<style>body,div,p,span,b,strong,i,h1,h2,h3{font-family:'Times New Roman',serif;font-size:13pt;}p{margin:0 0 2pt 0;line-height:1.15;}h1,h2,h3{margin:4pt 0 2pt 0;line-height:1.15;}hr{margin:3pt 0;}</style>";
 			}
+			const preHtml = "<html xmlns:o='urn:schemas-microsoft-com:office:office' xmlns:w='urn:schemas-microsoft-com:office:word' xmlns='http://www.w3.org/TR/REC-html40'><head><meta charset='utf-8'><title>Export HTML To Doc</title>" + headStyle + "</head><body>";
+			const postHtml = "</body></html>";
 
 			html = title + '<hr>' + _DOM.innerHTML.replaceAll('[X]', '').replaceAll('[Ex]', '');
 			html = preHtml + html + postHtml;

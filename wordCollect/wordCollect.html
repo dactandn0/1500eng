@@ -1,16 +1,20 @@
-
 <section class="study-shell word-collect-page">
-	<div ng-include="'./includes/studyHeader.html'"
-		ng-init="studyEyebrow='VOCABULARY LAB'; studyTitle='Word Collection'; studyDescription='Browse, listen to and save useful vocabulary by topic.'; studyStatus='VOCABULARY'"></div>
+	<!-- <div ng-include="'./includes/studyHeader.html'" ng-init="studyEyebrow='VOCABULARY LAB';
+		 studyTitle='Word Collection'; 
+		 studyDescription='Browse, listen to and save useful vocabulary by topic.'; studyStatus='VOCABULARY'">
+	</div> -->
 
 	<div class="word-collect-toolbar">
 		<label class="word-search">
 			<i class="fa fa-search" aria-hidden="true"></i>
-			<input type="search" ng-model="wordSearch" ng-change="wordPage=0" placeholder="Search words or meanings..." aria-label="Search words or meanings">
+			<input type="search" ng-model="wordSearch" ng-change="wordPage=0" placeholder="Search words or meanings..."
+				aria-label="Search words or meanings">
 		</label>
 		<div class="word-collect-actions">
-			<button type="button" class="btn btn-sm btn-outline-secondary" ng-click="toggleAll()" ng-attr-aria-label="{{allCategoriesOpen ? 'Close all topics' : 'Open all topics'}}">
-				<i class="fa" ng-class="allCategoriesOpen ? 'fa-angle-double-up' : 'fa-angle-double-down'" aria-hidden="true"></i>
+			<button type="button" class="btn btn-sm btn-outline-secondary" ng-click="toggleAll()"
+				ng-attr-aria-label="{{allCategoriesOpen ? 'Close all topics' : 'Open all topics'}}">
+				<i class="fa" ng-class="allCategoriesOpen ? 'fa-angle-double-up' : 'fa-angle-double-down'"
+					aria-hidden="true"></i>
 				{{allCategoriesOpen ? 'Close all' : 'Open all'}}
 			</button>
 			<a class="btn btn-sm btn-quiz" ng-href="#!quiz">
@@ -31,13 +35,15 @@
 				<span class="category-number">{{$index + 1}}</span>
 				<span>{{category.title}}</span>
 				<small>{{category.num}} words</small>
-				<i class="fa" ng-class="acc_isShow($index) ? 'fa-chevron-up' : 'fa-chevron-down'" aria-hidden="true"></i>
+				<i class="fa" ng-class="acc_isShow($index) ? 'fa-chevron-up' : 'fa-chevron-down'"
+					aria-hidden="true"></i>
 			</a>
 		</h6>
 
 		<div class="accordion-content word-category-content" ng-if="acc_isShow($index)">
 			<div class="track-pager-bar" ng-show="wordPageCount(category) > 1">
-				<button type="button" class="track-page-btn" ng-click="wordPrevPage(category)" aria-label="Previous page">
+				<button type="button" class="track-page-btn" ng-click="wordPrevPage(category)"
+					aria-label="Previous page">
 					<i class="fa fa-chevron-left" aria-hidden="true"></i>
 				</button>
 				<span class="track-page-info">{{wordPage + 1}} / {{wordPageCount(category)}}</span>
@@ -46,12 +52,11 @@
 				</button>
 			</div>
 			<div ng-repeat="word in filteredWords(category) | limitTo:wordPageSize:(wordPage*wordPageSize)
-						track by $index"
-						ng-click="wordClick($event, word)"
-						style="cursor: pointer;"
-						class="word-row">
+						track by $index" ng-click="wordClick($event, word)" style="cursor: pointer;" class="word-row">
 				<span class="word-idx">{{wordPage*wordPageSize + $index + 1}}</span>
-				<button type="button" class="btn btn-sm btn-primary vocaNoteBtn word-row-action" ng-show="!IsWordSavedBefore(word.word)" ng-click="$event.stopPropagation(); saveNoted(word.word)" title="Save word" aria-label="Save word"><i class="fa fa-bookmark" aria-hidden="true"></i></button>
+				<button type="button" class="btn btn-sm btn-primary vocaNoteBtn word-row-action"
+					ng-show="!IsWordSavedBefore(word.word)" ng-click="$event.stopPropagation(); saveNoted(word.word)"
+					title="Save word" aria-label="Save word"><i class="fa fa-bookmark" aria-hidden="true"></i></button>
 				<span compile="word.p1" class="word-text word-text-main"></span>
 				<!-- <span compile="word.p2" ng-click="showExampleModal(word.full, $event)" class="word-text word-text-detail"></span> -->
 				<div class="word-examples" ng-if="exSent[wordHead(word.full)] && wordHead(word.full) === openExHead">
@@ -66,12 +71,14 @@
 						<div class="example-lesson-meta" ng-if="s.fromLesson">
 							<span class="example-lesson-note">* from lesson</span>
 							<button type="button" class="example-lesson-btn" ng-if="s.route"
-								ng-click="openExampleLesson($event, s)" title="Open lesson: {{s.lessonTitle || 'lesson'}}">
+								ng-click="openExampleLesson($event, s)"
+								title="Open lesson: {{s.lessonTitle || 'lesson'}}">
 								<i class="fa fa-external-link" aria-hidden="true"></i> Open
 							</button>
 						</div>
 					</div>
-					<div class="word-examples-empty" ng-if="!exSent[wordHead(word.full)].loading && !exSent[wordHead(word.full)].list.length">
+					<div class="word-examples-empty"
+						ng-if="!exSent[wordHead(word.full)].loading && !exSent[wordHead(word.full)].list.length">
 						No examples found.
 					</div>
 				</div>
@@ -80,4 +87,3 @@
 		</div>
 	</div>
 </section>
-  

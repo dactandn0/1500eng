@@ -2,18 +2,21 @@
 
 <!DOCTYPE html>
 <html>
+
 <head>
   <title>Home</title>
   <link rel="icon" type="image/x-icon" href="fav.png">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
-	<script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-sanitize.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-sanitize.js"></script>
   <script src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.min.js"></script>
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.4.0/css/font-awesome.css" integrity="sha512-DD6Lm09YDHzhW3K4eLJ9Y7sFrBwtCF+KuSWOLYFqKsZ6RX4ifCu9vWqM4R+Uy++aBWe6wD4csgQRzGKp5vP6tg==" crossorigin="anonymous" referrerpolicy="no-referrer" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.4.0/css/font-awesome.css"
+    integrity="sha512-DD6Lm09YDHzhW3K4eLJ9Y7sFrBwtCF+KuSWOLYFqKsZ6RX4ifCu9vWqM4R+Uy++aBWe6wD4csgQRzGKp5vP6tg=="
+    crossorigin="anonymous" referrerpolicy="no-referrer" />
 
-  <script src = "https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
+  <script src="https://ajax.googleapis.com/ajax/libs/jquery/3.4.0/jquery.min.js"></script>
 
   <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/css/bootstrap.min.css">
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@4.6.1/dist/js/bootstrap.min.js"></script>
@@ -30,7 +33,7 @@
 
   <script type="text/javascript" src="const.js?v=20261106-3"></script>
 
-  
+
   <script type="text/javascript" src="helper/dbFunc.js?v=20261216-3"></script>
   <script type="text/javascript" src="helper/mediaZoom.js?v=20260923-8"></script>
   <script type="text/javascript" src="helper/supaSync.js?v=20260923-8"></script>
@@ -48,7 +51,7 @@
   <script type="text/javascript" src="modal/modalCtrl.js?v=20260923-8"></script>
   <script type="text/javascript" src="includes/audioCtrl.js?v=20260928-1"></script>
   <script type="text/javascript" src="includes/audioLoopRadioCtrl.js?v=20260923-8"></script>
-  
+
   <script type="text/javascript" src="wordCollect/categories_voca/load_all.js?v=20261205-5"></script>
   <script type="text/javascript" src="wordCollect/vocabulary.js?v=20261205-4"></script>
   <script type="text/javascript" src="wordCollect/wordCollectCtrl.js?v=20261205-5"></script>
@@ -66,11 +69,11 @@
   <script type="text/javascript" src="ebooks/tiktok/tiktokCtrl.js?v=20260923-8"></script>
   <script type="text/javascript" src="media/mediaCtrl.js?v=20260923-8"></script>
   <script type="text/javascript" src="ebooks/writingvol5/writingvol5Ctrl.js?v=20260923-8"></script>
-  
+
   <script type="text/javascript" src="ebooks/complete/completeCtrl.js?v=20260923-8"></script>
   <script type="text/javascript" src="subLesson/subLessonCtrl.js?v=20260923-8"></script>
-  
-   <!--
+
+  <!--
   <script type="text/javascript" src="ebooks/bridge/bridgeLCtrl.js?v=20260923-8"></script>
   <script type="text/javascript" src="ebooks/bridge/bridgeRCtrl.js?v=20260923-8"></script>
   
@@ -107,36 +110,48 @@
   <script type="text/javascript" src="ebooks/Nail_1/nail1ListenCtrl.js?v=20261202-1"></script>
   <script type="text/javascript" src="indexCtrl.js?v=20261216-2"></script>
   <script type="text/javascript" src="vocaNoted/configUICtrl.js?v=20261104-1"></script>
-  
+
 </head>
 
 <body ng-app="myApp">
-    <div ng-controller="indexCtrl" class="container mt-4" ng-cloak>
+  <div ng-controller="indexCtrl" class="container mt-4" ng-cloak>
 
-  <nav class="navbar navbar-expand-lg fixed-top navbar-light app-navbar">
-    <a class="navbar-brand mr-auto" ng-href="#/!"><i class="fa fa-lg fa-language"></i></a>
-    <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-      <span class="navbar-toggler-icon"></span>
-    </button>
+    <nav class="navbar navbar-expand-lg fixed-top navbar-light app-navbar">
+      <a class="navbar-brand mr-auto" ng-href="#/!"><i class="fa fa-lg fa-language"></i></a>
+      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent"
+        aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
 
-    <div class="collapse navbar-collapse" id="navbarSupportedContent">
-      <ul class="navbar-nav ml-auto flex-wrap">
-        <!-- <li class="nav-item"><a class="nav-link" ng-href="#!f2f">Face</a></li> -->
-        <li class="nav-item"><a class="nav-link" ng-href="#!wordCollect">Word Collect</a></li>
-        <li class="nav-item"><a class="nav-link" ng-href="#!quiz">Quiz</a></li>
-        <!-- <li class="nav-item"><a class="nav-link" ng-href="#!spkBook">[S]Books</a></li> -->
-        <!-- <li class="nav-item"><a class="nav-link" ng-href="#!tocg">TOCG</a></li> -->
-        <!-- <li class="nav-item"><a class="nav-link" ng-href="#!lrat">[L]LRAT</a></li> -->
-        <!-- <li class="nav-item"><a class="nav-link" ng-href="#!beginnerCourse">EngLabBegin</a></li> -->
-        <li class="nav-item dropdown"> 
-          <a class="nav-link dropdown-toggle" id="subEbooksDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            Ebooks
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="subEbooksDropdown">
-            <a class="dropdown-item" ng-href="#!completeL">Complete</a>
-            <a class="dropdown-item" ng-href="#!tiktok">TikTok</a>
-            <a class="dropdown-item" ng-href="#!book4k">Oxford4k</a>
-           <!--  <a class="dropdown-item" ng-href="#!bridgeL">Bridge</a>
+      <div class="collapse navbar-collapse" id="navbarSupportedContent">
+        <ul class="navbar-nav ml-auto flex-wrap">
+
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="vocaCollectAndStorage" role="button" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
+              Voca
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="vocaCollectAndStorage">
+              <a class="dropdown-item" ng-href="#!wordCollect">Collect</a>
+              <a class="dropdown-item" ng-href="#!vocaNoted">Stored</a>
+              <a class="dropdown-item" ng-href="#!quiz">Quiz</a>
+            </div>
+          </li>
+          <!-- <li class="nav-item"><a class="nav-link" ng-href="#!f2f">Face</a></li> -->
+          <!-- <li class="nav-item"><a class="nav-link" ng-href="#!spkBook">[S]Books</a></li> -->
+          <!-- <li class="nav-item"><a class="nav-link" ng-href="#!tocg">TOCG</a></li> -->
+          <!-- <li class="nav-item"><a class="nav-link" ng-href="#!lrat">[L]LRAT</a></li> -->
+          <!-- <li class="nav-item"><a class="nav-link" ng-href="#!beginnerCourse">EngLabBegin</a></li> -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="subEbooksDropdown" role="button" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
+              Ebooks
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="subEbooksDropdown">
+              <a class="dropdown-item" ng-href="#!completeL">Complete</a>
+              <a class="dropdown-item" ng-href="#!tiktok">TikTok</a>
+              <a class="dropdown-item" ng-href="#!book4k">Oxford4k</a>
+              <!--  <a class="dropdown-item" ng-href="#!bridgeL">Bridge</a>
             
             <a class="dropdown-item" ng-href="#!barron600L">Barron600</a>
             <a class="dropdown-item" ng-href="#!sampleSpeaking">Speaking</a> 
@@ -144,172 +159,152 @@
 
             <a class="dropdown-item" ng-href="#!preCourse">EngLabPre</a>
              -->
-            <!-- <a class="dropdown-item" ng-href="#!writingvol5">WritingVol5</a> -->
-          
-          </div>
-        </li>
+              <!-- <a class="dropdown-item" ng-href="#!writingvol5">WritingVol5</a> -->
 
-        <li class="nav-item dropdown">
-          <a class="nav-link dropdown-toggle"
-          id="subSubtitleDropdown" role="button" data-toggle="dropdown"
-          aria-haspopup="true" aria-expanded="false">
-            Subtitles
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="subSubtitleDropdown">
-            <a class="dropdown-item" ng-href="#!listensrt">ListenSrt</a>
-            <a class="dropdown-item" ng-href="#!tflListen">TFL</a>
-            <a class="dropdown-item" ng-href="#!aef5SBListen">AEF5SB</a>
-            <a class="dropdown-item" ng-href="#!aef5WBListen">AEF5WB</a>
-            <a class="dropdown-item" ng-href="#!friendsListen">Friends</a>
-            <a class="dropdown-item" ng-href="#!tiktokListen">TikTok</a>
-            <a class="dropdown-item" ng-href="#!nail1Listen">Nail 1</a>
-          </div>
-        </li>
+            </div>
+          </li>
 
-        <li class="nav-item "><a class="nav-link" ng-href="#!subLesson">Lesson</a></li>
-        <!-- <li class="nav-item "><a class="nav-link" ng-href="#!lptdListen">LptdListen</a></li> -->
-        <li class="nav-item "><a class="nav-link" ng-href="#!media">Media</a></li>
-        <li class="nav-item dropdown">
-        	<a class="nav-link dropdown-toggle" id="subNotedDropdown" role="button" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-            User
-          </a>
-          <div class="dropdown-menu dropdown-menu-right" aria-labelledby="subNotedDropdown">
-            <a class="dropdown-item" ng-href="#!vocaNoted">Saved-Words</a>
-            <!-- <a class="dropdown-item" ng-href="#!ebookNoted">Ebooks</a> -->
-            <a class="dropdown-item" ng-href="#!configUI">Setting</a>
-            <!-- <a class="dropdown-item" ng-href="#!unreal">UE</a> -->
-          </div>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="subSubtitleDropdown" role="button" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
+              Subtitles
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="subSubtitleDropdown">
+              <a class="dropdown-item" ng-href="#!listensrt">ListenSrt</a>
+              <a class="dropdown-item" ng-href="#!tflListen">TFL</a>
+              <a class="dropdown-item" ng-href="#!aef5SBListen">AEF5SB</a>
+              <a class="dropdown-item" ng-href="#!aef5WBListen">AEF5WB</a>
+              <a class="dropdown-item" ng-href="#!friendsListen">Friends</a>
+              <a class="dropdown-item" ng-href="#!tiktokListen">TikTok</a>
+              <a class="dropdown-item" ng-href="#!nail1Listen">Nail 1</a>
+            </div>
+          </li>
 
-        </li>
-      </ul>
-    </div>
-  </nav>
+          <li class="nav-item "><a class="nav-link" ng-href="#!subLesson">Lesson</a></li>
+          <!-- <li class="nav-item "><a class="nav-link" ng-href="#!lptdListen">LptdListen</a></li> -->
+          <li class="nav-item "><a class="nav-link" ng-href="#!media">Media</a></li>
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" id="subNotedDropdown" role="button" data-toggle="dropdown"
+              aria-haspopup="true" aria-expanded="false">
+              Config
+            </a>
+            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="subNotedDropdown">
+              <a class="dropdown-item" ng-href="#!configUI">Setting</a>
+              <!-- <a class="dropdown-item" ng-href="#!unreal">UE</a> -->
+            </div>
 
-        <div class="app-search input-group">
-        <input type="text"
-          id="searchTyping"
-          class="form-control app-search-input"
-          ng-change="searchTyping()" 
-          ng-model="search" 
-          placeholder="Search..."
-          > 
+          </li>
+        </ul>
+      </div>
+    </nav>
 
-        <div class="input-group-append">
-          <button class="btn btn-sm search-action search-action-speak"
-            ng-disabled="!search || !search.trim()"
-            ng-click="Index_Speak($event, search)">
-           <i class="fa fa-volume-up" aria-hidden="true"></i><span class="sr-only">Speak</span></button>
-         </div> 
+    <div class="app-search input-group">
+      <input type="text" id="searchTyping" class="form-control app-search-input" ng-change="searchTyping()"
+        ng-model="search" placeholder="Search...">
 
-        <div class="input-group-append">
-          <button class="btn btn-sm search-action search-action-save"
-            ng-disabled="!search || !search.trim() || IsWordSavedBefore(search)"
-            ng-click="saveNoted(search)">
-           <i class="fa fa-bookmark" aria-hidden="true"></i><span class="sr-only">Save word</span></button>
-         </div> 
+      <div class="input-group-append">
+        <button class="btn btn-sm search-action search-action-speak" ng-disabled="!search || !search.trim()"
+          ng-click="Index_Speak($event, search)">
+          <i class="fa fa-volume-up" aria-hidden="true"></i><span class="sr-only">Speak</span></button>
+      </div>
 
-        <div class="input-group-append">
-          <button class="btn btn-sm search-action search-action-sentence search-action-text"
-            ng-disabled="!search || !search.trim()"
-            ng-click="fetchSentenceSearch()" title="Find example sentences" aria-label="Find example sentences">
+      <div class="input-group-append">
+        <button class="btn btn-sm search-action search-action-save"
+          ng-disabled="!search || !search.trim() || IsWordSavedBefore(search)" ng-click="saveNoted(search)">
+          <i class="fa fa-bookmark" aria-hidden="true"></i><span class="sr-only">Save word</span></button>
+      </div>
+
+      <div class="input-group-append">
+        <button class="btn btn-sm search-action search-action-sentence search-action-text"
+          ng-disabled="!search || !search.trim()" ng-click="fetchSentenceSearch()" title="Find example sentences"
+          aria-label="Find example sentences">
           <i class="fa fa-comment-o" aria-hidden="true"></i><span>Ex</span></button>
-        </div>
-        
-        <div class="input-group-append">
-          <button class="btn btn-sm search-action search-action-clear"
-            ng-disabled="!search || !search.trim()"
-            ng-click="clearSearch()">
+      </div>
+
+      <div class="input-group-append">
+        <button class="btn btn-sm search-action search-action-clear" ng-disabled="!search || !search.trim()"
+          ng-click="clearSearch()">
           <i class="fa fa-times" aria-hidden="true"></i><span class="sr-only">Clear search</span></button>
-        </div>
-       </div> <!-- form-search -->
-
-      <section class="example-results" ng-if="sentenceSearches.length">
-        <div class="example-results-heading">
-          <span><i class="fa fa-comments-o" aria-hidden="true"></i> Example sentences</span>
-          <small>Click a sentence to listen</small>
-        </div>
-        <div class="example-sentence"
-          ng-repeat="sen in sentenceSearches | limitTo:-3 track by $index"
-          ng-click="Index_Speak($event, sen)"
-          tabindex="0"
-          role="button">
-          <span class="example-number">{{$index + 1}}</span>
-          <span ng-bind-html="sen"></span>
-          <i class="fa fa-volume-up example-sentence-icon" aria-hidden="true"></i>
-        </div>
-      </section>
-
-      <section class="vocabulary-results" ng-if="searchDataResult.length">
-        <div class="vocabulary-results-heading">
-          <span><i class="fa fa-book" aria-hidden="true"></i> Matching vocabulary</span>
-          <small>{{searchDataResult.length}} results</small>
-        </div>
-        <div class="vocabulary-row" ng-repeat="word in searchDataResult track by $index">
-          <button type="button" class="vocabulary-action vocabulary-save vocaNoteBtn"
-            ng-if="!IsWordSavedBefore(word)"
-            ng-click="saveNoted(word)"
-            title="Save word" aria-label="Save word">
-            <i class="fa fa-bookmark" aria-hidden="true"></i>
-          </button>
-          <span class="vocabulary-word" ng-click="Index_Speak($event, word)">{{word}}</span>
-        </div>
-      </section>
-
-      <section class="lesson-results" ng-if="lessonSearchResult.length">
-        <div class="lesson-results-heading">
-          <span><i class="fa fa-headphones" aria-hidden="true"></i> Matching (Click to open)</span>
-          <small>{{lessonSearchTotal}} result{{lessonSearchTotal === 1 ? '' : 's'}}</small>
-        </div>
-        <div class="lesson-row" ng-repeat="ls in lessonSearchResult track by $index" ng-click="openLessonSearch(ls)">
-          <div class="lesson-meta">
-            <span class="lesson-module">{{ls.moduleLabel}}</span>
-            <span class="lesson-title">{{ls.title}}</span>
-            <span class="lesson-snippet" ng-if="ls.snippet">{{ls.snippet}}</span>
-          </div>                                                                            
-        </div>
-      </section>
-
-      <div ng-if="$root.showFloatBtns" ng-include="'./includes/showVi.html'" ></div>
-      <div ng-include="'./includes/vocaOfEbook.html'" ></div>
-      <div ng-show="!$root.bVocaOfEbook">
-        <div class="my-3" ng-view></div>
       </div>
+    </div> <!-- form-search -->
 
-    <button
-        onclick="topFunction()" 
-        type="button"
-        class="btn btn-danger btn-floating btn-md"
-        id="btn_back_to_top"
-        >
-        <i class="fa fa-arrow-up"></i>
-	 </button>
-
-
-
-    </div> <!-- container -->
-
-    <!-- Image zoom overlay (helper/mediaZoom.js): click bat ky anh nao de phong to -->
-    <div id="imgZoomOverlay" class="img-zoom-overlay" style="display:none">
-      <button type="button" id="imgZoomClose" class="img-zoom-x" aria-label="Close">×</button>
-      <div class="img-zoom-btns">
-        <button type="button" id="imgZoomMinus" aria-label="Zoom out">−</button>
-        <button type="button" id="imgZoomPlus" aria-label="Zoom in">+</button>
+    <section class="example-results" ng-if="sentenceSearches.length">
+      <div class="example-results-heading">
+        <span><i class="fa fa-comments-o" aria-hidden="true"></i> Example sentences</span>
+        <small>Click a sentence to listen</small>
       </div>
-      <div id="imgZoomStage" class="img-zoom-stage">
-        <img id="imgZoomImg" class="img-zoom-img" alt="">
+      <div class="example-sentence" ng-repeat="sen in sentenceSearches | limitTo:-3 track by $index"
+        ng-click="Index_Speak($event, sen)" tabindex="0" role="button">
+        <span class="example-number">{{$index + 1}}</span>
+        <span ng-bind-html="sen"></span>
+        <i class="fa fa-volume-up example-sentence-icon" aria-hidden="true"></i>
       </div>
+    </section>
+
+    <section class="vocabulary-results" ng-if="searchDataResult.length">
+      <div class="vocabulary-results-heading">
+        <span><i class="fa fa-book" aria-hidden="true"></i> Matching vocabulary</span>
+        <small>{{searchDataResult.length}} results</small>
+      </div>
+      <div class="vocabulary-row" ng-repeat="word in searchDataResult track by $index">
+        <button type="button" class="vocabulary-action vocabulary-save vocaNoteBtn" ng-if="!IsWordSavedBefore(word)"
+          ng-click="saveNoted(word)" title="Save word" aria-label="Save word">
+          <i class="fa fa-bookmark" aria-hidden="true"></i>
+        </button>
+        <span class="vocabulary-word" ng-click="Index_Speak($event, word)">{{word}}</span>
+      </div>
+    </section>
+
+    <section class="lesson-results" ng-if="lessonSearchResult.length">
+      <div class="lesson-results-heading">
+        <span><i class="fa fa-headphones" aria-hidden="true"></i> Matching (Click to open)</span>
+        <small>{{lessonSearchTotal}} result{{lessonSearchTotal === 1 ? '' : 's'}}</small>
+      </div>
+      <div class="lesson-row" ng-repeat="ls in lessonSearchResult track by $index" ng-click="openLessonSearch(ls)">
+        <div class="lesson-meta">
+          <span class="lesson-module">{{ls.moduleLabel}}</span>
+          <span class="lesson-title">{{ls.title}}</span>
+          <span class="lesson-snippet" ng-if="ls.snippet">{{ls.snippet}}</span>
+        </div>
+      </div>
+    </section>
+
+    <div ng-if="$root.showFloatBtns" ng-include="'./includes/showVi.html'"></div>
+    <div ng-include="'./includes/vocaOfEbook.html'"></div>
+    <div ng-show="!$root.bVocaOfEbook">
+      <div class="my-3" ng-view></div>
     </div>
-    
-    <p style="height:15vh"></p>
+
+    <button onclick="topFunction()" type="button" class="btn btn-danger btn-floating btn-md" id="btn_back_to_top">
+      <i class="fa fa-arrow-up"></i>
+    </button>
+
+
+
+  </div> <!-- container -->
+
+  <!-- Image zoom overlay (helper/mediaZoom.js): click bat ky anh nao de phong to -->
+  <div id="imgZoomOverlay" class="img-zoom-overlay" style="display:none">
+    <button type="button" id="imgZoomClose" class="img-zoom-x" aria-label="Close">×</button>
+    <div class="img-zoom-btns">
+      <button type="button" id="imgZoomMinus" aria-label="Zoom out">−</button>
+      <button type="button" id="imgZoomPlus" aria-label="Zoom in">+</button>
+    </div>
+    <div id="imgZoomStage" class="img-zoom-stage">
+      <img id="imgZoomImg" class="img-zoom-img" alt="">
+    </div>
+  </div>
+
+  <p style="height:15vh"></p>
 </body>
 
 </html>
 
 <script>
-  $("#navbarSupportedContent a:not(.dropdown-toggle)").click(function() {
+  $("#navbarSupportedContent a:not(.dropdown-toggle)").click(function () {
     $("#navbarSupportedContent").collapse("hide");
-  });    
-  $(".navbar-brand").click(function() {
+  });
+  $(".navbar-brand").click(function () {
     $("#navbarSupportedContent").collapse("hide");
   });
 
@@ -317,4 +312,3 @@
 </script>
 
 <!-- <script type="text/javascript" src="helper/list_noted_voca_stories.js?v=20260923-8"></script> -->
-  

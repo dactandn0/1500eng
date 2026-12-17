@@ -6,8 +6,7 @@ const kPlaceholderForms = {
 };
 
 const kVerbForms = {
-    be: { base: 'be', v1_present: 'am/is/are', v_ing: 'being', v2_ed: null, v2_irregular: 'was/were', v3: 'been' },
-    bear: { base: 'bear', v_ing: 'bearing', v2_ed: null, v2_irregular: 'bore', v3: 'borne' },
+    be: { base: 'be', v1_present: 'am/is/are', v_ing: 'being', v2_ed: null, v2_irregular: 'was/were', v3: 'been' },    bear: { base: 'bear', v_ing: 'bearing', v2_ed: null, v2_irregular: 'bore', v3: 'borne' },
     boost: { base: 'boost', v_ing: 'boosting', v2_ed: 'boosted', v2_irregular: null, v3: 'boosted' },
     break: { base: 'break', v_ing: 'breaking', v2_ed: null, v2_irregular: 'broke', v3: 'broken' },
     brighten: { base: 'brighten', v_ing: 'brightening', v2_ed: 'brightened', v2_irregular: null, v3: 'brightened' },
@@ -95,6 +94,47 @@ const kVerbForms = {
     waste: { base: 'waste', v_ing: 'wasting', v2_ed: 'wasted', v2_irregular: null, v3: 'wasted' },
     work: { base: 'work', v_ing: 'working', v2_ed: 'worked', v2_irregular: null, v3: 'worked' },
 };
+
+// Tim entry trong kVerbForms theo base hoac bat ky dang chia nao (lost -> lose).
+// Chi nhan 1 tu, tra null neu khong co.
+function Helper_FindVerbInfo(word) {
+    const key = String(word == null ? '' : word).trim().toLowerCase();
+    if (!key || key.indexOf(' ') !== -1) return null;
+    if (typeof kVerbForms === 'undefined' || !kVerbForms) return null;
+    if (kVerbForms[key]) return { key: key, info: kVerbForms[key] };
+    for (const base in kVerbForms) {
+        if (!Object.prototype.hasOwnProperty.call(kVerbForms, base)) continue;
+        const info = kVerbForms[base];
+        const forms = [info.base, info.v1_present, info.v_ing, info.v2_ed, info.v2_irregular, info.v3];
+        for (let i = 0; i < forms.length; i++) {
+            const value = String(forms[i] || '').toLowerCase();
+            if (!value) continue;
+            const parts = value.split('/');
+            for (let k = 0; k < parts.length; k++) {
+                if (parts[k].trim() === key) return { key: base, info: info };
+            }
+        }
+    }
+    return null;
+}
+
+// Check 1 tu (ke ca dang chia) trong kVerbForms va tra ve chuoi chia:
+// lose/lost -> lose - lost - lost. Tra '' neu khong co trong data.
+function Helper_GetVerbFormsFromData(word) {
+    const found = Helper_FindVerbInfo(word);
+    if (!found) return '';
+    const info = found.info;
+    const base = String(info.base || found.key).trim();
+    const v2 = String(info.v2_irregular || info.v2_ed || '').trim();
+    const v3 = String(info.v3 || v2 || '').trim();
+    return [base, v2, v3].filter(Boolean).join(' - ');
+}
+
+// Tra ve dong tu goc cua 1 dang chia (lost -> lose); '' neu khong co.
+function Helper_GetVerbBase(word) {
+    const found = Helper_FindVerbInfo(word);
+    return found ? String(found.info.base || found.key).trim().toLowerCase() : '';
+}
 
 const VOCAB_PHRASAL_VERBS_RAW = {
     title: "Phrasal Verbs",

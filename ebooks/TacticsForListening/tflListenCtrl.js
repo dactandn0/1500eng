@@ -6,7 +6,7 @@ var app = angular.module("tflListenApp", ['toastr', 'baseListenApp']);
 app.directive('tflListenPage', function() {
 	return {
 		restrict: 'A',
-		templateUrl: './includes/baseListenSubtitle.html?v=20261217-4',
+		templateUrl: './includes/baseListenSubtitle.html?v=20261217-6',
 		scope: false
 	};
 });

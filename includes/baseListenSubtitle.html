@@ -369,17 +369,14 @@
 			margin-top: .15rem;
 		}
 
-		/* che do hien thi phu de: chi VI an dong EN, chi EN an text VI (giu nut star) */
+		/* che do hien thi phu de: chi VI an text EN, chi EN an text VI (giu nut star).
+		   Dung visibility de giu nguyen chieu cao dong -> danh sach khong bi giat */
 		.watch-subs.mode-vi .watch-sub-en {
-			display: none;
-		}
-
-		.watch-subs.mode-vi .watch-sub-vi {
-			margin-top: 0;
+			visibility: hidden;
 		}
 
 		.watch-subs.mode-en .watch-sub-vi-text {
-			display: none;
+			visibility: hidden;
 		}
 
 		.watch-note {
@@ -449,18 +446,17 @@
 			color: #2b579a;
 		}
 
-		/* nut 3 trang thai hien thi phu de: 0 EN+VI (nen xanh, ko chu) / 1 chi VI / 2 chi EN (chu do).
-		   width co dinh + inline-flex de toggle khong bi giat kich thuoc */
+		/* nut 3 trang thai hien thi phu de: 0 EN+VI (nen xanh) / 1 chi VI / 2 chi EN (chu do).
+		   ca 3 label luon render, chi an bang visibility -> toggle khong bi giat width */
 		.watch-mode-toggle {
-			display: inline-flex;
-			align-items: center;
-			justify-content: center;
-			flex: 0 0 2.7rem;
-			width: 2.7rem;
+			display: inline-grid;
+			grid-template-columns: auto;
+			grid-template-rows: auto;
+			place-items: center;
+			flex: 0 0 auto;
 			min-width: 2.7rem;
-			max-width: 2.7rem;
-			padding-left: 0;
-			padding-right: 0;
+			padding-left: .45rem;
+			padding-right: .45rem;
 			box-sizing: border-box;
 			font-weight: 700;
 			font-size: .78rem;
@@ -472,6 +468,16 @@
 			border-color: #1565c0;
 			color: #fff;
 			transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
+		}
+
+		/* moi state van render text, chi an bang visibility -> width khong doi */
+		.watch-mode-toggle .watch-mode-label {
+			grid-area: 1 / 1;
+			visibility: hidden;
+		}
+
+		.watch-mode-toggle .watch-mode-label.is-active {
+			visibility: visible;
 		}
 
 		.watch-mode-toggle:hover {
@@ -793,8 +799,9 @@
 					ng-click="cycleSubtitleMode()"
 					ng-attr-title="{{subtitleMode === 0 ? 'Hiện EN+VI' : (subtitleMode === 1 ? 'Chỉ hiện tiếng Việt' : 'Chỉ hiện tiếng Anh')}}"
 					ng-attr-aria-label="{{subtitleMode === 0 ? 'Hiện EN+VI' : (subtitleMode === 1 ? 'Chỉ hiện tiếng Việt' : 'Chỉ hiện tiếng Anh')}}">
-					<span
-						ng-bind="subtitleMode === 0 ? 'en+vi' : (subtitleMode === 1 ? 'vi' : (subtitleMode === 2 ? 'en' : ''))"></span>
+					<span class="watch-mode-label" ng-class="{'is-active': subtitleMode === 0}">en+vi</span>
+					<span class="watch-mode-label" ng-class="{'is-active': subtitleMode === 1}">vi</span>
+					<span class="watch-mode-label" ng-class="{'is-active': subtitleMode === 2}">en</span>
 
 				</button>
 				<button type="button" class="watch-toggle watch-touch-toggle" ng-if="lesson.subs && lesson.subs.length"
@@ -822,7 +829,7 @@
 		<div class="watch-subs" ng-show="!showScript && lesson.subs && lesson.subs.length"
 			ng-class="{'mode-vi': subtitleMode === 1, 'mode-en': subtitleMode === 2}">
 			<div class="watch-subs-inner">
-				<div class="watch-sub-empty" ng-if="starOnly && !hasStarredSubs()">Chưa có dòng nào được đánh dấu star.
+				<div class="watch-sub-empty" ng-if="starOnly && !hasStarredSubs()">No subtitles found.
 				</div>
 				<div class="watch-sub-wrap" ng-repeat="sub in lesson.subs track by $index">
 					<div class="watch-sub" id="wsub{{$index}}" ng-class="{'is-active': $index === curIdx,

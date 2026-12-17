@@ -160,23 +160,23 @@ app.config(function ($routeProvider) {
 			controller: 'tflListenCtrl'
 		})
 		.when('/aef5SBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
 			controller: 'aefListenCtrl'
 		})
 		.when('/aef5WBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
 			controller: 'aefWbListenCtrl'
 		})
 		.when('/friendsListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
 			controller: 'friendsListenCtrl'
 		})
 		.when('/tiktokListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
 			controller: 'tiktokListenCtrl'
 		})
 		.when('/nail1Listen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
 			controller: 'nail1ListenCtrl'
 		})
 		.when('/book4k', {
@@ -192,11 +192,11 @@ app.config(function ($routeProvider) {
 			controller: 'subLessonCtrl'
 		})
 		.when('/listensrt', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
 			controller: 'listensrtCtrl'
 		})
 		.when('/', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
 			controller: 'lptdListenCtrl'
 		})
 		.when('/spkBook', {
@@ -549,35 +549,43 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 				'</span><span class="toast-hint-value">' + (allowHtml ? text : escapeToastText(text)) + '</span></div>'
 		}
 
+		// Lay phan type trong "word (type) ..." cua searchData (vd "lose (v) ..." -> "v").
+		function getTypeFromWordFull(wordFull) {
+			const plain = (typeof Helper_RemoveHTMLtag === 'function')
+				? Helper_RemoveHTMLtag(String(wordFull || ''))
+				: String(wordFull || '');
+			const m = plain.match(/\(([^)]*)\)/);
+			return m ? m[1].trim() : '';
+		}
+
 		getVocaFromDB = function (touchedWord) {
 			// chuan hoa de tra dict: trim + lowercase + bo dau cau dinh kem
 			// (vd dau cau "Almond" hay cuoi cau "almond." van match "almond")
 			const lookup = String(touchedWord == null ? '' : touchedWord).trim().toLowerCase()
 				.replace(/^['"“”‘’\s.,!?;:()\[\]]+|['"“”‘’\s.,!?;:()\[\]]+$/g, '');
+			// Neu touch dang chia (lost) -> tra ve dong tu goc (lose) de lay data + dang chia.
+			const verbBase = (typeof Helper_GetVerbBase === 'function') ? Helper_GetVerbBase(lookup) : '';
 			const wordSynonyms = (typeof getWordSynonym === 'function') ? getWordSynonym(lookup) : ''
 			const wordFamily = (typeof getWordFamily === 'function') ? getWordFamily(lookup) : ''
 			const wordSameSounds = (typeof getWordSameSound === 'function') ? getWordSameSound(lookup) : ''
 			const wordAntonymText = (typeof formatAntonymToastText === 'function') ? formatAntonymToastText(lookup) : ''
 			const wordAntonyms = wordAntonymText ? escapeToastText(wordAntonymText).replace(/\n/g, '<br>') : ''
-			const hintHtml = (wordFamily || wordSynonyms || wordSameSounds || wordAntonyms)
-				? '<div class="toast-hints">' +
-				wordHintRow('Family', wordFamily) +
-				wordHintRow('Synonyms', wordSynonyms, true) +
-				wordHintRow('Antonyms', wordAntonyms, true) +
-				wordHintRow('Same sound', wordSameSounds) +
-				'</div>'
-				: ''
 
 			let json_full = ''
 			let found = false
 			let hitCount = 0
 			let totalHits = 0
+			const typeList = []
 			for (let i = 0; i < searchData.length; i++) {
 				const wordFull = searchData[i]
 				const word = Helper_GetVocaFromWordFull(wordFull).toLowerCase();
 				// console.log("searchData: " + wordFull + " -> " + word)
-				if (word === lookup || Helper_IsFormOfWord(word, lookup)) {
+				if (word === lookup || (verbBase && word === verbBase) ||
+					Helper_IsFormOfWord(word, lookup) ||
+					(verbBase && Helper_IsFormOfWord(word, verbBase))) {
 					totalHits++
+					const typeText = getTypeFromWordFull(wordFull)
+					if (typeText && typeList.indexOf(typeText) === -1) typeList.push(typeText)
 					if (hitCount < 2) {
 						json_full += (hitCount > 0 ? '<br>' : '') + '- ' + wordFull
 						hitCount++
@@ -585,6 +593,22 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 					found = true
 				}
 			}
+
+			// Dong tu: chi hien dang chia khi type co "v"/"verb" (khong tim thay type -> coi nhu dong tu).
+			const verbForms = (typeof Helper_GetVerbFormsFromData === 'function')
+				? Helper_GetVerbFormsFromData(lookup) : ''
+			const hasVerbType = typeList.some(function (t) { return /\b(v|verb)\b/i.test(t) })
+			const showVerbForms = !!verbForms && (hasVerbType || !typeList.length)
+
+			const hintHtml = (showVerbForms || wordFamily || wordSynonyms || wordSameSounds || wordAntonyms)
+				? '<div class="toast-hints">' +
+				(showVerbForms ? wordHintRow('Verb', verbForms) : '') +
+				wordHintRow('Family', wordFamily) +
+				wordHintRow('Synonyms', wordSynonyms, true) +
+				wordHintRow('Antonyms', wordAntonyms, true) +
+				wordHintRow('Same sound', wordSameSounds) +
+				'</div>'
+				: ''
 
 			if (json_full.includes('(count/uncount)')) {
 				json_full = json_full.replace('(count/uncount)', '');

@@ -17,6 +17,7 @@ const VOCAB_UNCATEGORIZED = {
     {"word": "draft", "type": "n", "examples": [], "pron": "/drɑːft/", "meaning": "bản thảo, phác thảo"},
     {"word": "finalise", "type": "v", "examples": [], "pron": "/ˈfaɪnəlaɪz/", "meaning": "kết thúc, hoàn thành"},
     {"word": "shortlist", "type": "v", "examples": [], "pron": "/ˈʃɔːt.lɪst/", "meaning": "lọc ra, chọn lọc"},
+    {"word": "lose", "type": "v", "examples": [], "pron": "/ləʊz/", "meaning": "mất, thất bại, thua"},
     
     
   

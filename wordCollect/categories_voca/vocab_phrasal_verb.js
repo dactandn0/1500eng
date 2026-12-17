@@ -159,7 +159,7 @@ const VOCAB_IDIOMS_RAW = {
         { "word": "at least", "type": "idm", "examples": [], "pron": "/ət liːst/", "meaning": "ít nhất, dù sao thì (điều an ủi là...)" },
         { "word": "break the news", "type": "idm", "examples": [], "pron": "/breɪk ðə nuːz/", "meaning": "báo tin (thường là tin quan trọng hoặc tin xấu)" },
         // lesson2
-                { "word": "change one's mind", "type": "idm", "examples": [], "pron": "/tʃeɪndʒ wʌnz maɪnd/", "meaning": "thay đổi ý kiến hoặc quyết định" },
+        { "word": "change one's mind", "type": "idm", "examples": [], "pron": "/tʃeɪndʒ wʌnz maɪnd/", "meaning": "thay đổi ý kiến hoặc quyết định" },
         { "word": "cost an arm and a leg", "type": "idm", "examples": [], "pron": "/kɔːst ən ɑːrm ənd ə leɡ/", "meaning": "đắt cắt cổ, tốn rất nhiều tiền" },
         { "word": "dead-end job", "type": "idm", "examples": [], "pron": "/ˌded ˈend dʒɑːb/", "meaning": "công việc bế tắc, không có cơ hội thăng tiến" },
         { "word": "easier said than done", "type": "idm", "examples": [], "pron": "/ˈiː.zi.ər sed ðæn dʌn/", "meaning": "nói thì dễ, làm mới khó" },
@@ -173,7 +173,7 @@ const VOCAB_IDIOMS_RAW = {
         { "word": "if worse comes to worst", "type": "idm", "examples": [], "pron": "/ɪf wɜːrs kʌmz tə wɜːrst/", "meaning": "trong trường hợp xấu nhất" },
         { "word": "keep one's chin up", "type": "idm", "examples": [], "pron": "/kiːp wʌnz tʃɪn ʌp/", "meaning": "giữ tinh thần lạc quan, ngẩng cao đầu" },
         // other
-                { "word": "keep one's cool", "type": "idm", "examples": [], "pron": "/kiːp wʌnz kuːl/", "meaning": "giữ bình tĩnh" },
+        { "word": "keep one's cool", "type": "idm", "examples": [], "pron": "/kiːp wʌnz kuːl/", "meaning": "giữ bình tĩnh" },
         { "word": "last resort", "type": "idm", "examples": [], "pron": "/ˌlæst rɪˈzɔːrt/", "meaning": "phương án cuối cùng, giải pháp sau cùng" },
         { "word": "live from hand to mouth", "type": "idm", "examples": [], "pron": "/lɪv frəm hænd tə maʊθ/", "meaning": "sống chật vật, làm đủ ăn qua ngày" },
         { "word": "look on the bright side", "type": "idm", "examples": [], "pron": "/lʊk ɑːn ðə braɪt saɪd/", "meaning": "nhìn vào mặt tích cực, lạc quan" },
@@ -205,6 +205,9 @@ const VOCAB_COLLOCATIONS_RAW = {
     title: "Collocations",
     color: "#7700ff",
     words: [
+        { word: "take care of", "type": "verb phrase", "examples": [], "pron": "/teɪk kɛər əv/", "meaning": "chăm sóc, quan tâm (người)" },
+        { word: "care about", "type": "v", "examples": [], "pron": "/teɪk kɛər əv/", "meaning": "chăm sóc, quan tâm (người)" },
+        { word: "interested in", "type": "v", "examples": [], "pron": "/ˈɪn.trə.stɪd ɪn/", "meaning": "quan tâm, hứng thú với (sự vật/việc)" },
         { word: 'a ball of string', meaning: 'một cuộn dây' },
         { word: 'a bar of chocolate', meaning: 'một thanh sô-cô-la' },
         { word: 'a bottle of water', meaning: 'một chai nước' },
@@ -369,7 +372,7 @@ const VOCAB_COLLOCATIONS_RAW = {
         { word: 'grab some coffee', meaning: 'làm một ly cà phê' },
         { word: 'great deal of time', meaning: 'rất nhiều thời gian' },
         // Bổ sung từ EnglishClub (collocations-common.php)
-                                { word: 'have a bath', meaning: 'đi tắm bồn' },
+        { word: 'have a bath', meaning: 'đi tắm bồn' },
         { word: 'have a drink', meaning: 'uống một ly / đồ uống' },
         { word: 'have a good time', meaning: 'vui vẻ, có khoảng thời gian vui' },
         { word: 'have a haircut', meaning: 'cắt tóc' },
@@ -524,6 +527,8 @@ const VOCAB_COLLOCATIONS_RAW = {
     ]
 };
 
+// Tra ve [{ name, generated }]: generated = true la dang chia dong tu (tu sinh),
+// false la cum goc (base) -> chi cum goc duoc render o wordCollect.
 function expandCollocationNames(list, verbMap) {
     const seen = Object.create(null);
     const out = [];
@@ -540,14 +545,20 @@ function expandCollocationNames(list, verbMap) {
         const forms = info
             ? Object.keys(info)
                 .filter(function (k) { return k !== 'v2_ed' || info[k]; })
-                .map(function (k) { return info[k]; })
-                .filter(Boolean)
-                .flatMap(function (v) { return v.indexOf('/') !== -1 ? v.split('/') : [v]; })
-                .map(function (v) { return rest ? (v + ' ' + rest) : v; })
-            : [clean];
+                .map(function (k) {
+                    const value = info[k];
+                    if (!value) return [];
+                    const isBase = (k === 'base');
+                    const values = value.indexOf('/') !== -1 ? value.split('/') : [value];
+                    return values.map(function (v) {
+                        return { name: rest ? (v + ' ' + rest) : v, generated: !isBase };
+                    });
+                })
+                .flatMap(function (arr) { return arr; })
+            : [{ name: clean, generated: false }];
 
         forms.forEach(function (item) {
-            const key = item.toLowerCase();
+            const key = item.name.toLowerCase();
             if (!seen[key]) {
                 seen[key] = true;
                 out.push(item);
@@ -562,36 +573,37 @@ function expandPhraseVariants(phrase, verbMap, placeholderMap) {
     const clean = String(phrase || '').trim();
     if (!clean) return [];
 
-    // Bước 1: Bung động từ đầu cụm qua kVerbForms (giữ nguyên phần đuôi như "to be found")
+    // Buoc 1: Bung dong tu dau cum qua kVerbForms (giu nguyen phan duoi).
+    // Moi item: { name, generated } - generated=true la dang chia, se bi an khi render.
     let variants = expandCollocationNames(clean, verbMap);
 
-    // Bước 2: Bung các placeholder (someone's, one's, someone, yourself) qua kPlaceholderForms
+    // Buoc 2: Bung cac placeholder (someone's, one's, someone, yourself) qua kPlaceholderForms.
+    // Cum goc luon duoc giu lai (generated=false) de render; ban thay the la tu sinh.
     Object.keys(placeholderMap || {}).forEach(function (token) {
         const replacements = placeholderMap[token];
         if (!Array.isArray(replacements) || !replacements.length) return;
 
         const escaped = token.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
-        const regex = new RegExp('\\b' + escaped + '\\b', 'gi');
+        const testRe = new RegExp('\\b' + escaped + '\\b', 'i');
+        const replaceRe = new RegExp('\\b' + escaped + '\\b', 'gi');
         const next = [];
         const seen = Object.create(null);
 
         variants.forEach(function (item) {
-            if (regex.test(item)) {
-                replacements.forEach(function (rep) {
-                    const replaced = item.replace(regex, rep);
-                    const key = replaced.toLowerCase();
-                    if (!seen[key]) {
-                        seen[key] = true;
-                        next.push(replaced);
-                    }
-                });
-            } else {
-                const key = item.toLowerCase();
+            const baseKey = item.name.toLowerCase();
+            if (!seen[baseKey]) {
+                seen[baseKey] = true;
+                next.push(item);
+            }
+            if (!testRe.test(item.name)) return;
+            replacements.forEach(function (rep) {
+                const replaced = item.name.replace(replaceRe, rep);
+                const key = replaced.toLowerCase();
                 if (!seen[key]) {
                     seen[key] = true;
-                    next.push(item);
+                    next.push({ name: replaced, generated: true });
                 }
-            }
+            });
         });
 
         variants = next;
@@ -615,12 +627,22 @@ function buildVocabCollection(rawConfig, options) {
         if (!phrase) return;
 
         const names = expandPhraseVariants(phrase, kVerbForms, kPlaceholderForms);
-        names.forEach(function (name) {
+        names.forEach(function (entry) {
+            const name = String(entry && entry.name || '').trim();
+            if (!name) return;
             const key = name.toLowerCase();
-            if (seen[key]) return;
-            seen[key] = true;
+            if (seen[key] !== undefined) {
+                // Trung: uu tien hien thi ban goc (base) hon ban dong tu tu sinh.
+                const exist = out[seen[key]];
+                if (exist && exist.hiddenRender && !entry.generated) {
+                    delete exist.hiddenRender;
+                    exist.word = name;
+                }
+                return;
+            }
+            seen[key] = out.length;
 
-            out.push({
+            const word = {
                 word: name,
                 type: defaultType,
                 examples: Array.isArray(item.examples) ? item.examples.slice() : [],
@@ -629,7 +651,10 @@ function buildVocabCollection(rawConfig, options) {
                 category_name: title,
                 color: color,
                 noun: Boolean(opts.noun)
-            });
+            };
+            // Dang chia dong tu -> an khoi wordCollect html + khong tinh length.
+            if (entry.generated) word.hiddenRender = true;
+            out.push(word);
         });
     });
 

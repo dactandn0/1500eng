@@ -36,7 +36,6 @@ const VOCAB_FAMILY = {
     {"word": "stepchild", "type": "n", "examples": [], "pron": "/ˈstɛptʃaɪld/", "meaning": "con riêng"},
     {"word": "stepfather", "type": "n", "examples": [], "pron": "/ˈstɛpfɑː.ðər/", "meaning": "cha dượng"},
     {"word": "stepmother", "type": "n", "examples": [], "pron": "/ˈstɛpmʌð.ər/", "meaning": "mẹ kế"},
-    {"word": "take care of", "type": "verb phrase", "examples": [], "pron": "/teɪk kɛər əv/", "meaning": "chăm sóc, quan tâm"},
     {"word": "uncle", "type": "n", "examples": [], "pron": "/ˈʌŋ.kəl/", "meaning": "chú, cậu,…"},
   ]
 };

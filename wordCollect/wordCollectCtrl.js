@@ -387,7 +387,9 @@ $scope.preProcess = function () {
 	$scope.totalWords = 0;
 	for (let k = 0; k < kSTORIES.length; k++) {
 		const story = kSTORIES[k];
-		const words = Array.isArray(story.words) ? story.words.map(Helper_VocaWordToSlice) : [];
+		const words = Array.isArray(story.words)
+			? story.words.filter(function (w) { return !(w && w.hiddenRender); }).map(Helper_VocaWordToSlice)
+			: [];
 		$scope.storyTitles.push({
 			title: story.title,
 			num: words.length,

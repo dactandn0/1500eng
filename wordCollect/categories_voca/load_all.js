@@ -73,7 +73,7 @@ document.write('<script src="wordCollect/categories_voca/vocab_body_parts.js?v=2
 document.write('<script src="wordCollect/categories_voca/vocab_special_words.js?v=20261205-2" type="text/javascript"></script>');
 
 document.write('<script src="wordCollect/categories_voca/vocab_nail.js?v=20261205-3" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/vocab_phrasal_verb.js?v=20261205-4" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/vocab_phrasal_verb.js?v=20261217-1" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/kVegetable.js?v=20261205-3" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/kClothAccessory.js?v=20261205-3" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/kExpressions.js?v=20261205-1" type="text/javascript"></script>');

@@ -4,29 +4,15 @@
 	<div ng-include="'./includes/studyHeader.html'">
 	</div>
 	<div class="copy-toast" ng-show="copyToastMsg">{{copyToastMsg}}</div>
-	<div class="listen-groups" ng-if="lessonNav.current" title="Chuyển bài nhanh">
-		<a href class="listen-group-item listen-group-prev" ng-if="lessonNav.prev2"
-			ng-click="goLesson(lessonNav.prev2, $event)" title="{{lessonNav.prev2.title}}">{{lessonNav.prev2.title}}</a>
-		<span class="listen-group-sep" ng-if="lessonNav.prev2 && lessonNav.prev1">&lt;</span>
-		<a href class="listen-group-item listen-group-prev" ng-if="lessonNav.prev1"
-			ng-click="goLesson(lessonNav.prev1, $event)" title="{{lessonNav.prev1.title}}">{{lessonNav.prev1.title}}</a>
-		<span class="listen-group-sep" ng-if="lessonNav.prev1 && lessonNav.current">&lt;</span>
-		<span class="listen-group-item is-current" title="{{lessonNav.current.title}}">{{lessonNav.current.title}}</span>
-		<span class="listen-group-sep" ng-if="lessonNav.current && lessonNav.next1">&gt;</span>
-		<a href class="listen-group-item listen-group-next" ng-if="lessonNav.next1"
-			ng-click="goLesson(lessonNav.next1, $event)" title="{{lessonNav.next1.title}}">{{lessonNav.next1.title}}</a>
-		<span class="listen-group-sep" ng-if="lessonNav.next1 && lessonNav.next2">&gt;</span>
-		<a href class="listen-group-item listen-group-next" ng-if="lessonNav.next2"
-			ng-click="goLesson(lessonNav.next2, $event)" title="{{lessonNav.next2.title}}">{{lessonNav.next2.title}}</a>
+	<div class="listen-groups">
+		<span class="ml-1 watch-now" ng-if="lesson && lesson.subs[curIdx]">{{subtitleMode === 1 ?
+			(lesson.subs[curIdx].vi || lesson.subs[curIdx].en) : lesson.subs[curIdx].en}}</span>
 	</div>
 
 	<style>
-		/* thanh dieu huong bai: prev2 < prev1 < current > next1 > next2 */
+		/* chu chay cau phu de dang phat (gon, duoi header) */
 		.listen-groups {
-			display: flex;
-			align-items: center;
-			gap: .25rem;
-			overflow-x: auto;
+			overflow: hidden;
 			white-space: nowrap;
 			font-size: .72rem;
 			color: #a77b18;
@@ -35,52 +21,32 @@
 			border-radius: 999px;
 			padding: .15rem .6rem;
 			margin: .35rem 0;
-			-webkit-overflow-scrolling: touch;
 		}
-		.listen-groups::-webkit-scrollbar {
-			height: 4px;
+
+		/* span co the mang class .watch-now (overflow:hidden, ellipsis, ml-1)
+		   -> ghi de de chu khong bi cat va khong lech khoang chay.
+		   Dung them selector span.watch-now de thang .watch-now.watch-anim */
+		.listen-groups span,
+		.listen-groups span.watch-now {
+			display: inline-block;
+			padding-left: 100%;
+			margin-left: 0 !important;
+			overflow: visible;
+			text-overflow: clip;
+			animation: groupsSlide 6s linear infinite;
+			will-change: transform;
 		}
-		.listen-groups::-webkit-scrollbar-thumb {
-			background: #eadcae;
-			border-radius: 999px;
-		}
-		.listen-group-item {
-			flex: 0 0 auto;
-			max-width: 9rem;
-			overflow: hidden;
-			text-overflow: ellipsis;
-			white-space: nowrap;
-			padding: .1rem .45rem;
-			border-radius: 999px;
-			color: #a77b18;
-			text-decoration: none;
-		}
-		a.listen-group-item {
-			cursor: pointer;
-			background: #ffffff;
-			border: 1px solid #f0e8cf;
-		}
-		a.listen-group-item:hover {
-			background: #fff4c9;
-			border-color: #e5c96f;
-			color: #5f470c;
-		}
-		.listen-group-item.is-current {
-			color: #5f470c;
-			background: linear-gradient(135deg, #fff4c9 0%, #ffe9a2 100%);
-			border: 1px solid #e6c96c;
-			font-weight: 700;
-		}
-		.listen-group-sep {
-			flex: 0 0 auto;
-			color: #b9a677;
-			font-weight: 700;
-		}
-		@media (max-width: 640px) {
-			.listen-group-item {
-				max-width: 6.5rem;
+
+		@keyframes groupsSlide {
+			from {
+				transform: translateX(0);
+			}
+
+			to {
+				transform: translateX(-100%);
 			}
 		}
+
 		/* toast rieng nut Copy: top-center (iPhone/man hep), tu thay the + tu tat sau 2.5s */
 		.copy-toast {
 			position: fixed;
@@ -252,27 +218,55 @@
 		.watch-subs-inner.is-bounce-top {
 			animation: watchSubsBounceTop .22s cubic-bezier(.22, .61, .36, 1);
 		}
+
 		.watch-subs-inner.is-bounce-bottom {
 			animation: watchSubsBounceBottom .22s cubic-bezier(.22, .61, .36, 1);
 		}
+
 		@keyframes watchSubsBounceTop {
-			0% { transform: translateY(0); }
-			35% { transform: translateY(5px); }
-			70% { transform: translateY(-1px); }
-			100% { transform: translateY(0); }
+			0% {
+				transform: translateY(0);
+			}
+
+			35% {
+				transform: translateY(5px);
+			}
+
+			70% {
+				transform: translateY(-1px);
+			}
+
+			100% {
+				transform: translateY(0);
+			}
 		}
+
 		@keyframes watchSubsBounceBottom {
-			0% { transform: translateY(0); }
-			35% { transform: translateY(-5px); }
-			70% { transform: translateY(1px); }
-			100% { transform: translateY(0); }
+			0% {
+				transform: translateY(0);
+			}
+
+			35% {
+				transform: translateY(-5px);
+			}
+
+			70% {
+				transform: translateY(1px);
+			}
+
+			100% {
+				transform: translateY(0);
+			}
 		}
+
 		@media (prefers-reduced-motion: reduce) {
+
 			.watch-subs-inner.is-bounce-top,
 			.watch-subs-inner.is-bounce-bottom {
 				animation: none;
 			}
 		}
+
 		.watch-sub {
 			margin-top: .2rem;
 			padding: .55rem .7rem;
@@ -325,7 +319,8 @@
 			border-color: #f0d98a;
 		}
 
-		.watch-sub.is-loop-a,.watch-sub.is-loop-b {
+		.watch-sub.is-loop-a,
+		.watch-sub.is-loop-b {
 			border-color: #2545f9;
 		}
 
@@ -372,6 +367,19 @@
 			font-size: .82rem;
 			/* color: #8b857b; */
 			margin-top: .15rem;
+		}
+
+		/* che do hien thi phu de: chi VI an dong EN, chi EN an text VI (giu nut star) */
+		.watch-subs.mode-vi .watch-sub-en {
+			display: none;
+		}
+
+		.watch-subs.mode-vi .watch-sub-vi {
+			margin-top: 0;
+		}
+
+		.watch-subs.mode-en .watch-sub-vi-text {
+			display: none;
 		}
 
 		.watch-note {
@@ -441,52 +449,49 @@
 			color: #2b579a;
 		}
 
+		/* nut 3 trang thai: 0 EN+VI (nen xanh, ko chu) / 1 chi VI / 2 chi EN (chu do).
+		   width co dinh + inline-flex de toggle khong bi giat kich thuoc */
 		.watch-touch-toggle {
+			display: inline-flex;
+			align-items: center;
+			justify-content: center;
+			flex: 0 0 2.7rem;
+			width: 2.7rem;
 			min-width: 2.7rem;
+			max-width: 2.7rem;
+			padding-left: 0;
+			padding-right: 0;
+			box-sizing: border-box;
 			font-weight: 700;
-			letter-spacing: .04em;
-			transition: background .2s ease, color .2s ease, border-color .2s ease,
-				box-shadow .2s ease, transform .15s ease;
-		}
-
-		.watch-touch-toggle.is-on {
-			background: linear-gradient(135deg, #ff1515 0%, #e67e22 100%);
-			border-color: #c9650f;
+			font-size: .78rem;
+			line-height: 1.2;
+			letter-spacing: 0;
+			text-align: center;
+			white-space: nowrap;
+			background: #1e88e5;
+			border-color: #1565c0;
 			color: #fff;
-			box-shadow: 0 0 0 2px rgba(230, 126, 34, .18), 0 2px 8px rgba(230, 126, 34, .38);
-			transform: translateY(-1px);
+			transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
 		}
 
-		.watch-touch-toggle.is-on span {
-			text-shadow: 0 1px 1px rgba(0, 0, 0, .16);
-		}
-
-		.watch-touch-toggle.is-s {
-			background: linear-gradient(135deg, #1f9d55 0%, #38c172 100%);
-			border-color: #178044;
+		.watch-touch-toggle:hover {
 			color: #fff;
-			box-shadow: 0 0 0 2px rgba(31, 157, 85, .16), 0 2px 8px rgba(31, 157, 85, .32);
-			transform: translateY(-1px);
 		}
 
-		.watch-touch-toggle.is-s span {
-			text-shadow: 0 1px 1px rgba(0, 0, 0, .16);
+		.watch-touch-toggle.is-mode-vi,
+		.watch-touch-toggle.is-mode-en {
+			background: #fffdf7;
+			border-color: #f0b6b6;
+			color: #e02424;
+		}
+
+		.watch-touch-toggle.is-mode-vi:hover,
+		.watch-touch-toggle.is-mode-en:hover {
+			color: #e02424;
 		}
 
 		.watch-touch-toggle:active {
-			transform: translateY(0) scale(.96);
-		}
-
-		.watch-touch-toggle.is-shake {
-			animation: watchTouchShake .32s ease;
-		}
-
-		@keyframes watchTouchShake {
-			0%, 100% { transform: translateY(-1px) translateX(0) rotate(0); }
-			20% { transform: translateY(-1px) translateX(-2px) rotate(-3deg); }
-			40% { transform: translateY(-1px) translateX(2px) rotate(3deg); }
-			60% { transform: translateY(-1px) translateX(-1.5px) rotate(-2deg); }
-			80% { transform: translateY(-1px) translateX(1.5px) rotate(2deg); }
+			opacity: .85;
 		}
 
 		.watch-now {
@@ -666,7 +671,8 @@
 				<input class="setting-select" style="width:100%;" ng-model="lessonPicker.q"
 					ng-focus="lessonPicker.open = true; lessonPicker.active = 0" ng-blur="closeLessonDrop()"
 					ng-change="lessonPicker.open = true; lessonPicker.active = 0" ng-keydown="lessonKey($event)"
-					ng-click="selectAllLesson($event)" placeholder="Find lession..." aria-label="Tim bai" autocomplete="off">
+					ng-click="selectAllLesson($event)" placeholder="Find lession..." aria-label="Tim bai"
+					autocomplete="off">
 				<div class="lesson-drop" ng-show="lessonPicker.open">
 					<div class="lesson-drop-item"
 						ng-class="{'is-active': c.i === lessonIdx, 'is-hover': $index === lessonPicker.active}"
@@ -677,45 +683,50 @@
 			<div class="watch-audio-row" ng-if="lesson.type !== 'youtube' && isAudio"
 				ng-class="{'has-star-filter': lesson.subs && lesson.subs.length}">
 				<audio id="watchAudio" controls preload="metadata"></audio>
-				<button type="button" class="watch-toggle watch-star-filter"
-					ng-if="lesson.subs && lesson.subs.length"
+				<button type="button" class="watch-toggle watch-star-filter" ng-if="lesson.subs && lesson.subs.length"
 					ng-class="{'is-on': starOnly}" ng-click="toggleStarOnly($event)"
 					ng-attr-title="{{starOnly ? 'Hiện tất cả phụ đề' : 'Chỉ hiện phụ đề đã lưu (star)'}}"
 					ng-attr-aria-pressed="{{starOnly ? 'true' : 'false'}}" aria-label="Only starred subtitles">
 					<i class="fa" ng-class="{'fa-star': starOnly, 'fa-star-o': !starOnly}" aria-hidden="true"></i>
 				</button>
-				<button type="button" class="watch-toggle watch-subs-scroll"
-					ng-if="lesson.subs && lesson.subs.length"
-					ng-click="scrollSubsTop($event)"
-					title="Lên phụ đề đầu" aria-label="Scroll to first subtitle">
+				<button type="button" class="watch-toggle watch-subs-scroll" ng-if="lesson.subs && lesson.subs.length"
+					ng-click="scrollSubsTop($event)" title="Lên phụ đề đầu" aria-label="Scroll to first subtitle">
 					<i class="fa fa-arrow-up" aria-hidden="true"></i>
 				</button>
-				<button type="button" class="watch-toggle watch-subs-scroll"
-					ng-if="lesson.subs && lesson.subs.length"
-					ng-click="scrollSubsBottom($event)"
-					title="Xuống phụ đề cuối" aria-label="Scroll to last subtitles">
+				<button type="button" class="watch-toggle watch-subs-scroll" ng-if="lesson.subs && lesson.subs.length"
+					ng-click="scrollSubsBottom($event)" title="Xuống phụ đề cuối" aria-label="Scroll to last subtitles">
 					<i class="fa fa-arrow-down" aria-hidden="true"></i>
 				</button>
-				<button type="button" class="watch-toggle watch-doc-btn"
-					ng-if="lesson.subs && lesson.subs.length"
-					ng-click="exportLessonDoc($event)"
-					title="Tải bài học (Word)" aria-label="Download lesson Word">
+				<button type="button" class="watch-toggle watch-doc-btn" ng-if="lesson.subs && lesson.subs.length"
+					ng-click="exportLessonDoc($event)" title="Tải bài học (Word)" aria-label="Download lesson Word">
 					<i class="fa fa-file-word-o" aria-hidden="true"></i>
 				</button>
 			</div>
 			<div class="watch-row-btns watch-row-btns-left">
-				<button type="button" class="watch-toggle" ng-click="stepLesson($event, -1)" title="Bai truoc" aria-label="Previous lesson">‹</button>
-				<button type="button" class="watch-toggle" ng-click="stepLesson($event, 1)" title="Bai sau" aria-label="Next lesson">›</button>
+				<button type="button" class="watch-toggle" ng-click="stepLesson($event, -1)" title="Bai truoc"
+					aria-label="Previous lesson">‹</button>
+				<button type="button" class="watch-toggle" ng-click="stepLesson($event, 1)" title="Bai sau"
+					aria-label="Next lesson">›</button>
 			</div>
-			<span class="ml-1 watch-now" ng-if="lesson && lesson.subs[curIdx]">▶ {{lesson.subs[curIdx].en}}</span>
+
 			<div class="watch-row-btns">
-				<button type="button" class="watch-toggle" ng-if="lesson.subs && lesson.subs.length" ng-click="copySubs($event)"
+				<button type="button" class="watch-toggle watch-touch-toggle" ng-if="lesson.subs && lesson.subs.length"
+					ng-class="{'is-mode-vi': subtitleMode === 1, 'is-mode-en': subtitleMode === 2}"
+					ng-click="cycleSubtitleMode()"
+					ng-attr-title="{{subtitleMode === 0 ? 'Hiện EN+VI' : (subtitleMode === 1 ? 'Chỉ hiện tiếng Việt' : 'Chỉ hiện tiếng Anh')}}"
+					ng-attr-aria-label="{{subtitleMode === 0 ? 'Hiện EN+VI' : (subtitleMode === 1 ? 'Chỉ hiện tiếng Việt' : 'Chỉ hiện tiếng Anh')}}">
+					<span ng-bind="subtitleMode === 0 ? 'en+vi' : (subtitleMode === 1 ? 'vi' : (subtitleMode === 2 ? 'en' : ''))"></span>
+
+				</button>
+
+				<button type="button" class="watch-toggle" ng-if="lesson.subs && lesson.subs.length"
+					ng-click="copySubs($event)"
 					ng-attr-title="{{copyLabel() === 'A+B' ? 'Copy all subtitles in A-B' : 'Copy all subtitles'}}"
 					aria-label="Copy subtitles">
 					<i class="fa fa-copy" aria-hidden="true"></i>&nbsp;{{copyLabel()}}
 				</button>
-				<button type="button" class="watch-toggle" ng-if="lesson.subs && lesson.subs.length" ng-class="{'is-on': loopMode === 'range'}"
-					ng-click="toggleRangeLoop($event)"
+				<button type="button" class="watch-toggle" ng-if="lesson.subs && lesson.subs.length"
+					ng-class="{'is-on': loopMode === 'range'}" ng-click="toggleRangeLoop($event)"
 					ng-attr-title="{{loopMode === 'range' ? (loopB < 0 ? 'Chọn dòng B cho đoạn lặp' : 'Tắt lặp A-B (×' + loopCount + ')') : 'Lặp đoạn A-B'}}"
 					aria-label="Loop range A-B">
 					<span ng-bind="rangeLoopLabel()"></span>
@@ -726,66 +737,61 @@
 					<i class="fa fa-file-text-o" aria-hidden="true"></i>
 				</button>
 
-				<button type="button" class="watch-toggle" ng-if="lesson.subs && lesson.subs.length" ng-class="{'is-on': follow}" ng-click="toggleFollow()"
-					title="Auto follow" aria-label="Auto follow">
+				<button type="button" class="watch-toggle" ng-if="lesson.subs && lesson.subs.length"
+					ng-class="{'is-on': follow}" ng-click="toggleFollow()" title="Auto follow" aria-label="Auto follow">
 					<i class="fa fa-magnet" aria-hidden="true"></i>
 				</button>
 
-				<button type="button"
-					class="watch-toggle watch-touch-toggle"
-					ng-if="lesson.subs && lesson.subs.length"
-					ng-class="{'is-on': touchSpeech, 'is-s': !touchSpeech}"
-					ng-click="toggleTouchSpeech()"
-					title="Touch word/sentence"
-					aria-label="Touch word/sentence"
-					ng-attr-aria-pressed="{{touchSpeech ? 'true' : 'false'}}">
-					<span ng-bind="touchSpeech ? 'W' : 'S'"></span>
-				</button>
 			</div>
 		</div>
 
 		<div class="watch-script" ng-if="showScript && lessonNotes !== ''">{{lessonNotes}}</div>
-		<div class="watch-subs" ng-show="!showScript && lesson.subs && lesson.subs.length">
+		<div class="watch-subs" ng-show="!showScript && lesson.subs && lesson.subs.length"
+			ng-class="{'mode-vi': subtitleMode === 1, 'mode-en': subtitleMode === 2}">
 			<div class="watch-subs-inner">
-			<div class="watch-sub-empty" ng-if="starOnly && !hasStarredSubs()">Chưa có dòng nào được đánh dấu star.</div>
-			<div class="watch-sub-wrap" ng-repeat="sub in lesson.subs track by $index">
-			<div class="watch-sub" id="wsub{{$index}}"
-				ng-class="{'is-active': $index === curIdx,
+				<div class="watch-sub-empty" ng-if="starOnly && !hasStarredSubs()">Chưa có dòng nào được đánh dấu star.
+				</div>
+				<div class="watch-sub-wrap" ng-repeat="sub in lesson.subs track by $index">
+					<div class="watch-sub" id="wsub{{$index}}" ng-class="{'is-active': $index === curIdx,
 					'is-loop-a': loopMode === 'range' && loopA === $index,
 					'is-loop-b': loopMode === 'range' && loopB === $index,
 					'is-loop-range': loopMode === 'range' && loopB >= 0 && $index >= loopStart && $index <= loopEnd}"
-				ng-if="!starOnly || isStarred($index)"
-				ng-click="seekSub(sub, $event)" role="button"
-				tabindex="0">
-				<div class="watch-sub-top">
-					<div class="watch-sub-main">
-						<div class="watch-sub-en" compile="subtitleDisplayHtml(sub)"
-							ng-click="subtitleWordSpeech($event, sub)"></div>
-						<div class="watch-sub-vi">
-							<button type="button" class="quiz-speak star-btn watch-time" ng-class="{'is-on': isStarred($index)}"
-							ng-click="toggleStar($event, $index)" title="Lưu dòng này" aria-label="Save line">{{$index+1}}</button>
-							{{sub.vi}}
+						ng-if="!starOnly || isStarred($index)" ng-click="seekSub(sub, $event)" role="button"
+						tabindex="0">
+						<div class="watch-sub-top">
+							<div class="watch-sub-main">
+								<div class="watch-sub-en" compile="subtitleDisplayHtml(sub)"
+									ng-click="subtitleWordSpeech($event, sub)"></div>
+								<div class="watch-sub-vi">
+									<button type="button" class="quiz-speak star-btn watch-time"
+										ng-class="{'is-on': isStarred($index)}" ng-click="toggleStar($event, $index)"
+										title="Lưu dòng này" aria-label="Save line">{{$index+1}}</button>
+									<span class="watch-sub-vi-text">{{sub.vi}}</span>
+								</div>
+							</div>
+							<div class="watch-sub-actions">
+								<button type="button" class="quiz-speak watch-loop-btn"
+									ng-class="{'is-on': loopMode === 'line' && loopIdx === $index}"
+									ng-click="toggleLoop($event, $index)"
+									ng-attr-title="{{loopMode === 'line' && loopIdx === $index ? 'Tắt lặp lần ' + (loopCount + 1) : 'Lặp dòng này'}}"
+									aria-label="Loop line">
+									<i class="fa fa-repeat" aria-hidden="true"></i>
+									<span class="watch-loop-count"
+										ng-if="loopMode === 'line' && loopIdx === $index">{{loopCount + 1}}</span>
+								</button>
+								<button type="button" class="quiz-speak" ng-click="showVi($event, sub)"
+									title="Xem nghĩa Việt" aria-label="Nghĩa Việt">vi</button>
+								<button type="button" class="quiz-speak" ng-class="{'is-on': openNoteIdx === $index}"
+									ng-if="sub.note" ng-click="toggleNote($event, $index)" title="Xem note"
+									aria-label="Note"><span class="fa fa-file-text-o"
+										aria-hidden="true"></span></button>
+								<!-- [Note] -->
+							</div>
 						</div>
-					</div>
-					<div class="watch-sub-actions">
-						<button type="button" class="quiz-speak watch-loop-btn" ng-class="{'is-on': loopMode === 'line' && loopIdx === $index}"
-							ng-click="toggleLoop($event, $index)"
-							ng-attr-title="{{loopMode === 'line' && loopIdx === $index ? 'Tắt lặp lần ' + (loopCount + 1) : 'Lặp dòng này'}}"
-							aria-label="Loop line">
-							<i class="fa fa-repeat" aria-hidden="true"></i>
-							<span class="watch-loop-count" ng-if="loopMode === 'line' && loopIdx === $index">{{loopCount + 1}}</span>
-						</button>
-						<button type="button" class="quiz-speak" ng-click="showVi($event, sub)"
-							title="Xem nghĩa Việt" aria-label="Nghĩa Việt">vi</button>
-						<button type="button" class="quiz-speak" ng-class="{'is-on': openNoteIdx === $index}"
-							ng-if="sub.note" ng-click="toggleNote($event, $index)" title="Xem note"
-							aria-label="Note"><span class="fa fa-file-text-o" aria-hidden="true"></span></button>
-						<!-- [Note] -->
+						<div class="watch-note" ng-class="{'open': openNoteIdx === $index}" ng-if="sub.note">
+							{{sub.note}}</div>
 					</div>
 				</div>
-				<div class="watch-note" ng-class="{'open': openNoteIdx === $index}" ng-if="sub.note">{{sub.note}}</div>
-			</div>
-			</div>
 			</div>
 		</div>
 	</div>

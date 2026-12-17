@@ -47,7 +47,7 @@ function Helper_GetVerbBase(word) {
 }
 
 const VOCAB_PHRASAL_VERBS_RAW = {
-    title: "Phrasal Verbs",
+    title: "P.Verb",
     color: "#ff009d",
     words: [
         { "word": "roll out", "type": "phr.v", "examples": [], "pron": "/roʊl aʊt/", "meaning": "trình bày, công khai" },
@@ -101,7 +101,7 @@ const VOCAB_PHRASAL_VERBS_RAW = {
 
 // idiom (thành ngữ)
 const VOCAB_IDIOMS_RAW = {
-    title: "Idioms",
+    title: "Id.",
     color: "#7700ff",
     words: [
         { "word": "about to", "type": "idm", "examples": [], "pron": "/əˈbaʊt tuː/", "meaning": "sắp sửa, chuẩn bị làm gì (ngay tức thì)" },
@@ -152,7 +152,7 @@ const VOCAB_IDIOMS_RAW = {
 };
 
 const VOCAB_COLLOCATIONS_RAW = {
-    title: "Collocations",
+    title: "C.",
     color: "#7700ff",
     words: [
         { word: "take care of", "type": "verb phrase", "examples": [], "pron": "/teɪk kɛər əv/", "meaning": "chăm sóc, quan tâm (người)" },

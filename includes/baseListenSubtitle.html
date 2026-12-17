@@ -307,8 +307,8 @@
 		}
 
 		.watch-sub.is-active {
-			background: #c1ddf1;
-			border-color: #2545f9;
+			background: #dce8f5;
+			border-color: #ccd1ec;
 		}
 
 		.watch-sub {
@@ -359,8 +359,13 @@
 		}
 
 		.watch-sub.is-active .watch-sub-en {
-			color: #000000;
-			font-weight: 500;
+			color: #0f172a;
+			background-color: #f1f1ef;
+			padding-left: 3px;
+			padding-right: 3px;
+			/* border-radius: 4px; */
+			box-decoration-break: clone;
+			-webkit-box-decoration-break: clone;
 		}
 
 		.watch-sub-vi {
@@ -799,9 +804,9 @@
 					ng-click="cycleSubtitleMode()"
 					ng-attr-title="{{subtitleMode === 0 ? 'Hiện EN+VI' : (subtitleMode === 1 ? 'Chỉ hiện tiếng Việt' : 'Chỉ hiện tiếng Anh')}}"
 					ng-attr-aria-label="{{subtitleMode === 0 ? 'Hiện EN+VI' : (subtitleMode === 1 ? 'Chỉ hiện tiếng Việt' : 'Chỉ hiện tiếng Anh')}}">
-					<span class="watch-mode-label" ng-class="{'is-active': subtitleMode === 0}">en+vi</span>
-					<span class="watch-mode-label" ng-class="{'is-active': subtitleMode === 1}">vi</span>
-					<span class="watch-mode-label" ng-class="{'is-active': subtitleMode === 2}">en</span>
+					<span class="watch-mode-label" ng-class="{'is-active': subtitleMode === 0}">EN+VI</span>
+					<span class="watch-mode-label" ng-class="{'is-active': subtitleMode === 1}">VI</span>
+					<span class="watch-mode-label" ng-class="{'is-active': subtitleMode === 2}">EN</span>
 
 				</button>
 				<button type="button" class="watch-toggle watch-touch-toggle" ng-if="lesson.subs && lesson.subs.length"

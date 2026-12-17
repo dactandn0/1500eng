@@ -11,6 +11,7 @@ sync_watch.py - pipeline 1 lenh cho module Watch:
 Dung:
     python listensrt/sync_watch.py                      # quet + transcribe + sync
     python listensrt/sync_watch.py --sync-only           # chi sync .srt co san -> data.js
+    python listensrt/sync_watch.py --transcribe-only     # chi tao .srt cho file thieu, khong sync data
     python listensrt/sync_watch.py --force               # lam lai tu dau
     python listensrt/sync_watch.py --model small --lang en
 
@@ -522,6 +523,8 @@ def main():
     ap.add_argument('--order-start', type=int, default=None,
                     help='danh order tu so nay, tang dan theo file')
     ap.add_argument('--sync-only', action='store_true', help='chi sync .srt co san, khong transcribe')
+    ap.add_argument('--transcribe-only', action='store_true',
+                    help='chi transcribe file thieu .srt, khong sync vao data js')
     ap.add_argument('--split', action='append', default=[],
                     help='tach data theo folder: DIR:FILE:CONST (lap lai cho moi nhom). '
                          'Mac dinh: music:lst_data_music.js:LISTEN_DATA_MUSIC, '
@@ -566,7 +569,7 @@ def main():
         check_ffmpeg()
         # entry da co subs trong data + khong .srt -> giu, khong transcribe lai.
         # (data tach nhieu file nhom -> gom tu cac file lst_data_*.js)
-        _splits_early = [parse_split(s) for s in a.split] or DEFAULT_SPLITS
+        _splits_early = [] if a.transcribe_only else ([parse_split(s) for s in a.split] or DEFAULT_SPLITS)
         _data_dir_early = os.path.dirname(os.path.abspath(a.data_js))
         old_keep_main = {}
         try:
@@ -590,10 +593,10 @@ def main():
                     continue
                 print('📄 %s: EN .srt rong/hong -> transcribe lai' % vf)
             stem_main = os.path.splitext(os.path.basename(vf))[0]
-            if not a.force and old_keep_main.get(stem_main, {}).get('finished'):
+            if not a.transcribe_only and not a.force and old_keep_main.get(stem_main, {}).get('finished'):
                 print('🔒 %s: data_finished=1 -> bo qua transcribe + srt' % vf)
                 continue
-            if not os.path.exists(srt_en) and not a.force \
+            if not a.transcribe_only and not os.path.exists(srt_en) and not a.force \
                     and old_keep_main.get(stem_main, {}).get('has_subs'):
                 print('📌 %s: khong co .srt nhung data da co subs -> giu, khong transcribe' % vf)
                 continue
@@ -613,6 +616,9 @@ def main():
             write_srt(srt_en, segs)
             print('   EN: %d dong' % len(segs))
             print('   🎉 xong %s' % vf)
+
+    if a.transcribe_only:
+        return
 
     splits = [parse_split(s) for s in a.split] or DEFAULT_SPLITS
     sync_data(a.data_js, a.media_dir, videos_all, a.gap,

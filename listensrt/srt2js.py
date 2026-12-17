@@ -77,6 +77,29 @@ def js_str(s):
     return "'" + s.replace('\\', '\\\\').replace("'", "\\'") + "'"
 
 
+def entry_block(eid, title, cues, vi_list=None, typ='file', src='', bignored=0,
+                order=None, highlight=''):
+    """Tao 1 entry JS (dung cho data dang AUTO-SYNC, khong co highlight rong)."""
+    lines = ['\t{',
+             '\t\tid: %s,' % js_str(eid)]
+    if bignored is not None:
+        lines.append('\t\tbIgnored: %d,' % bignored)
+    if order is not None:
+        lines.append('\t\torder: %d,' % order)
+    lines.append('\t\ttitle: %s,' % js_str(title or eid))
+    if highlight:
+        lines.append('\t\thighlight: %s,' % js_str(normalize_highlight(highlight)))
+    lines += ['\t\ttype: %s,' % js_str(typ),
+              '\t\tsrc: %s,' % js_str(src),
+              '\t\tsubs: [']
+    for i, (t, e, text) in enumerate(cues):
+        v = vi_list[i] if vi_list is not None and i < len(vi_list) else ''
+        lines.append('\t\t\t{ t: %.2f, e: %.2f, en: %s, vi: %s },'
+                     % (t, e, js_str(text), js_str(v or '')))
+    lines += ['\t\t]', '\t},']
+    return '\n'.join(lines)
+
+
 def normalize_highlight(s):
     return ','.join(w.strip() for w in str(s or '').split(',') if w.strip())
 

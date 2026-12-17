@@ -160,23 +160,23 @@ app.config(function ($routeProvider) {
 			controller: 'tflListenCtrl'
 		})
 		.when('/aef5SBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
 			controller: 'aefListenCtrl'
 		})
 		.when('/aef5WBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
 			controller: 'aefWbListenCtrl'
 		})
 		.when('/friendsListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
 			controller: 'friendsListenCtrl'
 		})
 		.when('/tiktokListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
 			controller: 'tiktokListenCtrl'
 		})
 		.when('/nail1Listen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
 			controller: 'nail1ListenCtrl'
 		})
 		.when('/book4k', {
@@ -192,11 +192,11 @@ app.config(function ($routeProvider) {
 			controller: 'subLessonCtrl'
 		})
 		.when('/listensrt', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
 			controller: 'listensrtCtrl'
 		})
 		.when('/', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-3',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-4',
 			controller: 'lptdListenCtrl'
 		})
 		.when('/spkBook', {

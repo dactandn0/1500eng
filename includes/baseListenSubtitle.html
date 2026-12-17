@@ -449,9 +449,9 @@
 			color: #2b579a;
 		}
 
-		/* nut 3 trang thai: 0 EN+VI (nen xanh, ko chu) / 1 chi VI / 2 chi EN (chu do).
+		/* nut 3 trang thai hien thi phu de: 0 EN+VI (nen xanh, ko chu) / 1 chi VI / 2 chi EN (chu do).
 		   width co dinh + inline-flex de toggle khong bi giat kich thuoc */
-		.watch-touch-toggle {
+		.watch-mode-toggle {
 			display: inline-flex;
 			align-items: center;
 			justify-content: center;
@@ -474,24 +474,89 @@
 			transition: background .2s ease, color .2s ease, border-color .2s ease, box-shadow .2s ease;
 		}
 
-		.watch-touch-toggle:hover {
+		.watch-mode-toggle:hover {
 			color: #fff;
 		}
 
-		.watch-touch-toggle.is-mode-vi,
-		.watch-touch-toggle.is-mode-en {
+		.watch-mode-toggle.is-mode-vi,
+		.watch-mode-toggle.is-mode-en {
 			background: #fffdf7;
 			border-color: #f0b6b6;
 			color: #e02424;
 		}
 
-		.watch-touch-toggle.is-mode-vi:hover,
-		.watch-touch-toggle.is-mode-en:hover {
+		.watch-mode-toggle.is-mode-vi:hover,
+		.watch-mode-toggle.is-mode-en:hover {
 			color: #e02424;
 		}
 
-		.watch-touch-toggle:active {
+		.watch-mode-toggle:active {
 			opacity: .85;
+		}
+
+		/* nut toggle W/S (touch word/sentence) - giu nguyen hanh vi cu */
+		.watch-touch-toggle {
+			min-width: 2.7rem;
+			font-weight: 700;
+			letter-spacing: .04em;
+			transition: background .2s ease, color .2s ease, border-color .2s ease,
+				box-shadow .2s ease, transform .15s ease;
+		}
+
+		.watch-touch-toggle.is-on {
+			background: linear-gradient(135deg, #ff1515 0%, #e67e22 100%);
+			border-color: #c9650f;
+			color: #fff;
+			box-shadow: 0 0 0 2px rgba(230, 126, 34, .18), 0 2px 8px rgba(230, 126, 34, .38);
+			transform: translateY(-1px);
+		}
+
+		.watch-touch-toggle.is-on span {
+			text-shadow: 0 1px 1px rgba(0, 0, 0, .16);
+		}
+
+		.watch-touch-toggle.is-s {
+			background: linear-gradient(135deg, #1f9d55 0%, #38c172 100%);
+			border-color: #178044;
+			color: #fff;
+			box-shadow: 0 0 0 2px rgba(31, 157, 85, .16), 0 2px 8px rgba(31, 157, 85, .32);
+			transform: translateY(-1px);
+		}
+
+		.watch-touch-toggle.is-s span {
+			text-shadow: 0 1px 1px rgba(0, 0, 0, .16);
+		}
+
+		.watch-touch-toggle:active {
+			transform: translateY(0) scale(.96);
+		}
+
+		.watch-touch-toggle.is-shake {
+			animation: watchTouchShake .32s ease;
+		}
+
+		@keyframes watchTouchShake {
+
+			0%,
+			100% {
+				transform: translateY(-1px) translateX(0) rotate(0);
+			}
+
+			20% {
+				transform: translateY(-1px) translateX(-2px) rotate(-3deg);
+			}
+
+			40% {
+				transform: translateY(-1px) translateX(2px) rotate(3deg);
+			}
+
+			60% {
+				transform: translateY(-1px) translateX(-1.5px) rotate(-2deg);
+			}
+
+			80% {
+				transform: translateY(-1px) translateX(1.5px) rotate(2deg);
+			}
 		}
 
 		.watch-now {
@@ -710,15 +775,6 @@
 			</div>
 
 			<div class="watch-row-btns">
-				<button type="button" class="watch-toggle watch-touch-toggle" ng-if="lesson.subs && lesson.subs.length"
-					ng-class="{'is-mode-vi': subtitleMode === 1, 'is-mode-en': subtitleMode === 2}"
-					ng-click="cycleSubtitleMode()"
-					ng-attr-title="{{subtitleMode === 0 ? 'Hiện EN+VI' : (subtitleMode === 1 ? 'Chỉ hiện tiếng Việt' : 'Chỉ hiện tiếng Anh')}}"
-					ng-attr-aria-label="{{subtitleMode === 0 ? 'Hiện EN+VI' : (subtitleMode === 1 ? 'Chỉ hiện tiếng Việt' : 'Chỉ hiện tiếng Anh')}}">
-					<span ng-bind="subtitleMode === 0 ? 'en+vi' : (subtitleMode === 1 ? 'vi' : (subtitleMode === 2 ? 'en' : ''))"></span>
-
-				</button>
-
 				<button type="button" class="watch-toggle" ng-if="lesson.subs && lesson.subs.length"
 					ng-click="copySubs($event)"
 					ng-attr-title="{{copyLabel() === 'A+B' ? 'Copy all subtitles in A-B' : 'Copy all subtitles'}}"
@@ -731,6 +787,23 @@
 					aria-label="Loop range A-B">
 					<span ng-bind="rangeLoopLabel()"></span>
 				</button>
+
+				<button type="button" class="watch-toggle watch-mode-toggle" ng-if="lesson.subs && lesson.subs.length"
+					ng-class="{'is-mode-vi': subtitleMode === 1, 'is-mode-en': subtitleMode === 2}"
+					ng-click="cycleSubtitleMode()"
+					ng-attr-title="{{subtitleMode === 0 ? 'Hiện EN+VI' : (subtitleMode === 1 ? 'Chỉ hiện tiếng Việt' : 'Chỉ hiện tiếng Anh')}}"
+					ng-attr-aria-label="{{subtitleMode === 0 ? 'Hiện EN+VI' : (subtitleMode === 1 ? 'Chỉ hiện tiếng Việt' : 'Chỉ hiện tiếng Anh')}}">
+					<span
+						ng-bind="subtitleMode === 0 ? 'en+vi' : (subtitleMode === 1 ? 'vi' : (subtitleMode === 2 ? 'en' : ''))"></span>
+
+				</button>
+				<button type="button" class="watch-toggle watch-touch-toggle" ng-if="lesson.subs && lesson.subs.length"
+					ng-class="{'is-on': touchSpeech, 'is-s': !touchSpeech}" ng-click="toggleTouchSpeech()"
+					title="Touch word/sentence" aria-label="Touch word/sentence"
+					ng-attr-aria-pressed="{{touchSpeech ? 'true' : 'false'}}">
+					<span ng-bind="touchSpeech ? 'W' : 'S'"></span>
+				</button>
+
 
 				<button type="button" class="watch-toggle" ng-class="{'is-on': showScript}" ng-click="toggleScript()"
 					ng-if="lessonNotes" title="Show script" aria-label="Show script">

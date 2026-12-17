@@ -79,6 +79,6 @@ document.write('<script src="wordCollect/categories_voca/kClothAccessory.js?v=20
 document.write('<script src="wordCollect/categories_voca/kExpressions.js?v=20261205-1" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/kHousing.js?v=20261205-3" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_history.js?v=20261205-1" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/categories_other.js?v=20261205-6" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/categories_other.js?v=20261218-1" type="text/javascript"></script>');
 
 document.write('<script src="wordCollect/categories_voca/vocab_uncategorized.js?v=20261217-1" type="text/javascript"></script>');

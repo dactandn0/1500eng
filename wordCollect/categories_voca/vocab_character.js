@@ -1,7 +1,7 @@
 const VOCAB_CHARACTER = {
   title: "Character",
   category_name: "character",
-  color: "#8ac0c0",
+  color: "#4a6666",
   words: [
     { "word": "adapt", "type": "v", "examples": [], "pron": "/əˈdæpt/", "meaning": "thích nghi" },
     { "word": "adaptable", "type": "a", "examples": [], "pron": "/əˈdæptəbl/", "meaning": "dễ thích nghi" },

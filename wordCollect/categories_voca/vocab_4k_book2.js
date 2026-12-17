@@ -437,7 +437,6 @@ const VOCAB_4K_BOOK2 = {
     {"word": "statistic", "type": "n", "examples": [], "pron": "/stəˈtɪs.tɪk/", "meaning": "số liệu thống kê"},
     {"word": "statue", "type": "n", "examples": [], "pron": "/ˈstætʃuː/", "meaning": "tượng"},
     {"word": "steady", "type": "a, v", "examples": [], "pron": "/ˈsted.i/", "meaning": "ổn định, vững chắc"},
-    {"word": "steam", "type": "n, v", "examples": [], "pron": "/stiːm/", "meaning": "hơi nước, hấp"},
     {"word": "stock", "type": "n", "examples": [], "meaning": "cổ phiếu, hàng hóa"},
     {"word": "stream", "type": "n", "examples": [], "pron": "/striːm/", "meaning": "suối"},
     {"word": "stretch", "type": "v, n", "examples": [], "pron": "/stretʃ/", "meaning": "kéo giãn, vươn người, trải dài"},

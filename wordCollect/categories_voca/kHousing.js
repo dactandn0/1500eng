@@ -16,7 +16,6 @@ const kHousing = {
     { "word": "condominium", "type": "n", "examples": [], "pron": "/kənˈdɒmɪniəm/", "meaning": "chung cư" },
     { "word": "convenient", "type": "a", "examples": [], "pron": "/kənˈviːniənt/", "meaning": "thuận tiện" },
     { "word": "cosmopolitan", "type": "a", "examples": [], "pron": "/kɑːzməˈpɑːlɪtən/", "meaning": "quốc tế" },
-    { "word": "Cottage", "pron": "/ˈkɑː.tɪdʒ/", "type": "n", "examples": [], "meaning": "nhà nhỏ ở vùng quê / nhà tranh" },
     { "word": "detached house", "type": "n", "examples": [], "pron": "/dɪˈtætʃt ˈhaʊs/", "meaning": "nhà biệt lập" },
     { "word": "Duplex", "pron": "/ˈduː.pleks/", "type": "n", "examples": [], "meaning": "nhà song lập (2 hộ chung 1 khối nhà)" },
     { "word": "Flat", "type": "n, a", "examples": [], "pron": "/flæt/", "meaning": "phẳng, n. căn hộ" },

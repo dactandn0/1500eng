@@ -1,7 +1,6 @@
 const VOCAB_SCHOOL_SUPPLIES = {
-  title: "school supplies",
+  title: "School Supplies",
   words: [
-    { "word": "backpack", "type": "n", "examples": [], "pron": "/ˈbækpækər/", "meaning": "ba lô" },
     { "word": "beaker", "type": "n", "examples": [], "pron": "/ˈbiː.kər/", "meaning": "cốc bêse" },
     { "word": "binder", "type": "n", "examples": [], "pron": "/ˈbaɪn.dər/", "meaning": "bìa rời (báo, tạp chí)" },
     { "word": "Board", "type": "n", "examples": [], "pron": "/bɔːd/", "meaning": "Bảng" },

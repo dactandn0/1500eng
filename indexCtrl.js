@@ -755,10 +755,12 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 			if (canSave) saveFromToastVal = String(touchedWord == null ? '' : touchedWord).replace(/(<([^>]+)>)/ig, '').trim();
 			const cats = Array.isArray(category) ? category : (category ? [category] : []);
 			if (cats.length) {
+				const manyCats = cats.length > 2;
+				const badgeSize = manyCats ? ';font-size:.7rem' : '';
 				const badges = cats.map(cat => {
 					const catColor = cat.color || '#ee02e2';
-					return '<span class="hl-category-badge" style="color:' + escapeToastText(catColor) + ';font-weight:600">[' + escapeToastText(cat.name) + ']</span>';
-				}).join('');
+					return '<span class="hl-category-badge" style="color:' + escapeToastText(catColor) + ';font-weight:600' + badgeSize + '">[' + escapeToastText(cat.name) + ']</span>';
+				}).join(' ');
 				content = badges + '<br>' + content;
 			}
 

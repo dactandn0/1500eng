@@ -385,7 +385,6 @@ const VOCAB_4K_BOOK1 = {
     { "word": "scan", "type": "v, n", "examples": [], "pron": "/skæn/", "meaning": "quét, xem lướt, sự quét" },
     { "word": "scare", "type": "v, n", "examples": [], "pron": "/sker/", "meaning": "làm hoảng sợ, sự sợ hãi" },
     { "word": "schedule", "type": "n, v", "examples": [], "pron": "/ˈskedʒ.uːl/", "meaning": "lịch trình, lên lịch" },
-    { "word": "season", "type": "n, v", "examples": [], "pron": "/ˈsiː.zən/", "meaning": "mùa, nêm gia vị" },
     { "word": "secret", "type": "a, n", "examples": [], "pron": "/ˈsiː.krət/", "meaning": "bí mật" },
     { "word": "section", "type": "n", "examples": [], "pron": "/ˈsek.ʃən/", "meaning": "phần, mục, khu vực" },
     { "word": "sense", "type": "n, v", "examples": [], "pron": "/sens/", "meaning": "giác quan, ý nghĩa, cảm nhận" },

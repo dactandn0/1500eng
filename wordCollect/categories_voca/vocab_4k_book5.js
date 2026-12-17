@@ -376,7 +376,6 @@ const VOCAB_4K_BOOK5 = {
     {"word": "participant", "type": "n", "examples": [], "pron": "/pɑːrˈtɪs.ə.pənt/", "meaning": "người tham gia"},
     {"word": "peculiar", "type": "a", "examples": [], "pron": "/pɪˈkjuːl.jər/", "meaning": "kỳ lạ, lập dị, riêng biệt/đặc thù"},
     {"word": "pedestrian", "type": "n, a", "examples": [], "pron": "/pəˈdes.tri.ən/", "meaning": "người đi bộ, tầm thường/tẻ nhạt"},
-    {"word": "peel", "type": "v, n", "examples": [], "pron": "/piːl/", "meaning": "gọt vỏ, bóc vỏ, bong tróc, vỏ (trái cây/rau củ)"},
     {"word": "peninsula", "type": "n", "examples": [], "pron": "/pəˈnɪn.sə.lə/", "meaning": "bán đảo"},
     {"word": "perceive", "type": "v", "examples": [], "pron": "/pərˈsiːv/", "meaning": "nhận thức, cảm nhận, nhận thấy"},
     {"word": "perception", "type": "n", "examples": [], "pron": "/pərˈsep.ʃən/", "meaning": "sự nhận thức, sự cảm nhận, quan điểm"},

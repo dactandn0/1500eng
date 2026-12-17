@@ -159,6 +159,7 @@ function highlightTokenMatches(entryToken, textToken, allowPlural) {
 
 let highlightEntriesCache = null;
 let highlightEntriesByFirstToken = null;
+let highlightAllEntriesCache = null;
 
 function normalizeHighlightWord(value) {
 	return String(value == null ? '' : value).trim().replace(/\s+/g, ' ').toLowerCase();
@@ -266,6 +267,14 @@ function getHighlightEntries() {
 	return entries;
 }
 
+// Toan bo entry (giu ca word trung o nhieu category) de lay het ten category cua 1 tu.
+function getAllHighlightEntries() {
+	if (!highlightAllEntriesCache) {
+		highlightAllEntriesCache = getBaseHighlightEntries().concat(getVocabHighlightEntries());
+	}
+	return highlightAllEntriesCache;
+}
+
 function getUniqueHighlights() {
 	return getHighlightEntries().map(function (entry) { return entry.name; });
 }
@@ -275,10 +284,7 @@ function getHighlightCategories(word) {
 		.replace(/^[^a-z0-9\u00C0-\u024F]+|[^a-z0-9\u00C0-\u024F]+$/g, '');
 	if (!key) return [];
 	const keyTokens = key.split(/\s+/);
-	getHighlightEntries();
-	const candidates = (keyTokens.length === 1)
-		? getHighlightEntries()
-		: ((highlightEntriesByFirstToken && highlightEntriesByFirstToken[keyTokens[0]]) || []);
+	const candidates = getAllHighlightEntries();
 	const matches = [];
 	for (let i = 0; i < candidates.length; i++) {
 		const entry = candidates[i];

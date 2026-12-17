@@ -55,7 +55,7 @@ def print_guide() -> None:
      ở file xuất hiện trước theo thứ tự danh sách trong file .txt và xóa ở file sau.
 
 3. Các file output tạo ra cùng cấp với script:
-   - {REPORT_FILE.name}        : Danh sách các từ trùng phát hiện được trước khi xóa.
+   - {REPORT_FILE.name}        : Từ trùng giữa các file KHÔNG nằm trong check_dup_remove_for_files.txt.
    - {REMOVED_LOG_FILE.name}   : Chi tiết các từ đã xóa và xóa ở file nào.
 
 4. Chế độ chạy hiện tại:
@@ -251,20 +251,27 @@ def run() -> None:
         if len(files) > 1
     }
 
-    log("ANALYZE", f"Tổng số từ duy nhất      : {len(word_files)}")
-    log("ANALYZE", f"Số từ bị trùng (>=2 file): {len(duplicates)}")
+    report_duplicates = {
+        word: files
+        for word, files in duplicates.items()
+        if not any(fname in target_set for fname in files)
+    }
 
-    if duplicates:
-        print("\nDanh sách chi tiết các từ bị trùng:")
-        for word in sorted(duplicates):
-            print(f"  * {word:<22} -> xuất hiện ở: [{', '.join(duplicates[word])}]")
+    log("ANALYZE", f"Tổng số từ duy nhất                 : {len(word_files)}")
+    log("ANALYZE", f"Số từ bị trùng (>=2 file)           : {len(duplicates)}")
+    log("ANALYZE", f"Số từ ghi vào {REPORT_FILE.name} : {len(report_duplicates)}")
+
+    if report_duplicates:
+        print(f"\nDanh sách các từ bị trùng (không dính tới {TARGET_LIST_FILE.name}):")
+        for word in sorted(report_duplicates):
+            print(f"  * {word:<22} -> xuất hiện ở: [{', '.join(report_duplicates[word])}]")
     else:
-        print("\nKhông phát hiện từ nào bị trùng giữa các file.")
+        print(f"\nKhông có từ trùng nào ngoài phạm vi {TARGET_LIST_FILE.name}.")
 
     # Lưu báo cáo trùng lặp
     with REPORT_FILE.open("w", encoding="utf-8") as f:
-        for word in sorted(duplicates):
-            f.write(f"{word} in [{', '.join(duplicates[word])}]\n")
+        for word in sorted(report_duplicates):
+            f.write(f"{word} in [{', '.join(report_duplicates[word])}]\n")
     log("SAVE", f"Đã xuất báo cáo từ trùng ra: {REPORT_FILE.name}")
 
     # BƯỚC 4: Xác định từ nào cần xóa ở từng file thuộc check_dup_remove_for_files.txt

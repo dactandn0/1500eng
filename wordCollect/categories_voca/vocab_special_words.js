@@ -1,5 +1,5 @@
 const VOCAB_SPECIAL_WORDS = {
-  title: "Special words",
+  title: "Special",
   words: [
     {"word": "back", "type": "n", "examples": [], "meaning": "lưng | (v) trợ giúp | (adv) sau, quay lại"},
     {"word": "bank", "type": "n", "examples": [], "meaning": "bờ sông | (n) ngân hàng"},

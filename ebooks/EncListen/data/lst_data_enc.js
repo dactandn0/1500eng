@@ -1,8 +1,8 @@
 const LISTEN_DATA_ENC = [
-{
-		id: 'ENC_01 Meeting at a party',
+	{
+		id: '01 Meeting at a party',
 		bIgnored: 0,
-		title: 'Enc 01 Meeting At A Party',
+		title: '01 Meeting At A Party',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_01 Meeting at a party.mp3',
 		subs: [
@@ -32,10 +32,10 @@ const LISTEN_DATA_ENC = [
 
 		]
 	},
-{
-		id: 'ENC_02 Getting acquainted',
+	{
+		id: '02 Getting acquainted',
 		bIgnored: 0,
-		title: 'Enc 02 Getting Acquainted',
+		title: '02 Getting Acquainted',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_02 Getting acquainted.mp3',
 		subs: [
@@ -81,10 +81,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 157.62, e: 163.19, en: 'I\'m going to call my mom right now and tell her how cool my new roomy is.', vi: 'Tôi sẽ gọi cho mẹ ngay bây giờ và kể cho mẹ nghe cô bạn cùng phòng mới của tôi tuyệt thế nào.' },
 		]
 	},
-{
-		id: 'ENC_03 Talking about roommates',
+	{
+		id: '03 Talking about roommates',
 		bIgnored: 0,
-		title: 'Enc 03 Talking About Roommates',
+		title: '03 Talking About Roommates',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_03 Talking about roommates.mp3',
 		subs: [
@@ -113,10 +113,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 97.18, e: 102.31, en: 'Come on, Eric. He sounds a lot like you. No wonder you\'re getting along so well.', vi: 'Thôi nào, Eric. Anh ta nghe có vẻ giống bạn quá. Không trách được khi bạn đang hòa hợp tốt như vậy.' },
 		]
 	},
-{
-		id: 'ENC_04 Running into a friend',
+	{
+		id: '04 Running into a friend',
 		bIgnored: 0,
-		title: 'Enc 04 Running Into A Friend',
+		title: '04 Running Into A Friend',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_04 Running into a friend.mp3',
 		subs: [
@@ -177,10 +177,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 165.00, e: 166.65, en: 'Bye, and thanks again.', vi: 'Tạm biệt, và cảm ơn lần nữa.' },
 		]
 	},
-{
-		id: 'ENC_05a Making an appointment with a doctor',
+	{
+		id: '05a Making an appointment with a doctor',
 		bIgnored: 0,
-		title: 'Enc 05A Making An Appointment With A Doctor',
+		title: '05A Making An Appointment With A Doctor',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_05a Making an appointment with a doctor.mp3',
 		subs: [
@@ -213,10 +213,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 112.02, e: 115.37, en: 'Of course. Thanks very much. Goodbye.', vi: 'Tất nhiên. Cảm ơn rất nhiều. Tạm biệt.' },
 		]
 	},
-{
-		id: 'ENC_05b Changing a lunch date',
+	{
+		id: '05b Changing a lunch date',
 		bIgnored: 0,
-		title: 'Enc 05B Changing A Lunch Date',
+		title: '05B Changing A Lunch Date',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_05b Changing a lunch date.mp3',
 		subs: [
@@ -233,10 +233,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 44.22, e: 47.45, en: 'Perfect. We\'ll have a lot to talk about by then.', vi: 'Hoàn hảo. Chúng ta sẽ có rất nhiều điều để nói vào lúc đó.' },
 		]
 	},
-{
-		id: 'ENC_06 Looking for a new apartment',
+	{
+		id: '06 Looking for a new apartment',
 		bIgnored: 0,
-		title: 'Enc 06 Looking For A New Apartment',
+		title: '06 Looking For A New Apartment',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_06 Looking for a new apartment.mp3',
 		subs: [
@@ -282,10 +282,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 173.02, e: 173.97, en: 'See you later.', vi: '' },
 		]
 	},
-{
-		id: 'ENC_07 Helping a classmate',
+	{
+		id: '07 Helping a classmate',
 		bIgnored: 0,
-		title: 'Enc 07 Helping A Classmate',
+		title: '07 Helping A Classmate',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_07 Helping a classmate.mp3',
 		subs: [
@@ -327,10 +327,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 90.34, e: 90.93, en: 'See you later.', vi: '' },
 		]
 	},
-{
-		id: 'ENC_08 Advice to a friend',
+	{
+		id: '08 Advice to a friend',
 		bIgnored: 0,
-		title: 'Enc 08 Advice To A Friend',
+		title: '08 Advice To A Friend',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_08 Advice to a friend.mp3',
 		subs: [
@@ -371,10 +371,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 152.06, e: 155.79, en: 'I know I can count on you for good advice from time to time.', vi: '' },
 		]
 	},
-{
-		id: 'ENC_09a Scheduled events',
+	{
+		id: '09a Scheduled events',
 		bIgnored: 0,
-		title: 'Enc 09A Scheduled Events',
+		title: '09A Scheduled Events',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_09a Scheduled events.mp3',
 		subs: [
@@ -387,10 +387,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 22.02, e: 25.13, en: 'Perfect. I\'m looking forward to seeing this movie.', vi: '' },
 		]
 	},
-{
-		id: 'ENC_09b Plans for the very near future',
+	{
+		id: '09b Plans for the very near future',
 		bIgnored: 0,
-		title: 'Enc 09B Plans For The Very Near Future',
+		title: '09B Plans For The Very Near Future',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_09b Plans for the very near future.mp3',
 		subs: [
@@ -412,10 +412,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 64.48, e: 69.87, en: 'It\'s a very light blue. I\'ve already picked it out and bought the paint. Cool!', vi: '' },
 		]
 	},
-{
-		id: 'ENC_09c Long-term plans',
+	{
+		id: '09c Long-term plans',
 		bIgnored: 0,
-		title: 'Enc 09C Long Term Plans',
+		title: '09C Long Term Plans',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_09c Long-term plans.mp3',
 		subs: [
@@ -436,10 +436,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 57.52, e: 63.87, en: 'Well, I guess we don\'t have to decide now, since we\'re still in our freshman year.', vi: '' },
 		]
 	},
-{
-		id: 'ENC_09d Predictions for the more distant future',
+	{
+		id: '09d Predictions for the more distant future',
 		bIgnored: 0,
-		title: 'Enc 09D Predictions For The More Distant Future',
+		title: '09D Predictions For The More Distant Future',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_09d Predictions for the more distant future.mp3',
 		subs: [
@@ -464,10 +464,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 51.10, e: 54.03, en: 'That\'s why people will be living on Mars.', vi: '' },
 		]
 	},
-{
-		id: 'ENC_10 Selecting a company officer',
+	{
+		id: '10 Selecting a company officer',
 		bIgnored: 0,
-		title: 'Enc 10 Selecting A Company Officer',
+		title: '10 Selecting A Company Officer',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_10 Selecting a company officer.mp3',
 		subs: [
@@ -502,10 +502,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 155.08, e: 161.51, en: 'We\'ll meet here tomorrow at the same time. I\'ll expect your suggestions, and they\'d better be more promising.', vi: '' },
 		]
 	},
-{
-		id: 'ENC_11 A traffic accident',
+	{
+		id: '11 A traffic accident',
 		bIgnored: 0,
-		title: 'Enc 11 A Traffic Accident',
+		title: '11 A Traffic Accident',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_11 A traffic accident.mp3',
 		subs: [
@@ -543,10 +543,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 105.74, e: 107.59, en: 'And now I\'m stuck with these crutches.', vi: '' },
 		]
 	},
-{
-		id: 'ENC_12a In the present tense',
+	{
+		id: '12a In the present tense',
 		bIgnored: 0,
-		title: 'Enc 12A In The Present Tense',
+		title: '12A In The Present Tense',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_12a In the present tense.mp3',
 		subs: [
@@ -573,10 +573,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 53.78, e: 57.79, en: 'Then I told him that that was great, and that I hoped it worked out for him.', vi: '' },
 		]
 	},
-{
-		id: 'ENC_12b In the present perfect tense',
+	{
+		id: '12b In the present perfect tense',
 		bIgnored: 0,
-		title: 'Enc 12B In The Present Perfect Tense',
+		title: '12B In The Present Perfect Tense',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_12b In the present perfect tense.mp3',
 		subs: [
@@ -590,10 +590,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 42.50, e: 46.75, en: 'that she had been there several times she said it was great', vi: '' },
 		]
 	},
-{
-		id: 'ENC_12c In the past tense',
+	{
+		id: '12c In the past tense',
 		bIgnored: 0,
-		title: 'Enc 12C In The Past Tense',
+		title: '12C In The Past Tense',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_12c In the past tense.mp3',
 		subs: [
@@ -611,10 +611,10 @@ const LISTEN_DATA_ENC = [
 			{ t: 64.58, e: 67.59, en: 'she said she ended up spending the night at her sister\'s place', vi: '' },
 		]
 	},
-{
-		id: 'ENC_12d In the future tenses',
+	{
+		id: '12d In the future tenses',
 		bIgnored: 0,
-		title: 'Enc 12D In The Future Tenses',
+		title: '12D In The Future Tenses',
 		type: 'file',
 		src: 'ebooks/EncListen/EnglishConversation_Premium_2nd/ENC_12d In the future tenses.mp3',
 		subs: [
@@ -638,5 +638,5 @@ const LISTEN_DATA_ENC = [
 			{ t: 62.72, e: 65.99, en: 'I said that it would be perfect and that I would look out for him.', vi: '' },
 		]
 	},
-/* AUTO-SYNC-END */
+	/* AUTO-SYNC-END */
 ];

@@ -153,43 +153,43 @@ app.config(function ($routeProvider) {
 			controller: 'tflListenCtrl'
 		})
 		.when('/aef5SBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'aefListenCtrl'
 		})
 		.when('/aef5WBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'aefWbListenCtrl'
 		})
 		.when('/friendsListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'friendsListenCtrl'
 		})
 		.when('/tiktokListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'tiktokListenCtrl'
 		})
 		.when('/nail1Listen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'nail1ListenCtrl'
 		})
 		.when('/encListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'encListenCtrl'
 		})
 		.when('/musicListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'musicListenCtrl'
 		})
 		.when('/selaaListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'selaaListenCtrl'
 		})
 		.when('/ssv5Listen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'ssv5ListenCtrl'
 		})
 		.when('/voaListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'voaListenCtrl'
 		})
 		.when('/subLesson', {
@@ -197,7 +197,7 @@ app.config(function ($routeProvider) {
 			controller: 'subLessonCtrl'
 		})
 		.when('/', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'lptdListenCtrl'
 		})
 		.when('/spkBook', {

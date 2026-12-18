@@ -176,23 +176,22 @@
 			display: none;
 		}
 
-		.quiz-page .eyebrow {
-			font-size: .62rem;
-		}
-
 		.quiz-page .study-status {
 			padding: .25rem .55rem;
 			font-size: .68rem;
 		}
 
-		/* iPhone/hep: header chi hien eyebrow */
+		/* iPhone/hep: van hien title (an status cho gon) */
 		@media (max-width: 640px) {
 			.quiz-page .study-header {
 				padding: .3rem .6rem;
 				border-radius: 8px;
 			}
 
-			.quiz-page .study-header h1,
+			.quiz-page .study-header h1 {
+				display: block;
+			}
+
 			.quiz-page .study-status {
 				display: none;
 			}

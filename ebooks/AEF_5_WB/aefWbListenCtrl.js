@@ -7,10 +7,10 @@ app.controller("aefWbListenCtrl", function($scope, $rootScope, baseListenSubtitl
 		groupLabel: 'AEF 5 WB',
 		dbgName: '__aefWbDbg',
 		header: {
-			eyebrow: 'American English File v3',
-			title: 'WorkBook 5',
-			desc: '10 units.',
-			status: '10 Units'
+			eyebrow: 'WorkBook 5',
+			title: 'American English File v3',
+			desc: '',
+			status: '10 Units Done'
 		}
 	});
 });

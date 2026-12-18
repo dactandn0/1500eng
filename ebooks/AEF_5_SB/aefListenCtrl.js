@@ -7,10 +7,10 @@ app.controller("aefListenCtrl", function($scope, $rootScope, baseListenSubtitle)
 		groupLabel: 'AEF 5 SB',
 		dbgName: '__aefDbg',
 		header: {
-			eyebrow: 'American English File v3',
-			title: 'Student Book 5',
-			desc: '10 units.',
-			status: 'Student Book 5'
+			eyebrow: 'Student Book 5',
+			title: 'American English File v3',
+			desc: '',
+			status: '10 Units Done'
 		}
 	});
 });

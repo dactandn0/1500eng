@@ -1,4 +1,4 @@
-<!-- baseListenSubtitle.html - TEMPLATE CHUNG cho trang nghe phu de (listensrt, lptdListen, ...).
+<!-- baseListenSubtitle.html - TEMPLATE CHUNG cho trang nghe phu de (encListen, musicListen, lptdListen, ...).
      Header lay tu scope (controller con set qua cfg.header). Dung sua rieng tung trang o day. -->
 <section class="study-shell quiz-page">
 	<div ng-include="'./includes/studyHeader.html'">
@@ -729,8 +729,8 @@
 	</style>
 
 	<div ng-if="!lesson">
-		<p style="color:#8b857b;">Chưa có bài nào. Thêm vào <code>LISTEN_DATA</code> trong
-			<code>listensrt/listensrtData.js</code> (dùng <code>listensrt/srt2js.py</code> để chuyển .srt).
+		<p style="color:#8b857b;">Chưa có bài nào. Thêm vào <code>LISTEN_DATA_*</code> trong
+			<code>ebooks/&lt;Module&gt;/data/lst_data_*.js</code> (dùng <code>listensrt/srt2js.py</code> để chuyển .srt).
 		</p>
 	</div>
 

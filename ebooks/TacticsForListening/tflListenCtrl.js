@@ -6,7 +6,7 @@ var app = angular.module("tflListenApp", ['toastr', 'baseListenApp']);
 app.directive('tflListenPage', function() {
 	return {
 		restrict: 'A',
-		templateUrl: './includes/baseListenSubtitle.html?v=20261217-6',
+		templateUrl: './includes/baseListenSubtitle.html?v=20261218-1',
 		scope: false
 	};
 });
@@ -19,9 +19,9 @@ app.controller("tflListenCtrl", function($scope, $rootScope, baseListenSubtitle)
 		groupLabel: 'TFL',
 		dbgName: '__tflDbg',
 		header: {
-			eyebrow: 'LISTENING LAB',
+			eyebrow: 'Tactics for Listening 3 books',
 			title: 'Tactics for Listening 3 books',
-			desc: 'Tactics for Listening - Basic, Developing & Expanding 1-24. Nghe + phụ đề chạy theo, chạm dòng để nhảy tới.',
+			desc: '',
 			status: 'Basic Dev Exp'
 		}
 	});

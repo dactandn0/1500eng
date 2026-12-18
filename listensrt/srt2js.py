@@ -2,14 +2,14 @@
 # -*- coding: utf-8 -*-
 """
 srt2js.py - chuyen .srt (+ .srt tieng Viet, optional) thanh entry cho
-listensrt/listensrtData.js (module Watch).
+data nghe phu de (ebooks/<Module>/data/lst_data_*.js).
 
 Dung:
-    python srt2js.py lesson1.en.srt lesson1.vi.srt --id lesson1 --title "Bai 1" --src listensrt/media/lesson1.mp4
+    python srt2js.py lesson1.en.srt lesson1.vi.srt --id lesson1 --title "Bai 1" --src ebooks/EncListen/EnglishConversation_Premium_2nd/lesson1.mp3
     python srt2js.py lesson1.en.srt --id lesson1 --title "Bai 1" --youtube aqz-KE-bpKQ
 
-    -> in ra khoi JS, copy paste vao mang LISTEN_DATA trong listensrt/listensrtData.js
-       (video mp4 thi copy file vao listensrt/media/).
+    -> in ra khoi JS, copy paste vao mang LISTEN_DATA_* trong ebooks/<Module>/data/lst_data_*.js
+       (file mp3/audio copy vao folder media cua module, VD: ebooks/EncListen/EnglishConversation_Premium_2nd/).
 
 Cue chi co so thu tu (VD "1.") duoc gop vao cue ke tiep: t lay tu cue so,
 e lay tu cue ke tiep.
@@ -110,7 +110,7 @@ def main():
     ap.add_argument('vi_srt', nargs='?', default=None, help='.srt tieng Viet (optional)')
     ap.add_argument('--id', required=True)
     ap.add_argument('--title', default='')
-    ap.add_argument('--src', default='', help='VD: listensrt/media/lesson1.mp4')
+    ap.add_argument('--src', default='', help='VD: ebooks/EncListen/EnglishConversation_Premium_2nd/lesson1.mp3')
     ap.add_argument('--youtube', default='', help='videoId YouTube (thay cho --src)')
     ap.add_argument('--order', type=int, default=None, help='so thu tu (nho len truoc)')
     ap.add_argument('--bignored', type=int, default=None, help='1 = an khoi dropbox')
@@ -126,7 +126,7 @@ def main():
     if a.youtube:
         typ, src = 'youtube', a.youtube
     else:
-        typ, src = 'file', (a.src or ('listensrt/media/%s.mp4' % a.id))
+        typ, src = 'file', (a.src or ('ebooks/EncListen/EnglishConversation_Premium_2nd/%s.mp3' % a.id))
 
     print('\t{')
     print('\t\tid: %s,' % js_str(a.id))
@@ -145,7 +145,7 @@ def main():
               % (s, e, js_str(t), js_str(v)))
     print('\t\t]')
     print('\t},')
-    print('// %d dong phu de -> paste vao LISTEN_DATA' % len(en), file=sys.stderr)
+    print('// %d dong phu de -> paste vao LISTEN_DATA_* trong data file cua module' % len(en), file=sys.stderr)
 
 
 if __name__ == '__main__':

@@ -15,7 +15,7 @@ app.controller('AudioCtrl', ['$scope', '$rootScope', 'toastr', function($scope, 
 
 	var audioDuration = 0; // giu cho (truoc dung cho slider, gio <audio> native tu co seekbar)
 
-	// Cuon xuong qua 80px -> dock thanh audio xuong day man hinh (giong listensrt)
+	// Cuon xuong qua 80px -> dock thanh audio xuong day man hinh (giong baseListenSubtitle)
 	function updateEbookDock() {
 		try {
 			const bar = document.querySelector('.ebook-audio-sticky');

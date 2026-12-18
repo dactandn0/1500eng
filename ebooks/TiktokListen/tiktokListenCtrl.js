@@ -7,9 +7,9 @@ app.controller("tiktokListenCtrl", function($scope, $rootScope, baseListenSubtit
 		groupLabel: 'TikTok',
 		dbgName: '__tiktokListenDbg',
 		header: {
-			eyebrow: 'LISTENING LAB',
+			eyebrow: 'TikTok',
 			title: 'TikTok',
-			desc: 'TikTok clips - listen with subtitles.',
+			desc: '',
 			status: 'TikTok'
 		}
 	});

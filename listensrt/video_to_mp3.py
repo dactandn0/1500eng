@@ -5,12 +5,12 @@ video_to_mp3.py - tach audio mp3 nhe tu video (de khoi push mp4 nang len GitHub)
 App Watch chay thang file mp3 + sub (sync_watch.py ho tro audio san).
 
 Dung:
-    python listensrt/video_to_mp3.py listensrt/media/English_1.mp4
-    python listensrt/video_to_mp3.py listensrt/media/English_1.mp4 --out listensrt/media/English_1-small.mp3
-    python listensrt/video_to_mp3.py listensrt/media/English_1.mp4 --bitrate 96k --rate 22050
+    python listensrt/video_to_mp3.py ebooks/EncListen/EnglishConversation_Premium_2nd/English_1.mp4
+    python listensrt/video_to_mp3.py ebooks/EncListen/EnglishConversation_Premium_2nd/English_1.mp4 --out ebooks/EncListen/EnglishConversation_Premium_2nd/English_1-small.mp3
+    python listensrt/video_to_mp3.py ebooks/EncListen/EnglishConversation_Premium_2nd/English_1.mp4 --bitrate 96k --rate 22050
 
-    # xong chay tiep:
-    python listensrt/sync_watch.py   (tu transcribe mp3 + sync vao listensrtData.js)
+    # xong chay tiep (sync dung module media + data cua module):
+    python listensrt/sync_watch.py --module enc   (tu transcribe mp3 + sync vao ebooks/EncListen/data/lst_data_enc.js)
 
 Mac dinh: mono, 16kHz, 64kbit (~0.5MB/phut) - vua nhe vua du cho Whisper + nghe.
 """

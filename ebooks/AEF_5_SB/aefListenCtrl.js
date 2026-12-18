@@ -10,7 +10,7 @@ app.controller("aefListenCtrl", function($scope, $rootScope, baseListenSubtitle)
 			eyebrow: 'American English File v3',
 			title: 'Student Book 5',
 			desc: '10 units.',
-			status: '10 Units'
+			status: 'Student Book 5'
 		}
 	});
 });

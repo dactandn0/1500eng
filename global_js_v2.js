@@ -227,11 +227,11 @@ function Helper_BaseListenSourceDefs() {
 		if (!Array.isArray(data)) return;
 		out.push({ data: data, route: route, posKey: posKey, moduleLabel: moduleLabel });
 	}
-	try { add(typeof LISTEN_DATA_VOA !== 'undefined' ? LISTEN_DATA_VOA : null, '/listensrt', 'lstLesson', 'ListenSrt'); } catch (e) { }
-	try { add(typeof LISTEN_DATA_SELAA !== 'undefined' ? LISTEN_DATA_SELAA : null, '/listensrt', 'lstLesson', 'ListenSrt'); } catch (e) { }
-	try { add(typeof LISTEN_DATA_MUSIC !== 'undefined' ? LISTEN_DATA_MUSIC : null, '/listensrt', 'lstLesson', 'ListenSrt'); } catch (e) { }
-	try { add(typeof LISTEN_DATA_ENC !== 'undefined' ? LISTEN_DATA_ENC : null, '/listensrt', 'lstLesson', 'ListenSrt'); } catch (e) { }
-	try { add(typeof LISTEN_DATA_SSV5 !== 'undefined' ? LISTEN_DATA_SSV5 : null, '/listensrt', 'lstLesson', 'ListenSrt'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_ENC !== 'undefined' ? LISTEN_DATA_ENC : null, '/encListen', 'lstEncLesson', 'ENC'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_MUSIC !== 'undefined' ? LISTEN_DATA_MUSIC : null, '/musicListen', 'lstMusicLesson', 'Music'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_SELAA !== 'undefined' ? LISTEN_DATA_SELAA : null, '/selaaListen', 'lstSelaaLesson', 'SELAA'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_SSV5 !== 'undefined' ? LISTEN_DATA_SSV5 : null, '/ssv5Listen', 'lstSsv5Lesson', 'SSV5'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_VOA !== 'undefined' ? LISTEN_DATA_VOA : null, '/voaListen', 'lstVoaLesson', 'VOA'); } catch (e) { }
 	try { add(typeof LISTEN_DATA_LPTD !== 'undefined' ? LISTEN_DATA_LPTD : null, '/', 'lstLptdLesson', 'LPTD'); } catch (e) { }
 	try { add(typeof LISTEN_DATA_AEF_5_SB !== 'undefined' ? LISTEN_DATA_AEF_5_SB : null, '/aef5SBListen', 'lstAefLesson', 'AEF 5 SB'); } catch (e) { }
 	try { add(typeof LISTEN_DATA_AEF_5_WB !== 'undefined' ? LISTEN_DATA_AEF_5_WB : null, '/aef5WBListen', 'lstAefWbLesson', 'AEF 5 WB'); } catch (e) { }

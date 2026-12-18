@@ -1,5 +1,5 @@
 // LISTEN_NOTES - ghi chu idiom theo bai (hien khi bat ShowScript).
-// Key = id lesson trong LISTEN_DATA. File nay sync KHONG bao gio dung toi.
+// Key = id lesson trong LISTEN_DATA_* (data cac module nghe). File nay sync KHONG bao gio dung toi.
 const LISTEN_NOTES = {
 'SELAA_1': `DIALOGUE - LESSON 1
 BOB'S DAY AT WORK

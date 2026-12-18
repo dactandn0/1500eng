@@ -11,12 +11,9 @@ var VocaForSearch = VocaToUI
 	.concat(SYNONYMS)
 // .concat(NATIONS)
 
-// kAllStories: pool truyen/bai doc (Englab W/R, Collins, BOOK4K_1).
+// kAllStories: pool truyen/bai doc (Collins, TikTok).
 // Dung o: tim cau vi du chua tu (doFetchSentences/fetchSentences) cho toast + modal vi du.
-var kAllStories = ENGLAB_BEGIN_DATA_W
-	.concat(ENGLAB_BEGIN_DATA_R)
-	.concat(collins_cd12)
-	.concat(BOOK4K_1)
+var kAllStories = collins_cd12
 	.concat(TIKTOK_EBOOK1_DATA)
 // .concat(bridge_cd1)
 //  .concat(bridge_read_data)
@@ -89,7 +86,11 @@ function addLessonSearchData(data, moduleLabel, route, posKey, moduleAlias) {
 		});
 	});
 }
-addLessonSearchData(typeof LISTEN_DATA !== 'undefined' ? LISTEN_DATA : [], 'ListenSrt', '/listensrt', 'lstLesson', 'Listen with Subtitle');
+addLessonSearchData(typeof LISTEN_DATA_ENC !== 'undefined' ? LISTEN_DATA_ENC : [], 'ENC', '/encListen', 'lstEncLesson', 'EnglishConversation_Premium_2nd');
+addLessonSearchData(typeof LISTEN_DATA_MUSIC !== 'undefined' ? LISTEN_DATA_MUSIC : [], 'Music', '/musicListen', 'lstMusicLesson', 'Music');
+addLessonSearchData(typeof LISTEN_DATA_SELAA !== 'undefined' ? LISTEN_DATA_SELAA : [], 'SELAA', '/selaaListen', 'lstSelaaLesson', 'SpeakEnglishLikeAnAmerican');
+addLessonSearchData(typeof LISTEN_DATA_SSV5 !== 'undefined' ? LISTEN_DATA_SSV5 : [], 'SSV5', '/ssv5Listen', 'lstSsv5Lesson', 'Speaking_Sample_Vol5');
+addLessonSearchData(typeof LISTEN_DATA_VOA !== 'undefined' ? LISTEN_DATA_VOA : [], 'VOA', '/voaListen', 'lstVoaLesson', 'VOA');
 addLessonSearchData(typeof LISTEN_DATA_LPTD !== 'undefined' ? LISTEN_DATA_LPTD : [], 'LPTD', '/', 'lstLptdLesson', 'LPTD');
 addLessonSearchData(typeof LISTEN_DATA_TFL !== 'undefined' ? LISTEN_DATA_TFL : [], 'TFL', '/tflListen', 'lstTflLesson', 'TacticsForListening');
 addLessonSearchData(typeof LISTEN_DATA_AEF_5_SB !== 'undefined' ? LISTEN_DATA_AEF_5_SB : [], 'AEF 5 SB', '/aef5SBListen', 'lstAefLesson', 'AEF 5 SB');
@@ -103,23 +104,15 @@ var app = angular.module("myApp", [
 	// 'ebookNotedApp',
 	'configUIApp',
 	'f2fApp',
-	'preCourseApp',
-	'beginnerCourseApp',
 	'spkBookApp',
 	'tiktokApp',
 	'mediaApp',
-	'writingvol5App',
-	'completeApp',
-	'tocgApp',
-	'unrealApp',
-	'lratApp',
-	/*
-	'sampleSpeakingApp',
-	'bridgeRApp','bridgeLApp',
-	'barron600RApp','barron600LApp',
-	*/
 	'subLessonApp',
-	'listensrtApp',
+	'encListenApp',
+	'musicListenApp',
+	'selaaListenApp',
+	'ssv5ListenApp',
+	'voaListenApp',
 	'tflListenApp',
 	'lptdListenApp',
 	'aefListenApp',
@@ -127,7 +120,7 @@ var app = angular.module("myApp", [
 	'friendsListenApp',
 	'tiktokListenApp',
 	'nail1ListenApp',
-	'wordCollectApp', 'quizApp', 'words4000App',
+	'wordCollectApp', 'quizApp',
 	'modalApp', 'audioApp', 'audioLoopRadioApp',
 	'ngSanitize', 'ngRoute', 'toastr'
 ]);
@@ -160,43 +153,51 @@ app.config(function ($routeProvider) {
 			controller: 'tflListenCtrl'
 		})
 		.when('/aef5SBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
 			controller: 'aefListenCtrl'
 		})
 		.when('/aef5WBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
 			controller: 'aefWbListenCtrl'
 		})
 		.when('/friendsListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
 			controller: 'friendsListenCtrl'
 		})
 		.when('/tiktokListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
 			controller: 'tiktokListenCtrl'
 		})
 		.when('/nail1Listen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
 			controller: 'nail1ListenCtrl'
 		})
-		.when('/book4k', {
-			templateUrl: 'ebooks/words4000/words4000.html',
-			controller: 'words4000Ctrl'
+		.when('/encListen', {
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			controller: 'encListenCtrl'
 		})
-		.when('/writingvol5', {
-			templateUrl: 'ebooks/writingvol5/writingvol5.html',
-			controller: 'writingvol5Ctrl'
+		.when('/musicListen', {
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			controller: 'musicListenCtrl'
+		})
+		.when('/selaaListen', {
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			controller: 'selaaListenCtrl'
+		})
+		.when('/ssv5Listen', {
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			controller: 'ssv5ListenCtrl'
+		})
+		.when('/voaListen', {
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
+			controller: 'voaListenCtrl'
 		})
 		.when('/subLesson', {
 			templateUrl: 'subLesson/subLesson.html',
 			controller: 'subLessonCtrl'
 		})
-		.when('/listensrt', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
-			controller: 'listensrtCtrl'
-		})
 		.when('/', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261217-6',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-1',
 			controller: 'lptdListenCtrl'
 		})
 		.when('/spkBook', {
@@ -211,50 +212,9 @@ app.config(function ($routeProvider) {
 			templateUrl: 'media/media.html',
 			controller: 'mediaCtrl'
 		})
-		.when('/bridgeL', {
-			templateUrl: 'ebooks/bridge/bridgeL.html',
-			controller: 'bridgeLCtrl'
-		})
-		.when('/bridgeR', {
-			templateUrl: 'ebooks/bridge/bridgeR.html',
-			controller: 'bridgeRCtrl'
-		})
-		.when('/tocg', {
-			templateUrl: 'ebooks/tocg/tocg.html',
-			controller: 'tocgCtrl'
-		})
-		.when('/unreal', {
-			templateUrl: 'ebooks/unreal/unreal.html',
-			controller: 'unrealCtrl'
-		})
-		.when('/lrat', {
-			templateUrl: 'ebooks/lrat/lrat.html',
-			controller: 'lratCtrl'
-		})
-		.when('/completeL', {
-			templateUrl: 'ebooks/complete/complete.html',
-			controller: 'completeCtrl'
-		})
-		// .when('/completeR', {templateUrl: 'ebooks/complete/completeR.html', controller: 'completeRCtrl'})
-		.when('/barron600R', {
-			templateUrl: 'ebooks/barron600/barron600R.html',
-			controller: 'barron600RCtrl'
-		})
-		.when('/barron600L', {
-			templateUrl: 'ebooks/barron600/barron600L.html',
-			controller: 'barron600LCtrl'
-		})
 		.when('/sampleSpeaking', {
 			templateUrl: 'ebooks/sampleSpeaking/sampleSpeaking.html',
 			controller: 'sampleSpeakingCtrl'
-		})
-		.when('/preCourse', {
-			templateUrl: 'ebooks/englab/preCourse/preCourse.html',
-			controller: 'preCourseCtrl'
-		})
-		.when('/beginnerCourse', {
-			templateUrl: 'ebooks/englab/beginnerCourse/beginnerCourse.html',
-			controller: 'beginnerCourseCtrl'
 		})
 		.otherwise({
 			redirectTo: '/'
@@ -266,7 +226,7 @@ app.controller("indexCtrl", ['$scope', 'appAlert', '$location', 'toastr', '$root
 
 		// Nut noi showVi.html (Voca / Show Vi / Sentence / Download) CHI HIEN o cac route nay.
 		// Muon them trang: them path vao mang (VD: '/lptd').
-		const FLOAT_BTNS_ROUTES = ['/completeL', '/tiktok', '/book4k'];
+		const FLOAT_BTNS_ROUTES = ['/tiktok'];
 
 		$rootScope.$on('$routeChangeStart', function () {
 			$rootScope.bVocaOfEbook = false;

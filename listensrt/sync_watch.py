@@ -1,18 +1,19 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-sync_watch.py - pipeline 1 lenh cho module Watch:
-  1. Quet video trong watch/media (.mp4/.mkv/.mov/.webm)
-  2. Video nao thieu .srt -> faster-whisper tao EN (khong tao .vi.srt)
-  3. Sync vao listensrt/data/lst_data_*.js theo folder media (chi viet vung AUTO-SYNC,
-    giu entry tay/Youtube + title/note sua tay). listensrtData.js chi concat cac nhom.
-  4. ID = ten file video (khong duoi) de de mapping.
+sync_watch.py - pipeline 1 lenh cho cac module nghe phu de (baseListenSubtitle):
+  1. Quet media trong tung module ebooks/<Module>/... (.mp4/.mkv/.mov/.webm/.mp3/...)
+  2. File nao thieu .srt -> faster-whisper tao EN (khong tao .vi.srt)
+  3. Sync vao ebooks/<Module>/data/lst_data_*.js (chi viet vung AUTO-SYNC,
+     giu entry tay/Youtube + title/note sua tay).
+  4. ID = ten file media (khong duoi) de de mapping.
 
 Dung:
-    python listensrt/sync_watch.py                      # quet + transcribe + sync
-    python listensrt/sync_watch.py --sync-only           # chi sync .srt co san -> data.js
-    python listensrt/sync_watch.py --transcribe-only     # chi tao .srt cho file thieu, khong sync data
-    python listensrt/sync_watch.py --force               # lam lai tu dau
+    python listensrt/sync_watch.py                      # quet + transcribe + sync tat ca module
+    python listensrt/sync_watch.py --sync-only          # chi sync .srt co san -> data.js
+    python listensrt/sync_watch.py --transcribe-only    # chi tao .srt cho file thieu, khong sync data
+    python listensrt/sync_watch.py --module enc         # chi 1 module (enc/music/selaa/ssv5/voa)
+    python listensrt/sync_watch.py --force              # lam lai tu dau
     python listensrt/sync_watch.py --model small --lang en
 
 Yeu cau: pip install faster-whisper deep-translator ; may co ffmpeg.
@@ -33,8 +34,41 @@ except Exception:
     pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_MEDIA = os.path.join(HERE, 'media')
-DEFAULT_DATA = os.path.join(HERE, 'listensrtData.js')
+ROOT = os.path.dirname(HERE)
+MODULES = [
+    {
+        'key': 'enc',
+        'media': os.path.join(ROOT, 'ebooks', 'EncListen', 'EnglishConversation_Premium_2nd'),
+        'data': os.path.join(ROOT, 'ebooks', 'EncListen', 'data', 'lst_data_enc.js'),
+        'const': 'LISTEN_DATA_ENC',
+    },
+    {
+        'key': 'music',
+        'media': os.path.join(ROOT, 'ebooks', 'MusicListen', 'music'),
+        'data': os.path.join(ROOT, 'ebooks', 'MusicListen', 'data', 'lst_data_music.js'),
+        'const': 'LISTEN_DATA_MUSIC',
+    },
+    {
+        'key': 'selaa',
+        'media': os.path.join(ROOT, 'ebooks', 'SelaaListen', 'SpeakEnglishLikeAnAmerican'),
+        'data': os.path.join(ROOT, 'ebooks', 'SelaaListen', 'data', 'lst_data_selaa.js'),
+        'const': 'LISTEN_DATA_SELAA',
+    },
+    {
+        'key': 'ssv5',
+        'media': os.path.join(ROOT, 'ebooks', 'Ssv5Listen', 'Speaking_Sample_Vol5'),
+        'data': os.path.join(ROOT, 'ebooks', 'Ssv5Listen', 'data', 'lst_data_ssv5.js'),
+        'const': 'LISTEN_DATA_SSV5',
+    },
+    {
+        'key': 'voa',
+        'media': os.path.join(ROOT, 'ebooks', 'VoaListen', 'VOA'),
+        'data': os.path.join(ROOT, 'ebooks', 'VoaListen', 'data', 'lst_data_voa.js'),
+        'const': 'LISTEN_DATA_VOA',
+    },
+]
+DEFAULT_MEDIA = MODULES[0]['media']
+DEFAULT_DATA = MODULES[0]['data']
 VIDEO_EXTS = ('.mp4', '.mkv', '.mov', '.webm')
 AUDIO_EXTS = ('.mp3', '.wav', '.m4a', '.ogg', '.oga', '.aac', '.flac')
 MEDIA_EXTS = VIDEO_EXTS + AUDIO_EXTS
@@ -256,17 +290,32 @@ def parse_notes(content):
     return out
 
 
-# Tach data theo folder media -> file nhom trong listensrt/data/.
+# Tach data theo folder media -> file nhom trong data/ cua module.
 # (DIR la subfolder cua media; '.' = file nam ngay goc media.)
-DEFAULT_SPLITS = [
-    ('music', 'lst_data_music.js', 'LISTEN_DATA_MUSIC'),
-    ('tiktok', 'lst_data_tiktok.js', 'LISTEN_DATA_TIKTOK'),
-    ('EnglishConversation_Premium_2nd', 'lst_data_enc.js', 'LISTEN_DATA_ENC'),
-    ('Speaking_Sample_Vol5', 'lst_data_ssv5.js', 'LISTEN_DATA_SSV5'),
-    ('SpeakEnglishLikeAnAmerican', 'lst_data_selaa.js', 'LISTEN_DATA_SELAA'),
-    ('VOA', 'lst_data_voa.js', 'LISTEN_DATA_VOA'),
-    ('.', 'lst_data_voa.js', 'LISTEN_DATA_VOA'),
-]
+DEFAULT_SPLITS = [('.', os.path.basename(DEFAULT_DATA), MODULES[0]['const'])]
+
+
+def default_src_prefix(media_dir):
+    """Tien to src mac dinh = duong dan media tuong doi tu repo root."""
+    try:
+        rel = os.path.relpath(os.path.abspath(media_dir), ROOT).replace(os.sep, '/')
+        if rel and rel != '.' and not rel.startswith('../'):
+            return rel.rstrip('/') + '/'
+    except Exception:
+        pass
+    return ''
+
+
+def infer_const(data_js):
+    """Lay ten mang LISTEN_DATA_* trong data file (neu file da ton tai)."""
+    try:
+        with open(data_js, encoding='utf-8') as f:
+            m = re.search(r'const\s+(LISTEN_DATA_\w+)\s*=\s*\[', f.read())
+            if m:
+                return m.group(1)
+    except Exception:
+        pass
+    return 'LISTEN_DATA'
 
 
 def parse_split(spec):
@@ -282,10 +331,10 @@ def group_target(vf, splits, data_dir):
     if len(seg) > 1:
         for d, fn, const in splits:
             if d != '.' and seg[0] == d:
-                return (os.path.join(data_dir, 'data', fn), const)
+                return (os.path.join(data_dir, fn), const)
     for d, fn, const in splits:
         if d == '.':
-            return (os.path.join(data_dir, 'data', fn), const)
+            return (os.path.join(data_dir, fn), const)
     return (None, None)
 
 
@@ -351,7 +400,7 @@ def render_title(template, stem, default_title):
         .replace('{stem}', stem).replace('{title}', default_title)
 
 
-def entry_js(video_file, segments_vi, src_prefix='listensrt/media/', title_prefix='', order=None,
+def entry_js(video_file, segments_vi, src_prefix='', title_prefix='', order=None,
              title=None, bignored=0, title_raw=None, notes=None, eid=None):
     stem = os.path.splitext(os.path.basename(video_file))[0]  # id mac dinh = ten file
     eid = eid or stem  # giu id cu (da rename tay, VD: CD1-0) neu co
@@ -411,16 +460,18 @@ def build_src_map(keep):
     return out
 
 
-def sync_data(data_js, media_dir, video_files, gap=0.3, src_prefix='listensrt/media/',
+def sync_data(data_js, media_dir, video_files, gap=0.3, src_prefix=None,
               title_prefix='', order_start=None, title_template='', title_match='',
               splits=None, force=False):
     splits = splits or DEFAULT_SPLITS
+    if src_prefix is None:
+        src_prefix = default_src_prefix(media_dir)
     data_dir = os.path.dirname(os.path.abspath(data_js))
     # gom entry/note cu tu cac file nhom (giu sua tay title/order/bIgnored/note khi sync lai)
     keep = {}
     old_notes = {}
     for _, fn, _ in splits:
-        p = os.path.join(data_dir, 'data', fn)
+        p = os.path.join(data_dir, fn)
         try:
             with open(p, encoding='utf-8') as f:
                 c = f.read()
@@ -500,8 +551,12 @@ def sync_data(data_js, media_dir, video_files, gap=0.3, src_prefix='listensrt/me
 
 def main():
     ap = argparse.ArgumentParser()
-    ap.add_argument('--media-dir', default=DEFAULT_MEDIA)
-    ap.add_argument('--data-js', default=DEFAULT_DATA)
+    ap.add_argument('--module', choices=[m['key'] for m in MODULES], default=None,
+                    help='chi xu ly 1 module (enc/music/selaa/ssv5/voa). Mac dinh: tat ca')
+    ap.add_argument('--media-dir', default=None,
+                    help='thu muc media (mac dinh theo module; VD: ebooks/EncListen/EnglishConversation_Premium_2nd)')
+    ap.add_argument('--data-js', default=None,
+                    help='file data JS dich (mac dinh theo module; VD: ebooks/EncListen/data/lst_data_enc.js)')
     ap.add_argument('--model', default='base')
     ap.add_argument('--lang', default='en')
     ap.add_argument('--beam', type=int, default=5)
@@ -510,8 +565,8 @@ def main():
     ap.add_argument('--force', action='store_true', help='lam lai ca video da co .srt')
     ap.add_argument('--only', nargs='*', default=[],
                     help='chi xu ly cac file nay (stem, VD: --only 08VOA 09VOA)')
-    ap.add_argument('--src-prefix', default='listensrt/media/',
-                    help='tien to src trong data (VD: ebooks/lptd/data/cd1/ de dung file goc)')
+    ap.add_argument('--src-prefix', default=None,
+                    help='tien to src trong data (mac dinh: duong dan media tuong doi tu repo root)')
     ap.add_argument('--title-prefix', default='',
                     help='tien to title (VD: "LPTD CD1 - ")')
     ap.add_argument('--title-template', default='',
@@ -527,103 +582,143 @@ def main():
                     help='chi transcribe file thieu .srt, khong sync vao data js')
     ap.add_argument('--split', action='append', default=[],
                     help='tach data theo folder: DIR:FILE:CONST (lap lai cho moi nhom). '
-                         'Mac dinh: music:lst_data_music.js:LISTEN_DATA_MUSIC, '
-                         'SpeakEnglishLikeAnAmerican:lst_data_selaa.js:LISTEN_DATA_SELAA, '
-                         '.:lst_data_voa.js:LISTEN_DATA_VOA (file vao listensrt/data/)')
+                         'Mac dinh theo module: .:lst_data_<module>.js:LISTEN_DATA_<MODULE>')
     a = ap.parse_args()
 
-    if not os.path.isdir(a.media_dir):
-        sys.exit('❌ Khong co thu muc: %s' % a.media_dir)
-    videos = []
-    for root, _, files in os.walk(a.media_dir):
-        for fn in files:
-            if fn.lower().endswith(MEDIA_EXTS):
-                # giu duong dan tuong doi (subfolder) de src/srt map dung
-                rel = os.path.relpath(os.path.join(root, fn), a.media_dir).replace(os.sep, '/')
-                videos.append(rel)
-    videos = sorted(videos)
-    # mp4 nao da co mp3/wav cung ten thi ignore mp4 (nhe repo, khoi push video nang)
-    aud_stems = {os.path.splitext(f)[0] for f in videos
-                 if f.lower().endswith(AUDIO_EXTS)}
-    kept = []
-    for vf in videos:
-        if vf.lower().endswith(VIDEO_EXTS) and os.path.splitext(vf)[0] in aud_stems:
-            print('⏭ %s: da co audio cung ten -> bo qua video nang' % vf)
-            continue
-        kept.append(vf)
-    videos = kept
-    videos_all = kept[:]  # sync LUON full list (ke ca file --only bo qua)
-    if a.only:
-        want = {w.lower() for w in a.only}
-        videos = [vf for vf in videos
-                  if os.path.splitext(vf)[0].lower() in want or vf.lower() in want
-                  or os.path.splitext(os.path.basename(vf))[0].lower() in want]
-        if not videos:
-            sys.exit('❌ --only khong khop file nao.')
-    if not videos:
-        print('ℹ %s chua co video (.mp4/.mkv/.mov/.webm).' % a.media_dir)
-    print('🎬 %d video trong %s' % (len(videos), a.media_dir))
+    # Chon module(s): --module/--media-dir/--data-js -> 1 dich; khong truyen gi -> tat ca module.
+    if a.module:
+        specs = [m for m in MODULES if m['key'] == a.module]
+    elif a.media_dir or a.data_js:
+        media_abs = os.path.normcase(os.path.abspath(a.media_dir)) if a.media_dir else None
+        data_abs = os.path.normcase(os.path.abspath(a.data_js)) if a.data_js else None
+        specs = []
+        for m in MODULES:
+            if media_abs and os.path.normcase(os.path.abspath(m['media'])) == media_abs:
+                specs = [m]
+                break
+            if data_abs and os.path.normcase(os.path.abspath(m['data'])) == data_abs:
+                specs = [m]
+                break
+        if not specs:
+            specs = [{'key': 'custom', 'media': a.media_dir or DEFAULT_MEDIA,
+                      'data': a.data_js or DEFAULT_DATA, 'const': None}]
+    else:
+        specs = MODULES
+
+    chosen = []
+    for m in specs:
+        media_dir = a.media_dir or m['media']
+        data_js = a.data_js or m['data']
+        same_data = os.path.normcase(os.path.abspath(data_js)) == os.path.normcase(os.path.abspath(m['data']))
+        const = m.get('const') if same_data and m.get('const') else infer_const(data_js)
+        chosen.append({'key': m['key'], 'media': media_dir, 'data': data_js, 'const': const})
 
     model = None
     if not a.sync_only:
         check_ffmpeg()
-        # entry da co subs trong data + khong .srt -> giu, khong transcribe lai.
-        # (data tach nhieu file nhom -> gom tu cac file lst_data_*.js)
-        _splits_early = [] if a.transcribe_only else ([parse_split(s) for s in a.split] or DEFAULT_SPLITS)
-        _data_dir_early = os.path.dirname(os.path.abspath(a.data_js))
-        old_keep_main = {}
-        try:
-            for _, _fn, _ in _splits_early:
-                _p = os.path.join(_data_dir_early, 'data', _fn)
-                try:
-                    with open(_p, encoding='utf-8') as _f:
-                        old_keep_main.update(parse_existing(_f.read()))
-                except Exception:
-                    pass
-        except Exception:
-            pass
+
+    matched_any = False
+    for spec in chosen:
+        media_dir = spec['media']
+        data_js = spec['data']
+        if not os.path.isdir(media_dir):
+            sys.exit('❌ Khong co thu muc: %s' % media_dir)
+        splits = [parse_split(s) for s in a.split] if a.split \
+            else [('.', os.path.basename(data_js), spec['const'])]
+        src_prefix = a.src_prefix if a.src_prefix is not None else default_src_prefix(media_dir)
+
+        videos = []
+        for root, _, files in os.walk(media_dir):
+            for fn in files:
+                if fn.lower().endswith(MEDIA_EXTS):
+                    # giu duong dan tuong doi (subfolder) de src/srt map dung
+                    rel = os.path.relpath(os.path.join(root, fn), media_dir).replace(os.sep, '/')
+                    videos.append(rel)
+        videos = sorted(videos)
+        # mp4 nao da co mp3/wav cung ten thi ignore mp4 (nhe repo, khoi push video nang)
+        aud_stems = {os.path.splitext(f)[0] for f in videos
+                     if f.lower().endswith(AUDIO_EXTS)}
+        kept = []
         for vf in videos:
-            base = os.path.splitext(vf)[0]
-            srt_en = os.path.join(a.media_dir, base + '.srt')
-            segs = None
-            if os.path.exists(srt_en) and not a.force:
-                segs = load_srt(srt_en)
-                if segs:
-                    print('✅ %s: da co EN -> bo qua' % vf)
-                    continue
-                print('📄 %s: EN .srt rong/hong -> transcribe lai' % vf)
-            stem_main = os.path.splitext(os.path.basename(vf))[0]
-            if not a.transcribe_only and not a.force and old_keep_main.get(stem_main, {}).get('finished'):
-                print('🔒 %s: data_finished=1 -> bo qua transcribe + srt' % vf)
+            if vf.lower().endswith(VIDEO_EXTS) and os.path.splitext(vf)[0] in aud_stems:
+                print('⏭ %s: da co audio cung ten -> bo qua video nang' % vf)
                 continue
-            if not a.transcribe_only and not os.path.exists(srt_en) and not a.force \
-                    and old_keep_main.get(stem_main, {}).get('has_subs'):
-                print('📌 %s: khong co .srt nhung data da co subs -> giu, khong transcribe' % vf)
+            kept.append(vf)
+        videos = kept
+        videos_all = kept[:]  # sync LUON full list (ke ca file --only bo qua)
+        if a.only:
+            want = {w.lower() for w in a.only}
+            videos = [vf for vf in videos
+                      if os.path.splitext(vf)[0].lower() in want or vf.lower() in want
+                      or os.path.splitext(os.path.basename(vf))[0].lower() in want]
+            if not videos:
+                if len(chosen) == 1:
+                    sys.exit('❌ --only khong khop file nao.')
                 continue
-            if segs is None:
-                if model is None:
-                    model = get_model(a.model)
-                print('📄 %s ...' % vf)
-                try:
-                    segs = transcribe(os.path.join(a.media_dir, vf), model, a.lang, a.beam,
-                                      word_times=(not a.no_word_times))
-                except Exception as e:
-                    print('   ❌ transcribe loi: %s' % e)
-                    continue
-            if not segs:
-                print('   ⚠ khong co segment -> bo qua')
-                continue
-            write_srt(srt_en, segs)
-            print('   EN: %d dong' % len(segs))
-            print('   🎉 xong %s' % vf)
+            matched_any = True
+        if not videos:
+            print('ℹ %s chua co file media.' % media_dir)
+        print('🎬 %d file trong %s' % (len(videos), media_dir))
 
-    if a.transcribe_only:
-        return
+        if not a.sync_only:
+            # entry da co subs trong data + khong .srt -> giu, khong transcribe lai.
+            _splits_early = [] if a.transcribe_only else splits
+            _data_dir_early = os.path.dirname(os.path.abspath(data_js))
+            old_keep_main = {}
+            try:
+                for _, _fn, _ in _splits_early:
+                    _p = os.path.join(_data_dir_early, _fn)
+                    try:
+                        with open(_p, encoding='utf-8') as _f:
+                            old_keep_main.update(parse_existing(_f.read()))
+                    except Exception:
+                        pass
+            except Exception:
+                pass
+            for vf in videos:
+                base = os.path.splitext(vf)[0]
+                srt_en = os.path.join(media_dir, base + '.srt')
+                segs = None
+                if os.path.exists(srt_en) and not a.force:
+                    segs = load_srt(srt_en)
+                    if segs:
+                        print('✅ %s: da co EN -> bo qua' % vf)
+                        continue
+                    print('📄 %s: EN .srt rong/hong -> transcribe lai' % vf)
+                stem_main = os.path.splitext(os.path.basename(vf))[0]
+                if not a.transcribe_only and not a.force and old_keep_main.get(stem_main, {}).get('finished'):
+                    print('🔒 %s: data_finished=1 -> bo qua transcribe + srt' % vf)
+                    continue
+                if not a.transcribe_only and not os.path.exists(srt_en) and not a.force \
+                        and old_keep_main.get(stem_main, {}).get('has_subs'):
+                    print('📌 %s: khong co .srt nhung data da co subs -> giu, khong transcribe' % vf)
+                    continue
+                if segs is None:
+                    if model is None:
+                        model = get_model(a.model)
+                    print('📄 %s ...' % vf)
+                    try:
+                        segs = transcribe(os.path.join(media_dir, vf), model, a.lang, a.beam,
+                                          word_times=(not a.no_word_times))
+                    except Exception as e:
+                        print('   ❌ transcribe loi: %s' % e)
+                        continue
+                if not segs:
+                    print('   ⚠ khong co segment -> bo qua')
+                    continue
+                write_srt(srt_en, segs)
+                print('   EN: %d dong' % len(segs))
+                print('   🎉 xong %s' % vf)
 
-    splits = [parse_split(s) for s in a.split] or DEFAULT_SPLITS
-    sync_data(a.data_js, a.media_dir, videos_all, a.gap,
-              a.src_prefix, a.title_prefix, a.order_start,
-              a.title_template, a.title_match, splits, a.force)
+        if a.transcribe_only:
+            continue
+
+        sync_data(data_js, media_dir, videos_all, a.gap,
+                  src_prefix, a.title_prefix, a.order_start,
+                  a.title_template, a.title_match, splits, a.force)
+
+    if a.only and not matched_any:
+        sys.exit('❌ --only khong khop file nao.')
 
 
 if __name__ == '__main__':

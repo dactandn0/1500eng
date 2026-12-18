@@ -7,8 +7,9 @@ compress_mp3.py - giam dung luong mp3 bai nghe (giong noi): mono + bitrate thap.
   - Giu nguyen file neu encode loi.
 
 Dung:
-    python listensrt/compress_mp3.py --dry-run        # xem truoc muc tiet kiem
+    python listensrt/compress_mp3.py --dry-run        # xem truoc muc tiet kiem (module mac dinh: EncListen)
     python listensrt/compress_mp3.py                   # nen that (mac dinh 64k mono)
+    python listensrt/compress_mp3.py --media-dir ebooks/Ssv5Listen/Speaking_Sample_Vol5 --dry-run
     python listensrt/compress_mp3.py --bitrate 96k --stereo --only English_1
     python listensrt/compress_mp3.py --bitrate 48k    # nghe nua (tiet kiem hon)
 
@@ -28,7 +29,8 @@ except Exception:
     pass
 
 HERE = os.path.dirname(os.path.abspath(__file__))
-DEFAULT_MEDIA = os.path.join(HERE, 'media')
+ROOT = os.path.dirname(HERE)
+DEFAULT_MEDIA = os.path.join(ROOT, 'ebooks', 'EncListen', 'EnglishConversation_Premium_2nd')
 AUDIO_EXTS = ('.mp3',)
 
 

@@ -1,19 +1,17 @@
 # Media nang + subtitle sinh tu dong: khong push (chay localhost giu file local).
-# De quy toan bo subfolder trong listensrt/media/.
-listensrt/media/**/*.mp4
-listensrt/media/**/*.mkv
-listensrt/media/**/*.mov
-listensrt/media/**/*.webm
-# listensrt/media/**/*.mp3
-listensrt/media/**/*.wav
-listensrt/media/**/*.m4a
-listensrt/media/**/*.ogg
-listensrt/media/**/*.oga
-listensrt/media/**/*.aac
-listensrt/media/**/*.flac
-listensrt/media/**/*.wma
-listensrt/media/**/*.srt
-# srt sinh tu dong trong ebooks (VD: ebooks/lptd) - data js moi la nguon that
+# De quy toan bo subfolder trong media cua cac module ebooks/*Listen/.
+ebooks/*Listen/**/*.mp4
+ebooks/*Listen/**/*.mkv
+ebooks/*Listen/**/*.mov
+ebooks/*Listen/**/*.webm
+# mp3 duoc track de app co audio san
+ebooks/*Listen/**/*.wav
+ebooks/*Listen/**/*.m4a
+ebooks/*Listen/**/*.ogg
+ebooks/*Listen/**/*.oga
+ebooks/*Listen/**/*.aac
+ebooks/*Listen/**/*.flac
+ebooks/*Listen/**/*.wma
 ebooks/**/*.srt
 __pycache__/
 /wordCollect/duplicate_words.txt

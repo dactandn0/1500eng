@@ -1,3 +1,4 @@
+// mapping vocab_phrasal_verb.js
 
 const kVerbForms = {
     arise: { base: 'arise', v_ing: 'arising', v2_ed: null, v2_irregular: 'arose', v3: 'arisen' },

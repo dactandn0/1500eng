@@ -1,4 +1,4 @@
-// baseListenSubtitle - LOGIC CHUNG cho trang nghe phu de (listensrt, lptdListen, ...).
+// baseListenSubtitle - LOGIC CHUNG cho trang nghe phu de (encListen, musicListen, lptdListen, ...).
 // Moi controller con chi truyen cfg: { data, posKey, starKey, groupLabel, dbgName }.
 // Template html 2 trang giu rieng (chi khac header). Search/data goc khong doi.
 var app = angular.module('baseListenApp', []);
@@ -46,7 +46,7 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 					}
 				} catch (e) { }
 				$scope.lessonPicker = { q: '', open: false, active: 0 };
-				// nhom bai dang bat (chu chay o header): lay tu LISTEN_GROUPS_LABEL trong data
+				// nhom bai cua module (chu chay o header): lay tu cfg.groupLabel
 				$scope.groupLabel = '';
 				$scope.groupLabel = cfg.groupLabel || '';
 				$scope.pickLesson = function (c) {

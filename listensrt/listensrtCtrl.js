@@ -8,7 +8,7 @@ app.controller("listensrtCtrl", function($scope, $rootScope, baseListenSubtitle)
 		dbgName: '__watchDbg',
 		header: {
 			eyebrow: 'LISTENING LAB',
-			title: 'Listen with Subtitle',
+			title: 'VOA - SSV5 - SELAA - ENC',
 			desc: 'Xem video/Audio, phụ đề chạy theo, chạm dòng để nhảy tới.',
 			status: 'TRY HARD'
 		}

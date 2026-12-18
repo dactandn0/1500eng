@@ -1476,6 +1476,37 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 						.replace(/"/g, '&quot;');
 				}
 
+				// Xuat Word: tu dang highlight tren subtitle -> in dam (<b>) trong file .doc.
+				function highlightDocHtml(text, seqs) {
+					const s = String(text || '');
+					if (!seqs || !seqs.length) return escapeDocHtml(s);
+					const tokens = wordTokens(s);
+					const marks = markHighlightTokens(tokens, seqs);
+					if (marks.indexOf(true) < 0) return escapeDocHtml(s);
+					let out = '';
+					let last = 0;
+					let i = 0;
+					while (i < tokens.length) {
+						const t = tokens[i];
+						out += escapeDocHtml(s.slice(last, t.start));
+						if (!marks[i]) {
+							out += escapeDocHtml(t.text);
+							last = t.end;
+							i++;
+							continue;
+						}
+						let spanLen = matchHighlightSeqAt(tokens, seqs, i);
+						if (spanLen < 1) spanLen = 1;
+						const start = t.start;
+						const end = tokens[i + spanLen - 1].end;
+						out += '<b>' + escapeDocHtml(s.slice(start, end)) + '</b>';
+						last = end;
+						i += spanLen;
+					}
+					out += escapeDocHtml(s.slice(last));
+					return out;
+				}
+
 				$scope.exportLessonDoc = function (ev) {
 					if (ev) {
 						try { ev.preventDefault(); } catch (e) { }
@@ -1484,8 +1515,9 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 					const lesson = $scope.lesson;
 					if (!lesson) return;
 					const title = lesson.title || 'lesson';
+					const hlSeqs = getLessonHighlightSeqs();
 					const rows = (lesson.subs || []).map(function (sub) {
-						const en = escapeDocHtml(sub && sub.en);
+						const en = highlightDocHtml(sub && sub.en, hlSeqs);
 						const vi = escapeDocHtml(sub && sub.vi);
 						return '<p>' + en + (vi ? '<br><i>' + vi + '</i>' : '') + '</p>';
 					}).join('');

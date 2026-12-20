@@ -1771,6 +1771,46 @@ input:focus {
   box-shadow: 0 4px 10px rgba(191, 151, 45, 0.16);
 }
 
+.media-cats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  margin-top: 0.6rem;
+}
+
+.media-cat {
+  padding: 0.35rem 0.7rem;
+  border: 1px solid #eee5c9;
+  border-radius: 999px;
+  background: #fffdf7;
+  color: #756d61;
+  font-size: 0.78rem;
+}
+
+.media-cat.is-active {
+  color: #5f470c;
+  background: #fff0b8;
+  border-color: #eadcae;
+}
+
+.media-cat-count {
+  margin-left: 0.15rem;
+  font-size: 0.68rem;
+  opacity: 0.7;
+}
+
+.ytb-cat {
+  display: inline-block;
+  margin-right: 0.25rem;
+  padding: 0.1rem 0.4rem;
+  border: 1px solid #eadcae;
+  border-radius: 999px;
+  background: #fff0b8;
+  color: #5f470c;
+  font-size: 0.68rem;
+  font-weight: 700;
+}
+
 .ytb-grid {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

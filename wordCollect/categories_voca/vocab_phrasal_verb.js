@@ -47,7 +47,7 @@ function Helper_GetVerbBase(word) {
 }
 
 const VOCAB_PHRASAL_VERBS_RAW = {
-    title: "P.Verb",
+    title: "Phrasal",
     color: "#ff009d",
     words: [
         { "word": "roll out", "type": "phr.v", "examples": [], "pron": "/roʊl aʊt/", "meaning": "trình bày, công khai" },

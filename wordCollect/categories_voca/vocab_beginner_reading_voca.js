@@ -76,7 +76,6 @@ const VOCAB_BEGINNER_READING_VOCA = {
     {"word": "currently", "type": "conj", "examples": [], "meaning": "hiện tại"},
     {"word": "decline", "type": "n, v", "examples": [], "meaning": "sự suy thoái, sự suy sụp, suy giảm, làm giảm"},
     {"word": "deem", "type": "v", "examples": [], "pron": "/di:m/", "meaning": "(v) cho rằng"},
-    {"word": "deliver", "type": "v", "examples": [], "pron": "/dɪˈlɪvər/", "meaning": "giao hàng"},
     {"word": "desensitise", "type": "v", "examples": [], "pron": "/di:'sensitaiz/", "meaning": "(v) làm mất cảm giác"},
     {"word": "detect", "type": "v", "examples": [], "meaning": "phát hiện"},
     {"word": "determine", "type": "v", "examples": [], "pron": "/di't3:min/", "meaning": "(v) xác định"},

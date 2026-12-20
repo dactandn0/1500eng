@@ -1,13 +1,12 @@
 // include data
-document.write('<script src="./media/media_data.js" type="text/javascript"></script>');
+document.write('<script src="./media/media_data.js?v=20261219-2" type="text/javascript"></script>');
 
 var app = angular.module("mediaApp", ['ngSanitize']);
 app.controller("mediaCtrl", function($scope, $rootScope, $sce) {
 
 $scope.tab = 'video'; // 'video' | 'image'
-$scope.setTab = function (t) {
-	$scope.tab = t;
-};
+$scope.category = 'all';
+$scope.categories = [];
 
 function ytbId(url) {
 	var m = String(url || '').match(/(?:v=|youtu\.be\/|shorts\/|embed\/)([A-Za-z0-9_-]{6,})/);
@@ -26,28 +25,81 @@ function fbEmbed(url) {
 	return '';
 }
 
-$scope.videos = (typeof YTB_DATA !== 'undefined' ? YTB_DATA : []).map(function (v) {
-	var id = ytbId(v.url);
-	return {
-		title: v.title || id || v.url,
-		embed: id ? 'https://www.youtube.com/embed/' + id : fbEmbed(v.url)
-	};
-});
+// Ho tro ca 2 dang: nhom { category, data: [...] } hoac phan tu phang { title, url/src, category }
+function eachItem(groups, visit) {
+	(groups || []).forEach(function (g) {
+		if (g && typeof g.category === 'string' && Array.isArray(g.data)) {
+			g.data.forEach(function (v) { visit(v, g.category); });
+		} else if (g) {
+			visit(g, g.category || 'Khác');
+		}
+	});
+}
 
-$scope.images = (typeof IMG_DATA !== 'undefined' ? IMG_DATA : []).map(function (v) {
+var videos = [];
+eachItem(typeof YTB_DATA !== 'undefined' ? YTB_DATA : [], function (v, category) {
+	var id = ytbId(v.url);
+	videos.push({
+		title: v.title || id || v.url,
+		embed: id ? 'https://www.youtube.com/embed/' + id : fbEmbed(v.url),
+		category: category || 'Khác'
+	});
+});
+$scope.videos = videos;
+
+var images = [];
+eachItem(typeof IMG_DATA !== 'undefined' ? IMG_DATA : [], function (v, category) {
 	var src = v.src || '';
 	// ten file tran (pic1.png, photo.jpeg) -> tu hieu media/images/
 	if (src && src.indexOf('/') < 0 && src.indexOf('http') !== 0 && src.indexOf('data:') !== 0) {
 		src = 'media/images/' + src;
 	}
-	return {
+	images.push({
 		title: v.title || '',
-		src: src
-	};
+		src: src,
+		category: category || 'Khác'
+	});
 });
+$scope.images = images;
+
+function currentList() {
+	return $scope.tab === 'video' ? $scope.videos : $scope.images;
+}
+
+function refreshCategories() {
+	var seen = {};
+	$scope.categories = currentList().reduce(function (out, v) {
+		if (v.category && !seen[v.category]) {
+			seen[v.category] = true;
+			out.push(v.category);
+		}
+		return out;
+	}, []);
+}
+
+$scope.setTab = function (t) {
+	$scope.tab = t;
+	$scope.category = 'all';
+	refreshCategories();
+};
+
+$scope.setCategory = function (c) {
+	$scope.category = c;
+};
+
+// filter predicate cho ng-repeat: 'all' = hien tat ca
+$scope.categoryFilter = function (v) {
+	return $scope.category === 'all' || v.category === $scope.category;
+};
+
+$scope.countCategory = function (c) {
+	return currentList().filter(function (v) { return v.category === c; }).length;
+};
 
 $scope.trust = function (url) {
 	try { return $sce.trustAsResourceUrl(url); } catch (e) { return url; }
 };
+
+refreshCategories();
 
 });

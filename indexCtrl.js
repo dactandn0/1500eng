@@ -6,10 +6,7 @@ var VocaToUI = VOCABULARY_DATA;
 // VocaForSearch: VocaToUI + cum can tra cuu (phrasal verb, BAT_QUI_TAC).
 // preProcess() tach moi dong en (<br>) thanh searchData[] -> o Search + tra dict khi click tu (getVocaFromDB).
 var VocaForSearch = VocaToUI
-	.concat(PHRASAL_VERB)
-	.concat(BAT_QUI_TAC)
 	.concat(SYNONYMS)
-// .concat(NATIONS)
 
 // kAllStories: pool truyen/bai doc (Collins, TikTok).
 // Dung o: tim cau vi du chua tu (doFetchSentences/fetchSentences) cho toast + modal vi du.
@@ -209,7 +206,7 @@ app.config(function ($routeProvider) {
 			controller: 'tiktokCtrl'
 		})
 		.when('/media', {
-			templateUrl: 'media/media.html',
+			templateUrl: 'media/media.html?v=20261219-1',
 			controller: 'mediaCtrl'
 		})
 		.when('/sampleSpeaking', {

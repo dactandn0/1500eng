@@ -272,7 +272,6 @@ const VOCAB_4K_BOOK2 = {
     {"word": "joy", "type": "n", "examples": [], "pron": "/dʒɔɪ/", "meaning": "niềm vui, sự hân hoan"},
     {"word": "junior", "type": "a, n", "examples": [], "pron": "/ˈdʒuː.njər/", "meaning": "cấp dưới, nhỏ tuổi hơn, năm thứ 3"},
     {"word": "kindly", "type": "adjective, adverb", "examples": [], "meaning": "vui lòng"},
-    {"word": "label", "type": "n, v", "examples": [], "pron": "/ˈleɪ.bəl/", "meaning": "nhãn, nhãn mác, dán nhãn"},
     {"word": "labor", "type": "noun, verb", "examples": [], "meaning": "nhân công, làm lụng"},
     {"word": "laughter", "type": "n", "examples": [], "pron": "/ˈlæf.tər/", "meaning": "tiếng cười"},
     {"word": "layer", "type": "n, v", "examples": [], "pron": "/ˈleɪ.ər/", "meaning": "lớp, tầng"},

@@ -1,5 +1,6 @@
 const VOCAB_EMOTION_FEELING = {
   title: "Feeling",
+  color: '#1f86e7',
   category_name: "feeling",
   words: [
     { "word": "angry", "type": "a", "examples": [], "pron": "/ˈæŋɡri/", "meaning": "tức giận" },
@@ -32,6 +33,21 @@ const VOCAB_EMOTION_FEELING = {
     { "word": "thirsty", "type": "a", "examples": [], "pron": "/ˈθɜːrsti/", "meaning": "khát nước" },
     { "word": "tired", "type": "a", "examples": [], "pron": "/ˈtaɪərd/", "meaning": "mệt mỏi" },
     { "word": "uncomfortable", "type": "a", "examples": [], "pron": "/ʌnˈkʌmfətəbl/", "meaning": "khó chịu, không thoải mái" },
-    { "word": "worried", "type": "a", "examples": [], "pron": "/ˈwʌrid/", "meaning": "lo lắng" }
+    { "word": "worried", "type": "a", "examples": [], "pron": "/ˈwʌrid/", "meaning": "lo lắng" },
+
+    {"word": "very happy", "type": "a", "examples": [], "pron": "", "meaning": "vui sướng, phấn khích tột độ"},
+    {"word": "very important", "type": "a", "examples": [], "pron": "", "meaning": "quan trọng, then chốt"},
+    {"word": "very tired", "type": "a", "examples": [], "pron": "", "meaning": "kiệt sức"},
+    {"word": "very easy", "type": "a", "examples": [], "pron": "", "meaning": "quá dễ"},
+    {"word": "very hungry", "type": "a", "examples": [], "pron": "", "meaning": "đói meo"},
+    {"word": "very cold", "type": "a", "examples": [], "pron": "", "meaning": "lạnh cóng, rét buốt"},
+    {"word": "very worried", "type": "a", "examples": [], "pron": "", "meaning": "bồn chồn, bất an"},
+    {"word": "very dangerous", "type": "a", "examples": [], "pron": "", "meaning": "đầy hiểm họa"},
+    {"word": "very busy", "type": "a", "examples": [], "pron": "", "meaning": "bận ngập đầu"},
+    {"word": "very beautiful", "type": "a", "examples": [], "pron": "", "meaning": "tuyệt đẹp"},
+    {"word": "very expensive", "type": "a", "examples": [], "pron": "", "meaning": "đắt cắt cổ"},
+    {"word": "very scared", "type": "a", "examples": [], "pron": "", "meaning": "kinh hãi"},
+    {"word": "very interesting", "type": "a", "examples": [], "pron": "", "meaning": "cuốn hút"},
+    {"word": "very good", "type": "a", "examples": [], "pron": "", "meaning": "tài giỏi"},
   ]
 };

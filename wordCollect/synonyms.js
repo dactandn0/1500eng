@@ -11,8 +11,7 @@ let SynonymData = [
 		casual: "create",
 		type: "v",
 		mean: "tạo ra, sản xuất"
-	}
-	,
+	},
 	{
 		words: "vulnerability | weakness | fragility | susceptibility",
 		casual: "Weakness",
@@ -1085,6 +1084,23 @@ let SynonymData = [
 		type: "a",
 		mean: "sáng tạo, giàu trí tưởng tượng"
 	}
+	,
+	{ words: "very happy | thrilled", casual: "", type: "a", mean: "vui sướng, phấn khích tột độ" },
+	{ words: "very important | crucial", casual: "", type: "a", mean: "quan trọng, then chốt" },
+	{ words: "very tired | exhausted", casual: "", type: "a", mean: "kiệt sức, rả rời" },
+	{ words: "very easy | effortless", casual: "", type: "a", mean: "dễ dàng" },
+	{ words: "very hungry | starving", casual: "", type: "a", mean: "đói meo, đói lả" },
+	{ words: "very cold | freezing", casual: "", type: "a", mean: "cóng, rét" },
+	{ words: "very worried | anxious", casual: "", type: "a", mean: "bồn chồn, bất an" },
+	{ words: "very dangerous | perilous", casual: "", type: "a", mean: "Rất nguy hiểm, đầy hiểm họa" },
+	{ words: "very busy | swamped", casual: "", type: "a", mean: "Ngập đầu, bận tối mắt mũi" },
+	{ words: "very beautiful | stunning", casual: "", type: "a", mean: "tuyệt đẹp" },
+	{ words: "very angry | furious", casual: "", type: "a", mean: "giận sôi máu, nổi điên" },
+	{ words: "very expensive | exorbitant", casual: "", type: "a", mean: "đắt cắt cổ" },
+	{ words: "very scared | terrified", casual: "", type: "a", mean: "kinh hãi" },
+	{ words: "very interesting | fascinating", casual: "", type: "a", mean: "cuốn hút, hấp dẫn kỳ lạ" },
+	{ words: "very good | excellent", casual: "", type: "a", mean: "xuất sắc" },
+
 ];
 
 

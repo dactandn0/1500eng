@@ -99,7 +99,7 @@ function Helper_GetVocaFromWordFull(wordFull) {
 	wordFull = Helper_RemoveHTMLtag(wordFull);
 
 	//get verb-ed, Vpp
-	if (wordFull.indexOf(kVERB_3_COL) !== -1) return wordFull.split(kVERB_3_COL)[0];
+	if (wordFull.indexOf('(verb)') !== -1) return wordFull.split('(verb)')[0];
 
 	let result = "";
 	const lastSpaceIdx = wordFull.lastIndexOf(" ");

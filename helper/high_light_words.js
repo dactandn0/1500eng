@@ -10,21 +10,35 @@ function IRR_ExtractWords(story) {
 
 	var phraVerbs = []
 
-	for (var i = 0; i < PHRASAL_VERB_DATA.length; i++) {
-		var ele = PHRASAL_VERB_DATA[i]
-		var bare = ele.word
-		var prep = ele.prep
-		var Vs_es = Helper_N_V_Add_S_ES(bare)
-		var Ving = Helper_N_V_Add_ING(bare)
-		var V2 = getVerb_Irr(bare, 2)
-		if (V2 === '!') V2 = Helper_Add_ED(bare)
-		var Vpp = getVerb_Irr(bare, 3)
-		if (Vpp === '!') Vpp = Helper_Add_ED(bare)
-
-		var regex = new RegExp(`\\b(${bare}|${Vs_es}|${Ving}|${V2}|${Vpp})\\s+(${prep})\\b`, 'gi')
-		var matches = english.match(regex);
-		if (matches)
-			phraVerbs = phraVerbs.concat(matches)
+	// Phrasal verbs lay tu vocab_phrasal_verb.js (VOCAB_PHRASAL_VERBS_RAW + expandPhraseVariants)
+	if (!window.__irrPhrasalRegexCache) {
+		var cache = []
+		var rawList = (typeof VOCAB_PHRASAL_VERBS_RAW !== 'undefined' && VOCAB_PHRASAL_VERBS_RAW && Array.isArray(VOCAB_PHRASAL_VERBS_RAW.words))
+			? VOCAB_PHRASAL_VERBS_RAW.words : []
+		var escRe = function (s) { return String(s).replace(/[.*+?^${}()|[\]\\]/g, '\\$&') }
+		for (var r = 0; r < rawList.length; r++) {
+			var phrase = String(rawList[r] && rawList[r].word || '').trim()
+			if (!phrase) continue
+			var variants = []
+			try {
+				if (typeof expandPhraseVariants === 'function' && typeof kVerbForms !== 'undefined') {
+					variants = expandPhraseVariants(phrase, kVerbForms, (typeof kPlaceholderForms !== 'undefined' ? kPlaceholderForms : null))
+						.map(function (x) { return x && x.name })
+						.filter(Boolean)
+				}
+			} catch (e) {}
+			if (!variants.length) variants = [phrase]
+			variants = variants.filter(function (v, idx, arr) { return arr.indexOf(v) === idx })
+			variants.sort(function (a, b) { return b.length - a.length })
+			try {
+				cache.push(new RegExp('\\b(' + variants.map(escRe).join('|') + ')\\b', 'gi'))
+			} catch (e2) {}
+		}
+		window.__irrPhrasalRegexCache = cache
+	}
+	for (var i = 0; i < window.__irrPhrasalRegexCache.length; i++) {
+		var matches = english.match(window.__irrPhrasalRegexCache[i])
+		if (matches) phraVerbs = phraVerbs.concat(matches)
 	}
 
 	var phraRegex = ''

@@ -133,7 +133,7 @@ app.config(function ($routeProvider) {
 			controller: 'vocaNotedCtrl'
 		})
 		.when('/wordCollect', {
-			templateUrl: 'wordCollect/wordCollect.html?v=20261216-3',
+			templateUrl: 'wordCollect/wordCollect.html?v=20261220-3',
 			controller: 'wordCollectCtrl'
 		})
 		.when('/quiz', {

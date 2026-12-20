@@ -911,11 +911,6 @@ input:focus {
   display: none;
 }
 
-.word-collect-page,
-.noted-page {
-  font-size: 0.62rem;
-}
-
 .word-collect-page .study-status,
 .noted-page .study-status {
   padding: 0.25rem 0.55rem;
@@ -1471,7 +1466,7 @@ input:focus {
 
 .word-text-main {
   color: #403d37;
-  font-weight: 600;
+  font-weight: 400;
 }
 
 .word-text-detail {

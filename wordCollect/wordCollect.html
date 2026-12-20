@@ -33,10 +33,10 @@
 
 	<div ng-repeat="category in visibleCategories() track by category.idx" class="word-category" id="wcat-{{category.idx}}">
 		<h6 class="accordion">
-			<a href ng-click="acc_click(category.idx)" ng-class="{'is-open': acc_isShow(category.idx)}">
+			<a href ng-click="categoryHeaderClick(category.idx)" ng-class="{'is-open': acc_isShow(category.idx)}">
 				<span class="category-number">{{$index + 1}}</span>
 				<span>{{category.title}}</span>
-				<small>{{wordSearch ? filteredWords(category).length : category.num}} words</small>
+				<small>{{wordSearch ? categoryMatchCount(category) : category.num}} words</small>
 				<i class="fa" ng-class="acc_isShow(category.idx) ? 'fa-chevron-up' : 'fa-chevron-down'"
 					aria-hidden="true"></i>
 			</a>
@@ -72,13 +72,13 @@
 				<button type="button" class="btn btn-sm btn-primary vocaNoteBtn word-row-action"
 					ng-show="!IsWordSavedBefore(word.word)" ng-click="$event.stopPropagation(); saveNoted(word.word)"
 					title="Save word" aria-label="Save word"><i class="fa fa-bookmark" aria-hidden="true"></i></button>
-				<span compile="word.p1" class="word-text word-text-main"></span>
+				<span compile="word.p1" class="watch-sub-en"></span>
 				<!-- <span compile="word.p2" ng-click="showExampleModal(word.full, $event)" class="word-text word-text-detail"></span> -->
-				<div class="word-examples" ng-if="exSent[wordHead(word.full)] && wordHead(word.full) === openExHead">
-					<div class="word-examples-loading" ng-if="exSent[wordHead(word.full)].loading">
+				<div class="word-examples" ng-if="exSent[word.head] && word.head === openExHead">
+					<div class="word-examples-loading" ng-if="exSent[word.head].loading">
 						<i class="fa fa-spinner fa-spin" aria-hidden="true"></i> Loading examples...
 					</div>
-					<div class="example-sentence" ng-repeat="s in exSent[wordHead(word.full)].list track by $index"
+					<div class="example-sentence" ng-repeat="s in exSent[word.head].list track by $index"
 						ng-click="playExample($event, s)" role="button" tabindex="0" title="Tap to listen">
 						<span class="example-number">{{$index + 1}}</span>
 						<span ng-bind-html="s.html"></span>
@@ -93,7 +93,7 @@
 						</div>
 					</div>
 					<div class="word-examples-empty"
-						ng-if="!exSent[wordHead(word.full)].loading && !exSent[wordHead(word.full)].list.length">
+						ng-if="!exSent[word.head].loading && !exSent[word.head].list.length">
 						No examples found.
 					</div>
 				</div>

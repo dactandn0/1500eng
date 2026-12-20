@@ -1,5 +1,5 @@
 const VOCAB_TIME = {
-  title: "time",
+  title: "Time",
   words: [
     {"word": "afternoon", "type": "n", "examples": [], "pron": "/æf.tɚˈnuːn/", "meaning": "buổi chiều"},
     {"word": "dawn", "type": "n", "examples": [], "pron": "/dɑːn/", "meaning": "bình minh"},

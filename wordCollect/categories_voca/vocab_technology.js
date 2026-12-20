@@ -1,5 +1,5 @@
-const VOCAB_TECHNOLOGY_IELTS = {
-  title: "Technology (Ielts)",
+const VOCAB_TECHNOLOGY = {
+  title: "Technology",
   words: [
     {"word": "3D printing", "type": "", "examples": [], "pron": "/ˌθriː diː ˈprɪntɪŋ/", "meaning": "In 3D"},
     {"word": "Advancement", "type": "", "examples": [], "pron": "/ədˈvænsmənt/", "meaning": "Sự tiến bộ, sự phát triển"},

@@ -4,7 +4,7 @@ document.write('<script src="./wordCollect/word_family.js?v=20261126-2" type="te
 
 
 var app = angular.module("wordCollectApp", []);
-app.controller("wordCollectCtrl", function($scope, $rootScope, $timeout, $filter, $location, $route) {
+app.controller("wordCollectCtrl", function($scope, $rootScope, $timeout, $filter, $location, $route, toastr) {
 
 const kSTORIES = ($rootScope.VocaToUI || []).concat(typeof CATEGORIES_VOCA_DATA !== 'undefined' ? CATEGORIES_VOCA_DATA : []);
 
@@ -41,17 +41,31 @@ $scope.wordNextPage = function (cat) {
 	$scope.wordPage = ($scope.wordPage + 1) % pc;
 };
 
-// Khi search: chi hien category co chua tu khop.
+// Khi search: hien category co chua tu khop HOAC co ten category khop.
 $scope.visibleCategories = function () {
 	var list = $scope.storyTitles || [];
 	if (!$scope.wordSearch) return list;
-	return list.filter(function (cat) { return $scope.filteredWords(cat).length > 0; });
+	var q = String($scope.wordSearch).toLowerCase();
+	return list.filter(function (cat) {
+		if (String(cat.title || '').toLowerCase().indexOf(q) >= 0) return true;
+		return $scope.filteredWords(cat).length > 0;
+	});
+};
+
+// So tu hien tren header category khi search (uu tien so tu khop;
+// neu chi khop ten category thi hien tong so tu cua category).
+$scope.categoryMatchCount = function (cat) {
+	var n = $scope.filteredWords(cat).length;
+	if (n) return n;
+	var q = String($scope.wordSearch || '').toLowerCase();
+	if (q && String(cat.title || '').toLowerCase().indexOf(q) >= 0) return cat.num;
+	return 0;
 };
 
 $scope.visibleWordCount = function () {
 	var list = $scope.visibleCategories();
 	var total = 0;
-	for (var i = 0; i < list.length; i++) total += $scope.filteredWords(list[i]).length;
+	for (var i = 0; i < list.length; i++) total += $scope.categoryMatchCount(list[i]);
 	return total;
 };
 
@@ -160,8 +174,12 @@ $scope.wordHead = function (full) {
 
 $scope.wordClick = function (ev, word) {
 	stopLessonAudio();
-	try { IndexCtrlScope.Index_Speak(ev, word.full); } catch (e) {}
-	var head = $scope.wordHead(word.full);
+	if (!word) return;
+	var spoken = word.word || word.full;
+	try { IndexCtrlScope.Index_Speak(ev, spoken); } catch (e) {
+		try { if (typeof ngClickSpeechShowToast === 'function') ngClickSpeechShowToast(spoken, false, true); } catch (e2) {}
+	}
+	var head = word.head || $scope.wordHead(spoken);
 	if (!($scope.exSent[head])) {
 		$scope.exSent[head] = { loading: false, list: fetchLocalExamples(word) };
 	}
@@ -241,9 +259,16 @@ $scope.playExample = function (ev, item) {
 	if (ev) { try { ev.stopPropagation(); } catch (e) {} }
 	if (item && item.fromLesson && item.audioSrc) {
 		playLessonAudio(item);
-		return;
+	} else {
+		$scope.speakSentence(null, item);
 	}
-	$scope.speakSentence(null, item);
+	// Touch example: show toast Google dich cau vi du.
+	var txt = examplePlainText(item);
+	if (txt) {
+		try {
+			if (typeof ngClickSpeechShowToast === 'function') ngClickSpeechShowToast(txt, true, false);
+		} catch (e2) {}
+	}
 };
 
 $scope.openExampleLesson = function (ev, item) {
@@ -337,9 +362,9 @@ $scope.acc_isShow = function (id) {
 	return $scope.openCategories[id] === true;
 };
 
-$scope.acc_click = function (id) {
+$scope.acc_click = function (id, forceOpen) {
 	// single-open: mo header nay thi dong cac header khac
-	var willOpen = !$scope.openCategories[id];
+	var willOpen = forceOpen === true ? true : !$scope.openCategories[id];
 	$scope.openCategories = {};
 	$scope.wordPage = 0;
 	if (willOpen) $scope.openCategories[id] = true;
@@ -358,6 +383,19 @@ $scope.acc_click = function (id) {
 			} catch (e2) {}
 		}, 60);
 	}
+};
+
+// Click ten category:
+// - Dang search -> xoa search (hien tat ca category), mo + nhay toi category vua tim.
+// - Binh thuong -> toggle accordion nhu cu.
+$scope.categoryHeaderClick = function (id) {
+	if ($scope.wordSearch) {
+		$scope.wordSearch = '';
+		$scope.wordPage = 0;
+		$scope.acc_click(id, true);
+		return;
+	}
+	$scope.acc_click(id);
 };
 
 $scope.openAll = function () {
@@ -388,7 +426,11 @@ $scope.preProcess = function () {
 	for (let k = 0; k < kSTORIES.length; k++) {
 		const story = kSTORIES[k];
 		const words = Array.isArray(story.words)
-			? story.words.filter(function (w) { return !(w && w.hiddenRender); }).map(Helper_VocaWordToSlice)
+			? story.words.filter(function (w) { return !(w && w.hiddenRender); }).map(function (w) {
+				var sliced = Helper_VocaWordToSlice(w);
+				sliced.head = $scope.wordHead(sliced.word || sliced.full);
+				return sliced;
+			})
 			: [];
 		$scope.storyTitles.push({
 			title: story.title,

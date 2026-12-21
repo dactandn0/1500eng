@@ -9,8 +9,10 @@ let SynonymData = [
 	{
 		words: "create | produce",
 		casual: "create",
+		pron: "/kriˈeɪt/|/prəˈduːs/",
 		type: "v",
-		mean: "tạo ra, sản xuất"
+		mean: "tạo ra, sản xuất",
+		category_name: "4k Book1"
 	},
 	{
 		words: "vulnerability | weakness | fragility | susceptibility",
@@ -1159,6 +1161,7 @@ function GetSynonymCategoryWords() {
 		const categoryName = String(item.category_name || '').trim()
 		if (!categoryName) continue
 		const words = String(item.words || '').split('|')
+		const prons = String(item.pron || '').split('|')
 		for (var j = 0; j < words.length; j++) {
 			const word = StripSynonymIpa(words[j])
 			if (!word) continue
@@ -1166,7 +1169,7 @@ function GetSynonymCategoryWords() {
 				word: word,
 				type: String(item.type || '').trim(),
 				examples: [],
-				pron: '',
+				pron: String(prons[j] || '').trim(),
 				meaning: String(item.mean || '').trim(),
 				category_name: categoryName
 			})

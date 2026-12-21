@@ -59,7 +59,7 @@ document.write('<script src="wordCollect/categories_voca/vocab_technology.js?v=2
 document.write('<script src="wordCollect/categories_voca/vocab_advertising.js?v=20261205-2" type="text/javascript"></script>');
 
 
-document.write('<script src="wordCollect/categories_voca/vocab_4k_book1.js?v=20261205-2" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/vocab_4k_book1.js?v=20261221-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_4k_book2.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_4k_book3.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_4k_book4.js?v=20261205-2" type="text/javascript"></script>');

@@ -1,7 +1,7 @@
 
 
 const VOCAB_UNCATEGORIZED = {
-  title: "UNCATEGORIZED",
+  title: "?",
   words: [
     { "word": "accountability", "type": "n", "examples": [], "pron": "/ˌæk.baʊnˈtæb.ɪl.ə.ti/", "meaning": "sự chịu trách nhiệm" },
     { "word": "chant", "type": "n,v", "examples": [], "pron": "/tʃɑːnt/", "meaning": "hô vang khẩu hiệu, tụng/hát lặp lại" },
@@ -23,7 +23,7 @@ const VOCAB_UNCATEGORIZED = {
       "type": "n",
       "examples": [],
       "pron": "/ˈset.əl.mənt/",
-      "meaning": "sự dàn xếp, thỏa thuận; sự giải quyết tranh chấp; khu định cư; sự định cư; sự thanh toán, quyết toán"
+      "meaning": "sự dàn xếp, thỏa thuận; sự giải quyết"
     }
 
 

@@ -12,13 +12,14 @@ let SynonymData = [
 		pron: "/kriˈeɪt/|/prəˈduːs/",
 		type: "v",
 		mean: "tạo ra, sản xuất",
-		category_name: "4k Book1"
+		title: "4k Book1"
 	},
 	{
 		words: "vulnerability | weakness | fragility | susceptibility",
 		casual: "Weakness",
 		type: "n",
-		mean: "điểm yếu, sự yếu đuối, lỗ hổng (dễ bị tổn thương)"
+		mean: "điểm yếu, sự yếu đuối, lỗ hổng (dễ bị tổn thương)",
+		title: "xxx"
 	}
 	,
 	{
@@ -1087,21 +1088,21 @@ let SynonymData = [
 		mean: "sáng tạo, giàu trí tưởng tượng"
 	}
 	,
-	{ words: "very happy | thrilled", casual: "", type: "a", mean: "vui sướng, phấn khích tột độ", category_name: "Feeling" },
-	{ words: "very important | crucial", casual: "", type: "a", mean: "quan trọng, then chốt", category_name: "Feeling" },
-	{ words: "very tired | exhausted", casual: "", type: "a", mean: "kiệt sức, rả rời", category_name: "Feeling" },
-	{ words: "very easy | effortless", casual: "", type: "a", mean: "dễ dàng", category_name: "Feeling" },
-	{ words: "very hungry | starving", casual: "", type: "a", mean: "đói meo, đói lả", category_name: "Feeling" },
-	{ words: "very cold | freezing", casual: "", type: "a", mean: "cóng, rét", category_name: "Feeling" },
-	{ words: "very worried | anxious", casual: "", type: "a", mean: "bồn chồn, bất an", category_name: "Feeling" },
-	{ words: "very dangerous | perilous", casual: "", type: "a", mean: "Rất nguy hiểm, đầy hiểm họa", category_name: "Feeling" },
-	{ words: "very busy | swamped", casual: "", type: "a", mean: "Ngập đầu, bận tối mắt mũi", category_name: "Feeling" },
-	{ words: "very beautiful | stunning", casual: "", type: "a", mean: "tuyệt đẹp", category_name: "Feeling" },
-	{ words: "very angry | furious", casual: "", type: "a", mean: "giận sôi máu, nổi điên", category_name: "Feeling" },
-	{ words: "very expensive | exorbitant", casual: "", type: "a", mean: "đắt cắt cổ", category_name: "Feeling" },
-	{ words: "very scared | terrified", casual: "", type: "a", mean: "kinh hãi", category_name: "Feeling" },
-	{ words: "very interesting | fascinating", casual: "", type: "a", mean: "cuốn hút, hấp dẫn kỳ lạ", category_name: "Feeling" },
-	{ words: "very good | excellent", casual: "", type: "a", mean: "xuất sắc", category_name: "Feeling" },
+	{ words: "very happy | thrilled", casual: "", type: "a", mean: "vui sướng, phấn khích tột độ", title: "Feeling" },
+	{ words: "very important | crucial", casual: "", type: "a", mean: "quan trọng, then chốt", title: "Feeling" },
+	{ words: "very tired | exhausted", casual: "", type: "a", mean: "kiệt sức, rả rời", title: "Feeling" },
+	{ words: "very easy | effortless", casual: "", type: "a", mean: "dễ dàng", title: "Feeling" },
+	{ words: "very hungry | starving", casual: "", type: "a", mean: "đói meo, đói lả", title: "Feeling" },
+	{ words: "very cold | freezing", casual: "", type: "a", mean: "cóng, rét", title: "Feeling" },
+	{ words: "very worried | anxious", casual: "", type: "a", mean: "bồn chồn, bất an", title: "Feeling" },
+	{ words: "very dangerous | perilous", casual: "", type: "a", mean: "Rất nguy hiểm, đầy hiểm họa", title: "Feeling" },
+	{ words: "very busy | swamped", casual: "", type: "a", mean: "Ngập đầu, bận tối mắt mũi", title: "Feeling" },
+	{ words: "very beautiful | stunning", casual: "", type: "a", mean: "tuyệt đẹp", title: "Feeling" },
+	{ words: "very angry | furious", casual: "", type: "a", mean: "giận sôi máu, nổi điên", title: "Feeling" },
+	{ words: "very expensive | exorbitant", casual: "", type: "a", mean: "đắt cắt cổ", title: "Feeling" },
+	{ words: "very scared | terrified", casual: "", type: "a", mean: "kinh hãi", title: "Feeling" },
+	{ words: "very interesting | fascinating", casual: "", type: "a", mean: "cuốn hút, hấp dẫn kỳ lạ", title: "Feeling" },
+	{ words: "very good | excellent", casual: "", type: "a", mean: "xuất sắc", title: "Feeling" },
 
 ];
 
@@ -1152,14 +1153,13 @@ function StripSynonymIpa(text) {
 	return String(text == null ? '' : text).replace(/\/[^\/]*\//g, ' ').replace(/\s+/g, ' ').trim()
 }
 
-// Cac nhom synonym co category_name se duoc tach thanh word entry de gop vao
-// topic tuong ung (tranh lap lai tung word trong file category).
+// Cac nhom synonym se duoc tach thanh word entry de gop vao topic tuong ung
+// (title; nhom khong co title se vao topic "?"). Tranh lap lai tung word trong file category.
 function GetSynonymCategoryWords() {
 	const rows = []
 	for (var i = 0; i < SynonymData.length; i++) {
 		const item = SynonymData[i] || {}
-		const categoryName = String(item.category_name || '').trim()
-		if (!categoryName) continue
+		const title = String(item.title || item.category_name || '?').trim() || '?'
 		const words = String(item.words || '').split('|')
 		const prons = String(item.pron || '').split('|')
 		for (var j = 0; j < words.length; j++) {
@@ -1171,7 +1171,7 @@ function GetSynonymCategoryWords() {
 				examples: [],
 				pron: String(prons[j] || '').trim(),
 				meaning: String(item.mean || '').trim(),
-				category_name: categoryName
+				title: title
 			})
 		}
 	}

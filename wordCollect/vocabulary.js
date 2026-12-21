@@ -85,7 +85,7 @@ const VOCABULARY_DATA = [
 
 ];
 
-// Gop cac nhom SynonymData co category_name vao topic tuong ung.
+// Gop cac nhom SynonymData vao topic theo field title (mac dinh "?").
 // Nho vay category file khong can lap lai tung word cua nhom synonym.
 (function mergeSynonymCategoryWords() {
   if (typeof GetSynonymCategoryWords !== 'function') return;
@@ -101,11 +101,11 @@ const VOCABULARY_DATA = [
     if (topic.category_name) topicByKey[keyOf(topic.category_name)] = topic;
   });
   rows.forEach(function (row) {
-    const key = keyOf(row.category_name);
-    if (!key) return;
+    const title = String(row.title || '?').trim() || '?';
+    const key = keyOf(title);
     let topic = topicByKey[key];
     if (!topic) {
-      topic = { title: row.category_name, color: '#ff5303', words: [] };
+      topic = { title: title, color: '#ff5303', words: [] };
       topicByKey[key] = topic;
       VOCABULARY_DATA.push(topic);
     }

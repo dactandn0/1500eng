@@ -2,6 +2,7 @@
 
 const VOCAB_UNCATEGORIZED = {
   title: "Unspecified",
+  color: "#ff0000",
   words: [
     { "word": "accountability", "type": "n", "examples": [], "pron": "/ˌæk.baʊnˈtæb.ɪl.ə.ti/", "meaning": "sự chịu trách nhiệm" },
     { "word": "chant", "type": "n,v", "examples": [], "pron": "/tʃɑːnt/", "meaning": "hô vang khẩu hiệu, tụng/hát lặp lại" },
@@ -18,6 +19,7 @@ const VOCAB_UNCATEGORIZED = {
     { "word": "finalise", "type": "v", "examples": [], "pron": "/ˈfaɪnəlaɪz/", "meaning": "kết thúc, hoàn thành" },
     { "word": "shortlist", "type": "v", "examples": [], "pron": "/ˈʃɔːt.lɪst/", "meaning": "lọc ra, chọn lọc" },
     { "word": "lose", "type": "v", "examples": [], "pron": "/ləʊz/", "meaning": "mất, thất bại, thua, mất mát" },
+    { "word": "giggle", "type": "v", "examples": [ ], "pron": "/ˈɡɪɡ.əl/", "meaning": "cười khúc khích" },
     { "word": "settlement", "type": "n", "examples": [], "pron": "/ˈset.əl.mənt/", "meaning": "sự dàn xếp, thỏa thuận; sự (khu) định cư; sự thanh (quyết) toán" }
 
 

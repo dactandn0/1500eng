@@ -51,9 +51,7 @@ const IMG_DATA = [
 		data: [
 			{ title: 'shape', src: 'shape.jpg' },
 			{ title: 'BaseTop', src: 'BaseTop.jpg' },
-			{ title: 'shape HL', src: 'shape_HL.jpg' },
 			{ title: 'shape oval almond', src: 'shape_oval_almond.jpg' },
-			{ title: 'Shapes', src: 'Shapes.png' },
 		]
 	},
 	{
@@ -124,6 +122,13 @@ const IMG_DATA = [
 		category: 'Hoa cúc',
 		data: [
 			{ title: 'HoaCuc Supply', src: 'HoaCuc_Supply.jpg' },
+		]
+	},
+	{
+		category: 'Khác',
+		data: [
+			{ title: 'shape HL', src: 'shape_HL.png' },
+			{ title: 'Shapes', src: 'Shapes.jpg' },
 		]
 	},
 ];

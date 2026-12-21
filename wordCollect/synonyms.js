@@ -15,7 +15,7 @@ let SynonymData = [
 	},
 	{
 		words: "vulnerability | weakness | fragility | susceptibility",
-		casual: "Weakness",
+		casual: "weakness",
 		type: "n",
 		mean: "điểm yếu, sự yếu đuối, lỗ hổng (dễ bị tổn thương)",
 	}
@@ -1072,12 +1072,6 @@ let SynonymData = [
 		casual: "reliable",
 		type: "a",
 		mean: "đáng tin cậy"
-	},
-	{
-		words: "thank | appreciate",
-		casual: "appreciate",
-		type: "v | n,v",
-		mean: "cảm ơn, cảm kích"
 	},
 	{
 		words: "creative | imaginative",

@@ -1085,21 +1085,21 @@ let SynonymData = [
 		mean: "sáng tạo, giàu trí tưởng tượng"
 	}
 	,
-	{ words: "very happy | thrilled", casual: "", type: "a", mean: "vui sướng, phấn khích tột độ" },
-	{ words: "very important | crucial", casual: "", type: "a", mean: "quan trọng, then chốt" },
-	{ words: "very tired | exhausted", casual: "", type: "a", mean: "kiệt sức, rả rời" },
-	{ words: "very easy | effortless", casual: "", type: "a", mean: "dễ dàng" },
-	{ words: "very hungry | starving", casual: "", type: "a", mean: "đói meo, đói lả" },
-	{ words: "very cold | freezing", casual: "", type: "a", mean: "cóng, rét" },
-	{ words: "very worried | anxious", casual: "", type: "a", mean: "bồn chồn, bất an" },
-	{ words: "very dangerous | perilous", casual: "", type: "a", mean: "Rất nguy hiểm, đầy hiểm họa" },
-	{ words: "very busy | swamped", casual: "", type: "a", mean: "Ngập đầu, bận tối mắt mũi" },
-	{ words: "very beautiful | stunning", casual: "", type: "a", mean: "tuyệt đẹp" },
-	{ words: "very angry | furious", casual: "", type: "a", mean: "giận sôi máu, nổi điên" },
-	{ words: "very expensive | exorbitant", casual: "", type: "a", mean: "đắt cắt cổ" },
-	{ words: "very scared | terrified", casual: "", type: "a", mean: "kinh hãi" },
-	{ words: "very interesting | fascinating", casual: "", type: "a", mean: "cuốn hút, hấp dẫn kỳ lạ" },
-	{ words: "very good | excellent", casual: "", type: "a", mean: "xuất sắc" },
+	{ words: "very happy | thrilled", casual: "", type: "a", mean: "vui sướng, phấn khích tột độ", category_name: "Feeling" },
+	{ words: "very important | crucial", casual: "", type: "a", mean: "quan trọng, then chốt", category_name: "Feeling" },
+	{ words: "very tired | exhausted", casual: "", type: "a", mean: "kiệt sức, rả rời", category_name: "Feeling" },
+	{ words: "very easy | effortless", casual: "", type: "a", mean: "dễ dàng", category_name: "Feeling" },
+	{ words: "very hungry | starving", casual: "", type: "a", mean: "đói meo, đói lả", category_name: "Feeling" },
+	{ words: "very cold | freezing", casual: "", type: "a", mean: "cóng, rét", category_name: "Feeling" },
+	{ words: "very worried | anxious", casual: "", type: "a", mean: "bồn chồn, bất an", category_name: "Feeling" },
+	{ words: "very dangerous | perilous", casual: "", type: "a", mean: "Rất nguy hiểm, đầy hiểm họa", category_name: "Feeling" },
+	{ words: "very busy | swamped", casual: "", type: "a", mean: "Ngập đầu, bận tối mắt mũi", category_name: "Feeling" },
+	{ words: "very beautiful | stunning", casual: "", type: "a", mean: "tuyệt đẹp", category_name: "Feeling" },
+	{ words: "very angry | furious", casual: "", type: "a", mean: "giận sôi máu, nổi điên", category_name: "Feeling" },
+	{ words: "very expensive | exorbitant", casual: "", type: "a", mean: "đắt cắt cổ", category_name: "Feeling" },
+	{ words: "very scared | terrified", casual: "", type: "a", mean: "kinh hãi", category_name: "Feeling" },
+	{ words: "very interesting | fascinating", casual: "", type: "a", mean: "cuốn hút, hấp dẫn kỳ lạ", category_name: "Feeling" },
+	{ words: "very good | excellent", casual: "", type: "a", mean: "xuất sắc", category_name: "Feeling" },
 
 ];
 
@@ -1148,6 +1148,31 @@ function EscapeSynonymHtml(text) {
 
 function StripSynonymIpa(text) {
 	return String(text == null ? '' : text).replace(/\/[^\/]*\//g, ' ').replace(/\s+/g, ' ').trim()
+}
+
+// Cac nhom synonym co category_name se duoc tach thanh word entry de gop vao
+// topic tuong ung (tranh lap lai tung word trong file category).
+function GetSynonymCategoryWords() {
+	const rows = []
+	for (var i = 0; i < SynonymData.length; i++) {
+		const item = SynonymData[i] || {}
+		const categoryName = String(item.category_name || '').trim()
+		if (!categoryName) continue
+		const words = String(item.words || '').split('|')
+		for (var j = 0; j < words.length; j++) {
+			const word = StripSynonymIpa(words[j])
+			if (!word) continue
+			rows.push({
+				word: word,
+				type: String(item.type || '').trim(),
+				examples: [],
+				pron: '',
+				meaning: String(item.mean || '').trim(),
+				category_name: categoryName
+			})
+		}
+	}
+	return rows
 }
 
 function CasualBadgeHtml() {

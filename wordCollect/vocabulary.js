@@ -85,6 +85,41 @@ const VOCABULARY_DATA = [
 
 ];
 
+// Gop cac nhom SynonymData co category_name vao topic tuong ung.
+// Nho vay category file khong can lap lai tung word cua nhom synonym.
+(function mergeSynonymCategoryWords() {
+  if (typeof GetSynonymCategoryWords !== 'function') return;
+  const rows = GetSynonymCategoryWords();
+  if (!rows.length) return;
+  const keyOf = function (value) {
+    return String(value == null ? '' : value).trim().replace(/\s+/g, ' ').toLowerCase();
+  };
+  const topicByKey = Object.create(null);
+  VOCABULARY_DATA.forEach(function (topic) {
+    if (!topic) return;
+    if (topic.title) topicByKey[keyOf(topic.title)] = topic;
+    if (topic.category_name) topicByKey[keyOf(topic.category_name)] = topic;
+  });
+  rows.forEach(function (row) {
+    const key = keyOf(row.category_name);
+    if (!key) return;
+    let topic = topicByKey[key];
+    if (!topic) {
+      topic = { title: row.category_name, color: '#ff5303', words: [] };
+      topicByKey[key] = topic;
+      VOCABULARY_DATA.push(topic);
+    }
+    if (!Array.isArray(topic.words)) topic.words = [];
+    const wordKey = keyOf(row.word);
+    if (!wordKey) return;
+    const exists = topic.words.some(function (item) {
+      const name = (item && typeof item === 'object') ? (item.word || item.name || '') : item;
+      return keyOf(name) === wordKey;
+    });
+    if (!exists) topic.words.push(row);
+  });
+})();
+
 let SAME_SOUND_DATA = [
     "mop | map | mat",
     "wrist | read",

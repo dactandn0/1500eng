@@ -1,5 +1,4 @@
 
-document.write('<script src="./wordCollect/synonyms.js?v=20261201-1" type="text/javascript"></script>');
 document.write('<script src="./wordCollect/word_family.js?v=20261126-2" type="text/javascript"></script>');
 
 

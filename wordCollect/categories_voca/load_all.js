@@ -28,7 +28,7 @@ document.write('<script src="wordCollect/categories_voca/vocab_public_transport.
 document.write('<script src="wordCollect/categories_voca/vocab_transportation.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_tasting.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_natural_disasters.js?v=20261205-2" type="text/javascript"></script>');
-document.write('<script src="wordCollect/categories_voca/vocab_character.js?v=20261205-2" type="text/javascript"></script>');
+document.write('<script src="wordCollect/categories_voca/vocab_character.js?v=20261221-1" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_emotion_feeling.js?v=20261221-1" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_drink.js?v=20261205-2" type="text/javascript"></script>');
 document.write('<script src="wordCollect/categories_voca/vocab_flowers.js?v=20261205-2" type="text/javascript"></script>');

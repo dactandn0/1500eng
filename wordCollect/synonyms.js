@@ -12,14 +12,12 @@ let SynonymData = [
 		pron: "/kriˈeɪt/|/prəˈduːs/",
 		type: "v",
 		mean: "tạo ra, sản xuất",
-		title: "4k Book1"
 	},
 	{
 		words: "vulnerability | weakness | fragility | susceptibility",
 		casual: "Weakness",
 		type: "n",
 		mean: "điểm yếu, sự yếu đuối, lỗ hổng (dễ bị tổn thương)",
-		title: "xxx"
 	}
 	,
 	{
@@ -1078,12 +1076,13 @@ let SynonymData = [
 	{
 		words: "thank | appreciate",
 		casual: "appreciate",
-		type: "v",
+		type: "v | n,v",
 		mean: "cảm ơn, cảm kích"
 	},
 	{
 		words: "creative | imaginative",
 		casual: "creative",
+		pron: "/kriˈeɪtɪv/ | /ɪˈmædʒɪnətɪv/",
 		type: "a",
 		mean: "sáng tạo, giàu trí tưởng tượng"
 	}
@@ -1162,12 +1161,14 @@ function GetSynonymCategoryWords() {
 		const title = String(item.title || item.category_name || '?').trim() || '?'
 		const words = String(item.words || '').split('|')
 		const prons = String(item.pron || '').split('|')
+		const rawType = String(item.type || '').trim()
+		const types = rawType.indexOf('|') >= 0 ? rawType.split('|') : null
 		for (var j = 0; j < words.length; j++) {
 			const word = StripSynonymIpa(words[j])
 			if (!word) continue
 			rows.push({
 				word: word,
-				type: String(item.type || '').trim(),
+				type: types ? String(types[j] || '').trim() : rawType,
 				examples: [],
 				pron: String(prons[j] || '').trim(),
 				meaning: String(item.mean || '').trim(),

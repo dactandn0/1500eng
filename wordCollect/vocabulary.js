@@ -94,6 +94,19 @@ const VOCABULARY_DATA = [
   const keyOf = function (value) {
     return String(value == null ? '' : value).trim().replace(/\s+/g, ' ').toLowerCase();
   };
+  const mergeTypes = function (oldType, newType) {
+    const a = String(oldType || '').trim();
+    const b = String(newType || '').trim();
+    if (!a) return b;
+    if (!b || a === b) return a;
+    const aTokens = a.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    const bTokens = b.split(',').map(function (x) { return x.trim(); }).filter(Boolean);
+    const aLower = aTokens.map(function (x) { return x.toLowerCase(); });
+    const bLower = bTokens.map(function (x) { return x.toLowerCase(); });
+    if (aTokens.every(function (x) { return bLower.indexOf(x.toLowerCase()) >= 0; })) return b;
+    const missing = bTokens.filter(function (x) { return aLower.indexOf(x.toLowerCase()) < 0; });
+    return missing.length ? aTokens.concat(missing).join(',') : a;
+  };
   const topicByKey = Object.create(null);
   VOCABULARY_DATA.forEach(function (topic) {
     if (!topic) return;
@@ -112,11 +125,20 @@ const VOCABULARY_DATA = [
     if (!Array.isArray(topic.words)) topic.words = [];
     const wordKey = keyOf(row.word);
     if (!wordKey) return;
-    const exists = topic.words.some(function (item) {
+    let existing = null;
+    for (let i = 0; i < topic.words.length; i++) {
+      const item = topic.words[i];
       const name = (item && typeof item === 'object') ? (item.word || item.name || '') : item;
-      return keyOf(name) === wordKey;
-    });
-    if (!exists) topic.words.push(row);
+      if (keyOf(name) === wordKey) { existing = item; break; }
+    }
+    if (existing) {
+      if (existing && typeof existing === 'object') {
+        existing.type = mergeTypes(existing.type, row.type);
+        if (!existing.pron && row.pron) existing.pron = row.pron;
+      }
+      return;
+    }
+    topic.words.push(row);
   });
 })();
 

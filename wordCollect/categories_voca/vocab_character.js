@@ -36,7 +36,7 @@ const VOCAB_CHARACTER = {
     { "word": "courageous", "type": "a", "examples": [], "pron": "/kəˈreɪdʒəs/", "meaning": "can đảm" },
     { "word": "coward", "type": "n", "examples": [], "pron": "/ˈkaʊərd/", "meaning": "người nhát gan" },
     { "word": "crazy", "type": "a", "examples": [], "pron": "/ˈkreɪzi/", "meaning": "điên rồ, kỳ quặc" },
-    { "word": "creative", "type": "a", "examples": [], "pron": "/kriˈeɪtɪv/", "meaning": "sáng tạo" },
+  
     { "word": "cruel", "type": "a", "examples": [], "pron": "/ˈkruːəl/", "meaning": "tàn nhẫn" },
     { "word": "curious", "type": "a", "examples": [], "pron": "/ˈkjʊəriəs/", "meaning": "tò mò, ham tìm hiểu" },
     { "word": "defensive", "type": "a", "examples": [], "pron": "/dɪˈfensɪv/", "meaning": "hay phòng thủ, dễ tự ái" },
@@ -81,7 +81,6 @@ const VOCAB_CHARACTER = {
     { "word": "honest", "type": "a", "examples": [], "pron": "/ˈɒnɪst/", "meaning": "thật thà, trung thực" },
     { "word": "hot-headed", "type": "a", "examples": [], "pron": "/ˌhɒt ˈhedɪd/", "meaning": "nóng tính" },
     { "word": "humble", "type": "a", "examples": [], "pron": "/ˈhʌmbl/", "meaning": "khiêm tốn" },
-    { "word": "imaginative", "type": "a", "examples": [], "pron": "/ɪˈmædʒɪnətɪv/", "meaning": "giàu trí tưởng tượng" },
     { "word": "impatient", "type": "a", "examples": [], "pron": "/ɪmˈpeɪʃnt/", "meaning": "thiếu kiên nhẫn" },
     { "word": "impolite", "type": "a", "examples": [], "pron": "/ˌɪmpəˈlaɪt/", "meaning": "bất lịch sự" },
     { "word": "impulsive", "type": "a", "examples": [], "pron": "/ɪmˈpʌlsɪv/", "meaning": "bốc đồng" },

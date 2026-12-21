@@ -239,6 +239,7 @@ function Helper_BaseListenSourceDefs() {
 	try { add(typeof LISTEN_DATA_FRIENDS !== 'undefined' ? LISTEN_DATA_FRIENDS : null, '/friendsListen', 'lstFriendsLesson', 'Friends'); } catch (e) { }
 	try { add(typeof LISTEN_DATA_TIKTOK !== 'undefined' ? LISTEN_DATA_TIKTOK : null, '/tiktokListen', 'lstTiktokLesson', 'TikTok'); } catch (e) { }
 	try { add(typeof LISTEN_DATA_NAIL1 !== 'undefined' ? LISTEN_DATA_NAIL1 : null, '/nail1Listen', 'lstNail1Lesson', 'Nail 1'); } catch (e) { }
+	try { add(typeof LISTEN_DATA_F2F_ADVANCED !== 'undefined' ? LISTEN_DATA_F2F_ADVANCED : null, '/f2fAdvancedListen', 'lstF2fAdvancedLesson', 'F2F Advanced'); } catch (e) { }
 	return out;
 }
 

@@ -95,12 +95,12 @@ addLessonSearchData(typeof LISTEN_DATA_AEF_5_WB !== 'undefined' ? LISTEN_DATA_AE
 addLessonSearchData(typeof LISTEN_DATA_FRIENDS !== 'undefined' ? LISTEN_DATA_FRIENDS : [], 'Friends', '/friendsListen', 'lstFriendsLesson', 'Friends Listening');
 addLessonSearchData(typeof LISTEN_DATA_TIKTOK !== 'undefined' ? LISTEN_DATA_TIKTOK : [], 'TikTok', '/tiktokListen', 'lstTiktokLesson', 'TikTok Listening');
 addLessonSearchData(typeof LISTEN_DATA_NAIL1 !== 'undefined' ? LISTEN_DATA_NAIL1 : [], 'Nail 1', '/nail1Listen', 'lstNail1Lesson', 'Nail 1 Listening');
+addLessonSearchData(typeof LISTEN_DATA_F2F_ADVANCED !== 'undefined' ? LISTEN_DATA_F2F_ADVANCED : [], 'F2F Advanced', '/f2fAdvancedListen', 'lstF2fAdvancedLesson', 'Face 2 Face Advanced');
 
 var app = angular.module("myApp", [
 	'vocaNotedApp',
 	// 'ebookNotedApp',
 	'configUIApp',
-	'f2fApp',
 	'spkBookApp',
 	'tiktokApp',
 	'mediaApp',
@@ -117,6 +117,7 @@ var app = angular.module("myApp", [
 	'friendsListenApp',
 	'tiktokListenApp',
 	'nail1ListenApp',
+	'f2fAdvancedListenApp',
 	'wordCollectApp', 'quizApp',
 	'modalApp', 'audioApp', 'audioLoopRadioApp',
 	'ngSanitize', 'ngRoute', 'toastr'
@@ -141,10 +142,6 @@ app.config(function ($routeProvider) {
 			controller: 'quizCtrl'
 		})
 		// .when('/ebookNoted', {templateUrl: 'vocaNoted/ebookNoted.html', controller: 'ebookNotedCtrl'})
-		.when('/f2f', {
-			templateUrl: 'ebooks/f2f/f2f.html',
-			controller: 'f2fCtrl'
-		})
 		.when('/tflListen', {
 			templateUrl: 'ebooks/TacticsForListening/tflListen.html',
 			controller: 'tflListenCtrl'
@@ -168,6 +165,10 @@ app.config(function ($routeProvider) {
 		.when('/nail1Listen', {
 			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
 			controller: 'nail1ListenCtrl'
+		})
+		.when('/f2fAdvancedListen', {
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			controller: 'f2fAdvancedListenCtrl'
 		})
 		.when('/encListen', {
 			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',

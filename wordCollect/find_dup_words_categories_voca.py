@@ -9,9 +9,18 @@ from collections import defaultdict
 # ==============================================================================
 BASE_DIR = Path(__file__).parent
 ROOT = BASE_DIR / "categories_voca"
-TARGET_LIST_FILE = ROOT / "check_dup_remove_for_files.txt"
 REPORT_FILE = BASE_DIR / "duplicate_words.txt"
 REMOVED_LOG_FILE = BASE_DIR / "removed_duplicates_log.txt"
+
+# Danh sách file JS cần xóa từ trùng (cố định trong script)
+TARGET_FILES = [
+    "vocab_4k_book1.js",
+    "vocab_4k_book2.js",
+    "vocab_4k_book3.js",
+    "vocab_4k_book4.js",
+    "vocab_4k_book5.js",
+    "vocab_4k_book6.js",
+]
 
 # Chế độ chạy thử:
 #   True  = Chỉ quét và in log xem trước, KHÔNG sửa file .js thật
@@ -23,6 +32,19 @@ WORD_PATTERN = re.compile(
     r"""(?:["']?word["']?)\s*:\s*["']([^"']+)["']""",
     re.IGNORECASE,
 )
+
+# Match synonyms.js: words: "create | produce"
+SYNONYM_WORDS_PATTERN = re.compile(
+    r"""\bwords\s*:\s*["']([^"']+)["']""",
+    re.IGNORECASE,
+)
+
+# Match antonyms.js: left: ['rich', 'wealthy'] / right: ['poor', ...]
+ANTONYM_ARRAY_PATTERN = re.compile(
+    r"""\b(?:left|right)\s*:\s*\[([^\]]*)\]""",
+    re.IGNORECASE,
+)
+QUOTED_WORD_PATTERN = re.compile(r"""["']([^"']+)["']""")
 
 
 def log(step: str, message: str) -> None:
@@ -40,25 +62,33 @@ def print_guide() -> None:
 1. Cấu trúc thư mục mong đợi:
    - {BASE_DIR.name}/
        ├── {Path(__file__).name}          (file script này)
+       ├── *.js                            (các file cùng cấp: synonyms.js, antonyms.js, ...)
        └── {ROOT.name}/
-           ├── check_dup_remove_for_files.txt   (chứa tên các file JS cần XÓA từ trùng)
+           ├── check_dup_remove_for_files.txt   (file cấu hình cũ, không còn được đọc)
            └── *.js                             (các file từ vựng JS cần quét)
 
 2. Nguyên tắc xóa trùng:
-   - Script quét toàn bộ file *.js trong '{ROOT.name}'.
+   - Script quét toàn bộ file *.js trong '{ROOT.name}' và các file *.js cùng cấp với script
+     (bao gồm synonyms.js và antonyms.js).
    - Nếu một 'word' (so sánh không phân biệt hoa/thường, đã strip khoảng trắng)
      xuất hiện ở >= 2 file JS:
-       + File nào CÓ TÊN trong 'check_dup_remove_for_files.txt' -> sẽ bị XÓA object
+       + File nào CÓ TÊN trong TARGET_FILES -> sẽ bị XÓA object
          chứa 'word' đó.
-       + File nào KHÔNG CÓ TÊN trong file .txt -> được GIỮ NGUYÊN làm bản gốc.
-   - Lưu ý: Nếu cả 2 file trùng nhau ĐỀU nằm trong file .txt, script sẽ giữ lại
-     ở file xuất hiện trước theo thứ tự danh sách trong file .txt và xóa ở file sau.
+       + File nào KHÔNG CÓ TÊN trong TARGET_FILES -> được GIỮ NGUYÊN làm bản gốc
+         (bao gồm synonyms.js và antonyms.js - không bao giờ bị xóa).
+   - Từ trùng với synonyms.js/antonyms.js chỉ được báo cáo, không kích hoạt xóa
+     từ tương ứng khỏi các file từ vựng trong '{ROOT.name}'.
+   - Lưu ý: Nếu cả 2 file trùng nhau ĐỀU nằm trong TARGET_FILES, script sẽ giữ lại
+     ở file xuất hiện trước theo thứ tự trong TARGET_FILES và xóa ở file sau.
 
 3. Các file output tạo ra cùng cấp với script:
-   - {REPORT_FILE.name}        : Từ trùng giữa các file KHÔNG nằm trong check_dup_remove_for_files.txt.
+   - {REPORT_FILE.name}        : Từ trùng giữa các file KHÔNG nằm trong TARGET_FILES.
    - {REMOVED_LOG_FILE.name}   : Chi tiết các từ đã xóa và xóa ở file nào.
 
-4. Chế độ chạy hiện tại:
+4. Danh sách file ưu tiên xóa trùng (nhúng sẵn trong script):
+   - {", ".join(TARGET_FILES)}
+
+5. Chế độ chạy hiện tại:
    - DRY_RUN = {DRY_RUN}
      -> True : Chỉ xem trước (không sửa file .js).
      -> False: Thực hiện xóa trực tiếp vào file .js (nên backup/git commit trước).
@@ -67,33 +97,34 @@ def print_guide() -> None:
     print(guide)
 
 
-def load_target_files(txt_path: Path) -> list[str]:
-    """Đọc danh sách tên file JS cần xóa từ trùng trong check_dup_remove_for_files.txt."""
-    log("CONFIG", f"Đang kiểm tra file cấu hình: {txt_path}")
-    if not txt_path.exists():
-        log("WARN", f"Không tìm thấy file cấu hình: {txt_path}")
-        return []
-
-    targets = []
-    seen = set()
-    for line_num, raw_line in enumerate(txt_path.read_text(encoding="utf-8-sig").splitlines(), start=1):
-        line = raw_line.strip()
-        if not line or line.startswith("#") or line.startswith("//"):
-            continue
-        filename = Path(line).name
-        if filename not in seen:
-            seen.add(filename)
-            targets.append(filename)
-            log("CONFIG", f"  + Dòng {line_num}: Thêm '{filename}' vào danh sách ưu tiên xóa trùng")
-        else:
-            log("CONFIG", f"  - Dòng {line_num}: Bỏ qua '{filename}' (bị lặp trong file txt)")
-
-    return targets
-
-
 def extract_words(content: str) -> list[str]:
-    """Lấy toàn bộ giá trị word trong nội dung file JS."""
-    return [m.group(1).strip().lower() for m in WORD_PATTERN.finditer(content)]
+    """Lấy toàn bộ từ trong nội dung file JS.
+
+    Hỗ trợ:
+    - object từ vựng: word: "..."
+    - synonyms.js: words: "từ 1 | từ 2"
+    - antonyms.js: left: [...] / right: [...]
+    """
+    words: list[str] = []
+
+    for match in WORD_PATTERN.finditer(content):
+        word = match.group(1).strip().lower()
+        if word:
+            words.append(word)
+
+    for match in SYNONYM_WORDS_PATTERN.finditer(content):
+        for part in match.group(1).split("|"):
+            word = part.strip().lower()
+            if word:
+                words.append(word)
+
+    for match in ANTONYM_ARRAY_PATTERN.finditer(content):
+        for quoted in QUOTED_WORD_PATTERN.findall(match.group(1)):
+            word = quoted.strip().lower()
+            if word:
+                words.append(word)
+
+    return words
 
 
 def find_matching_brace(text: str, open_idx: int) -> int:
@@ -211,20 +242,32 @@ def run() -> None:
         log("ERROR", f"Không tìm thấy thư mục dữ liệu: {ROOT}")
         return
 
-    # BƯỚC 1: Đọc danh sách file ưu tiên xóa từ file txt
-    target_files = load_target_files(TARGET_LIST_FILE)
+    # BƯỚC 1: Lấy danh sách file ưu tiên xóa cố định trong script
+    target_files = [name for name in TARGET_FILES if (ROOT / name).exists()]
     target_set = set(target_files)
+    missing_targets = [name for name in TARGET_FILES if name not in target_set]
+    log("CONFIG", f"Danh sách file ưu tiên xóa ({len(target_files)}): {', '.join(target_files) or '(trống)'}")
+    if missing_targets:
+        log("WARN", f"Không tìm thấy trong '{ROOT.name}': {', '.join(missing_targets)}")
     if not target_files:
         log("WARN", "Danh sách file ưu tiên xóa đang trống -> Script chỉ quét báo cáo, không xóa từ nào.")
 
-    # BƯỚC 2: Quét toàn bộ file .js trong categories_voca
+    # BƯỚC 2: Quét toàn bộ file .js trong categories_voca và cùng cấp với script
     print("-" * 80)
-    log("SCAN", f"Đang tìm toàn bộ file *.js trong: {ROOT}")
-    js_files = sorted(ROOT.rglob("*.js"))
-    log("SCAN", f"Tìm thấy {len(js_files)} file *.js")
+    log("SCAN", f"Đang tìm file *.js trong '{ROOT.name}' và các file cùng cấp với script...")
+    category_js_files = sorted(ROOT.rglob("*.js"))
+    sibling_js_files = sorted(BASE_DIR.glob("*.js"))
+    js_files = sorted(set(category_js_files) | set(sibling_js_files))
+    category_file_set = set(category_js_files)
+    log(
+        "SCAN",
+        f"Tìm thấy {len(js_files)} file *.js "
+        f"({len(category_js_files)} trong '{ROOT.name}' + {len(sibling_js_files)} cùng cấp)",
+    )
 
     file_contents: dict[Path, str] = {}
     word_files: defaultdict[str, set[str]] = defaultdict(set)
+    category_word_files: defaultdict[str, set[str]] = defaultdict(set)
 
     for idx, js_file in enumerate(js_files, start=1):
         rel_path = js_file.relative_to(BASE_DIR)
@@ -238,6 +281,8 @@ def run() -> None:
         words = extract_words(content)
         for word in words:
             word_files[word].add(js_file.name)
+            if js_file in category_file_set:
+                category_word_files[word].add(js_file.name)
 
         tag = "TARGET-XÓA" if js_file.name in target_set else "GIỮ-GỐC"
         log("READ", f"[{idx}/{len(js_files)}] {rel_path} ({tag}) -> đọc được {len(words)} mục từ")
@@ -256,17 +301,22 @@ def run() -> None:
         for word, files in duplicates.items()
         if not any(fname in target_set for fname in files)
     }
+    category_duplicates = {
+        word: sorted(files)
+        for word, files in category_word_files.items()
+        if len(files) > 1
+    }
 
     log("ANALYZE", f"Tổng số từ duy nhất                 : {len(word_files)}")
     log("ANALYZE", f"Số từ bị trùng (>=2 file)           : {len(duplicates)}")
     log("ANALYZE", f"Số từ ghi vào {REPORT_FILE.name} : {len(report_duplicates)}")
 
     if report_duplicates:
-        print(f"\nDanh sách các từ bị trùng (không dính tới {TARGET_LIST_FILE.name}):")
+        print("\nDanh sách các từ bị trùng (không dính tới TARGET_FILES):")
         for word in sorted(report_duplicates):
             print(f"  * {word:<22} -> xuất hiện ở: [{', '.join(report_duplicates[word])}]")
     else:
-        print(f"\nKhông có từ trùng nào ngoài phạm vi {TARGET_LIST_FILE.name}.")
+        print("\nKhông có từ trùng nào ngoài phạm vi TARGET_FILES.")
 
     # Lưu báo cáo trùng lặp
     with REPORT_FILE.open("w", encoding="utf-8") as f:
@@ -274,12 +324,14 @@ def run() -> None:
             f.write(f"{word} in [{', '.join(report_duplicates[word])}]\n")
     log("SAVE", f"Đã xuất báo cáo từ trùng ra: {REPORT_FILE.name}")
 
-    # BƯỚC 4: Xác định từ nào cần xóa ở từng file thuộc check_dup_remove_for_files.txt
+    # BƯỚC 4: Xác định từ nào cần xóa ở từng file thuộc TARGET_FILES
+    # Chỉ xét trùng giữa các file trong categories_voca; trùng với synonyms.js/antonyms.js
+    # (file cùng cấp) chỉ để báo cáo, không làm xóa từ trong categories_voca.
     print("-" * 80)
-    log("CLEAN", "Đang lọc danh sách từ cần xóa theo cấu hình check_dup_remove_for_files.txt...")
+    log("CLEAN", "Đang lọc danh sách từ cần xóa theo TARGET_FILES (chỉ trùng giữa các file categories)...")
     words_to_delete_by_filename: defaultdict[str, set[str]] = defaultdict(set)
 
-    for word, files_with_word in duplicates.items():
+    for word, files_with_word in category_duplicates.items():
         targets_having_word = [fname for fname in target_files if fname in files_with_word]
         if not targets_having_word:
             continue

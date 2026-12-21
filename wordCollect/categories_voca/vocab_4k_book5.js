@@ -172,7 +172,6 @@ const VOCAB_4K_BOOK5 = {
     {"word": "donor", "type": "n", "examples": [], "pron": "/ˈdoʊ.nər/", "meaning": "người hiến tặng (máu, tạng), nhà tài trợ"},
     {"word": "drawback", "type": "n", "examples": [], "pron": "/ˈdrɔː.bæk/", "meaning": "nhược điểm, mặt hạn chế, trở ngại"},
     {"word": "dumb", "type": "a", "examples": [], "pron": "/dʌm/", "meaning": "ngốc nghếch, câm (không nói được)"},
-    {"word": "duration", "type": "n", "examples": [], "pron": "/dʊˈreɪ.ʃən/", "meaning": "khoảng thời gian kéo dài, thời lượng"},
     {"word": "dynamic", "type": "a, n", "examples": [], "pron": "/daɪˈnæm.ɪk/", "meaning": "năng động, biến đổi không ngừng, động lực"},
     {"word": "edible", "type": "a, n", "examples": [], "pron": "/ˈed.ə.bəl/", "meaning": "ăn được, thực phẩm"},
     {"word": "elaborate", "type": "a, v", "examples": [], "pron": "/iˈlæb.ər.ət/ (a), /iˈlæb.ə.reɪt/ (v)", "meaning": "tỉ mỉ/công phu/phức tạp, giải thích chi tiết"},

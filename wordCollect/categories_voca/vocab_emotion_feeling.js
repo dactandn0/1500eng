@@ -33,6 +33,37 @@ const VOCAB_EMOTION_FEELING = {
     { "word": "thirsty", "type": "a", "examples": [], "pron": "/ˈθɜːrsti/", "meaning": "khát nước" },
     { "word": "tired", "type": "a", "examples": [], "pron": "/ˈtaɪərd/", "meaning": "mệt mỏi" },
     { "word": "uncomfortable", "type": "a", "examples": [], "pron": "/ʌnˈkʌmfətəbl/", "meaning": "khó chịu, không thoải mái" },
-    { "word": "worried", "type": "a", "examples": [], "pron": "/ˈwʌrid/", "meaning": "lo lắng" }
+    { "word": "worried", "type": "a", "examples": [], "pron": "/ˈwʌrid/", "meaning": "lo lắng" },
+
+    { "word": "very happy", "type": "a", "examples": [], "pron": "", "meaning": "vui sướng, phấn khích tột độ" },
+    { "word": "very important", "type": "a", "examples": [], "pron": "", "meaning": "quan trọng, then chốt" },
+    { "word": "very tired", "type": "a", "examples": [], "pron": "", "meaning": "kiệt sức" },
+    { "word": "very easy", "type": "a", "examples": [], "pron": "", "meaning": "quá dễ" },
+    { "word": "very hungry", "type": "a", "examples": [], "pron": "", "meaning": "đói meo" },
+    { "word": "very cold", "type": "a", "examples": [], "pron": "", "meaning": "lạnh cóng, rét buốt" },
+    { "word": "very worried", "type": "a", "examples": [], "pron": "", "meaning": "bồn chồn, bất an" },
+    { "word": "very dangerous", "type": "a", "examples": [], "pron": "", "meaning": "đầy hiểm họa" },
+    { "word": "very busy", "type": "a", "examples": [], "pron": "", "meaning": "bận ngập đầu" },
+    { "word": "very beautiful", "type": "a", "examples": [], "pron": "", "meaning": "tuyệt đẹp" },
+    { "word": "very expensive", "type": "a", "examples": [], "pron": "", "meaning": "đắt cắt cổ" },
+    { "word": "very scared", "type": "a", "examples": [], "pron": "", "meaning": "kinh hãi" },
+    { "word": "very interesting", "type": "a", "examples": [], "pron": "", "meaning": "cuốn hút" },
+    { "word": "very good", "type": "a", "examples": [], "pron": "", "meaning": "tài giỏi" },
+
+    { "word": "thrilled", "type": "a", "pron": "/θrɪld/", "meaning": "rất vui mừng, phấn khích, hào hứng" },
+    { "word": "crucial", "type": "a", "pron": "/ˈkruː.ʃəl/", "meaning": "rất quan trọng, mang tính quyết định, cốt yếu" },
+    { "word": "exhausted", "type": "a", "pron": "/ɪɡˈzɔː.stɪd/", "meaning": "kiệt sức, rất mệt mỏi" },
+    { "word": "effortless", "type": "a", "pron": "/ˈef.ət.ləs/", "meaning": "dễ dàng, không tốn nhiều sức lực, tự nhiên" },
+    { "word": "starving", "type": "a", "pron": "/ˈstɑː.vɪŋ/", "meaning": "rất đói, chết đói (thường dùng trong văn nói để chỉ sự đói bụng nhiều)" },
+    { "word": "freezing", "type": "a", "pron": "/ˈfriː.zɪŋ/", "meaning": "rất lạnh, lạnh cóng" },
+    { "word": "anxious", "type": "a", "pron": "/ˈæŋk.ʃəs/", "meaning": "lo lắng, bồn chồn; hoặc mong ngóng, háo hức" },
+    { "word": "perilous", "type": "a", "pron": "/ˈper.əl.əs/", "meaning": "đầy hiểm nguy, nguy hiểm khôn lường" },
+    { "word": "swamped", "type": "a", "pron": "/swɒmpt/", "meaning": "ngập đầu, bận túi bụi, quá tải" },
+    { "word": "stunning", "type": "a", "pron": "/ˈstʌn.ɪŋ/", "meaning": "tuyệt đẹp, lộng lẫy, gây ấn tượng mạnh" },
+    { "word": "furious", "type": "a", "pron": "/ˈfjʊə.ri.əs/", "meaning": "vô cùng tức giận, giận dữ" },
+    { "word": "exorbitant", "type": "a", "pron": "/ɪɡˈzɔː.bɪ.tənt/", "meaning": "cắt cổ, quá cao, đắt đỏ vô lý (thường dùng cho giá cả, phí tổn)" },
+    { "word": "terrified", "type": "a", "pron": "/ˈter.ə.faɪd/", "meaning": "kinh hãi, rất sợ hãi" },
+    { "word": "fascinating", "type": "a", "pron": "/ˈfæs.ɪ.neɪ.tɪŋ/", "meaning": "vô cùng hấp dẫn, lôi cuốn, thú vị" },
+    { "word": "excellent", "type": "a", "pron": "/ˈek.səl.ənt/", "meaning": "xuất sắc, tuyệt vời" }
   ]
 };

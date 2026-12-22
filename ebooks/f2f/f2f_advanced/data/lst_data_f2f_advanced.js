@@ -6,7 +6,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '01 Intro',
 		order: 1,
-		title: '01 Intro',
+		title: 'CD1 - 01 Intro',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/01 Intro.mp3',
@@ -18,7 +18,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '02 R1.1',
 		order: 2,
-		title: '02 R1.1',
+		title: 'CD1 - 02 R1.1',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/02 R1.1.mp3',
@@ -129,7 +129,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '03 R1.2',
 		order: 3,
-		title: '03 R1.2',
+		title: 'CD1 - 03 R1.2',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/03 R1.2.mp3',
@@ -196,7 +196,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '04 R1.3',
 		order: 4,
-		title: '04 R1.3',
+		title: 'CD1 - 04 R1.3',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/04 R1.3.mp3',
@@ -213,7 +213,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '05 R1.4',
 		order: 5,
-		title: '05 R1.4',
+		title: 'CD1 - 05 R1.4',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/05 R1.4.mp3',
@@ -252,7 +252,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '06 R1.5',
 		order: 6,
-		title: '06 R1.5',
+		title: 'CD1 - 06 R1.5',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/06 R1.5.mp3',
@@ -294,7 +294,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '07 R1.6',
 		order: 7,
-		title: '07 R1.6',
+		title: 'CD1 - 07 R1.6',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/07 R1.6.mp3',
@@ -317,7 +317,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '08 R2.1',
 		order: 8,
-		title: '08 R2.1',
+		title: 'CD1 - 08 R2.1',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/08 R2.1.mp3',
@@ -372,7 +372,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '09 R2.2',
 		order: 9,
-		title: '09 R2.2',
+		title: 'CD1 - 09 R2.2',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/09 R2.2.mp3',
@@ -413,7 +413,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '10 R2.3',
 		order: 10,
-		title: '10 R2.3',
+		title: 'CD1 - 10 R2.3',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/10 R2.3.mp3',
@@ -446,7 +446,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '11 R2.4',
 		order: 11,
-		title: '11 R2.4',
+		title: 'CD1 - 11 R2.4',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/11 R2.4.mp3',
@@ -472,7 +472,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '12 R2.5',
 		order: 12,
-		title: '12 R2.5',
+		title: 'CD1 - 12 R2.5',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/12 R2.5.mp3',
@@ -512,7 +512,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '13 R2.6',
 		order: 13,
-		title: '13 R2.6',
+		title: 'CD1 - 13 R2.6',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/13 R2.6.mp3',
@@ -529,7 +529,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '14 R2.7',
 		order: 14,
-		title: '14 R2.7',
+		title: 'CD1 - 14 R2.7',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/14 R2.7.mp3',
@@ -590,7 +590,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '15 R3.1',
 		order: 15,
-		title: '15 R3.1',
+		title: 'CD1 - 15 R3.1',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/15 R3.1.mp3',
@@ -609,7 +609,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '16 R3.2',
 		order: 16,
-		title: '16 R3.2',
+		title: 'CD1 - 16 R3.2',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/16 R3.2.mp3',
@@ -651,7 +651,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '17 R3.3',
 		order: 17,
-		title: '17 R3.3',
+		title: 'CD1 - 17 R3.3',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/17 R3.3.mp3',
@@ -718,7 +718,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '18 R3.4',
 		order: 18,
-		title: '18 R3.4',
+		title: 'CD1 - 18 R3.4',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/18 R3.4.mp3',
@@ -736,7 +736,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '19 R3.5',
 		order: 19,
-		title: '19 R3.5',
+		title: 'CD1 - 19 R3.5',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/19 R3.5.mp3',
@@ -777,7 +777,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '20 R3.6',
 		order: 20,
-		title: '20 R3.6',
+		title: 'CD1 - 20 R3.6',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/20 R3.6.mp3',
@@ -793,7 +793,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '21 R4.1',
 		order: 21,
-		title: '21 R4.1',
+		title: 'CD1 - 21 R4.1',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/21 R4.1.mp3',
@@ -833,7 +833,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '22 R4.2',
 		order: 22,
-		title: '22 R4.2',
+		title: 'CD1 - 22 R4.2',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/22 R4.2.mp3',
@@ -892,7 +892,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '23 R4.3',
 		order: 23,
-		title: '23 R4.3',
+		title: 'CD1 - 23 R4.3',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/23 R4.3.mp3',
@@ -917,7 +917,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '24 R4.4',
 		order: 24,
-		title: '24 R4.4',
+		title: 'CD1 - 24 R4.4',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/24 R4.4.mp3',
@@ -980,7 +980,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '25 R4.5',
 		order: 25,
-		title: '25 R4.5',
+		title: 'CD1 - 25 R4.5',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/25 R4.5.mp3',
@@ -1006,7 +1006,7 @@ const LISTEN_DATA_F2F_ADVANCED = [
 	{
 		id: '26 R4.6',
 		order: 26,
-		title: '26 R4.6',
+		title: 'CD1 - 26 R4.6',
 		highlight: '',
 		type: 'file',
 		src: 'ebooks/f2f/f2f_advanced/CD_1/26 R4.6.mp3',

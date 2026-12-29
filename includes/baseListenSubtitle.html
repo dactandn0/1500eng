@@ -650,6 +650,26 @@
 			color: #e6a200 !important;
 		}
 
+		.watch-category-row {
+			display: flex;
+			align-items: center;
+			gap: .5rem;
+			flex: 1 1 100%;
+			min-width: 0;
+		}
+
+		.watch-category-label {
+			font-size: .78rem;
+			color: #756d61;
+			white-space: nowrap;
+		}
+
+		.watch-category-row .watch-category-select {
+			flex: 1 1 auto;
+			width: auto;
+			min-width: 0;
+		}
+
 		.watch-lesson-search {
 			position: relative;
 			flex: 1 1 100%;
@@ -742,6 +762,13 @@
 			<div id="watchYt"></div>
 		</div>
 		<div class="watch-row watch-row-sticky">
+			<div class="watch-category-row" ng-if="hasCategories">
+				<span class="watch-category-label">Category</span>
+				<select class="setting-select watch-category-select" ng-model="categoryPicker.id"
+					ng-change="changeCategory()" aria-label="Category">
+					<option ng-repeat="c in categoryChoices track by c.id" value="{{c.id}}">{{c.label}} ({{c.count}})</option>
+				</select>
+			</div>
 			<div class="watch-lesson-search">
 				<input class="setting-select" style="width:100%;" ng-model="lessonPicker.q"
 					ng-focus="lessonPicker.open = true; lessonPicker.active = 0" ng-blur="closeLessonDrop()"

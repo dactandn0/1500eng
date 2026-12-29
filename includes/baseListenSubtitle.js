@@ -10,6 +10,9 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 				const POS_KEY = cfg.posKey || 'lstLesson';
 				const STAR_KEY = cfg.starKey || 'lstStar';
 				const UI_STATE_KEY = cfg.stateKey || (POS_KEY + '_uiState');
+				const CATEGORY_KEY = POS_KEY + '_category';
+				const CATEGORY_FIELD = cfg.categoryField || 'category';
+				const CATEGORY_LABEL_FIELD = cfg.categoryLabelField || 'categoryLabel';
 				// header rieng tung trang (template html dung chung)
 				try {
 					const h = cfg.header || {};
@@ -26,25 +29,129 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 					const ob = (b && typeof b.order === 'number') ? b.order : 1e9;
 					return oa - ob;
 				});
+				function lessonCategoryId(ls) {
+					try {
+						const v = ls && ls[CATEGORY_FIELD];
+						return (v == null) ? '' : String(v).trim();
+					} catch (e) { return ''; }
+				}
+				function prettifyCategoryLabel(cat) {
+					const s = String(cat == null ? '' : cat).replace(/\\/g, '/').replace(/^\/+|\/+$/g, '').trim();
+					if (!s) return '';
+					return s.split('/').filter(Boolean).map(function (part) {
+						return part.replace(/_/g, ' ').replace(/\s+/g, ' ').trim()
+							.replace(/\b[A-Za-z]/g, function (ch) { return ch.toUpperCase(); });
+					}).join(' / ');
+				}
+				function lessonCategoryLabel(ls, cat) {
+					try {
+						const explicit = ls && ls[CATEGORY_LABEL_FIELD];
+						if (explicit != null && String(explicit).trim() !== '') return String(explicit).trim();
+					} catch (e) { }
+					return prettifyCategoryLabel(cat);
+				}
 				// bIgnored: 1 -> an khoi dropbox (0/khong co -> hien)
-				$scope.lessonChoices = $scope.lessons.map(function (ls, i) {
-					return { i: i, title: ls.title, show: !(ls && ls.bIgnored) };
+				const allLessonChoices = $scope.lessons.map(function (ls, i) {
+					const cat = lessonCategoryId(ls);
+					return {
+						i: i,
+						title: ls.title,
+						category: cat,
+						categoryLabel: cat ? lessonCategoryLabel(ls, cat) : '',
+						show: !(ls && ls.bIgnored)
+					};
 				}).filter(function (c) { return c.show; });
-				$scope.lessonIdx = ($scope.lessonChoices.length ? $scope.lessonChoices[0].i : 0);
+
+				// Category (tuy chon): chi bat khi data co field category.
+				// Module khong co category -> giu nguyen hanh vi cu (khong hien drop-box).
+				$scope.hasCategories = false;
+				$scope.categoryChoices = [];
+				$scope.categoryPicker = { id: '' };
+				const categoryById = Object.create(null);
+				allLessonChoices.forEach(function (c) {
+					if (!c.category) return;
+					$scope.hasCategories = true;
+					if (!categoryById[c.category]) {
+						categoryById[c.category] = {
+							id: c.category,
+							label: c.categoryLabel || prettifyCategoryLabel(c.category),
+							count: 0
+						};
+						$scope.categoryChoices.push(categoryById[c.category]);
+					}
+					categoryById[c.category].count += 1;
+				});
+
 				// Nho bai dang mo (1 key POS_KEY = '<tenLesson>|<subIdx>') -> dropbox tu chon dung bai
+				let savedLessonPos = -1;
 				try {
 					const raw0 = localStorage.getItem(POS_KEY) || '';
 					const bar0 = raw0.lastIndexOf('|');
 					if (bar0 > 0) {
 						const lid = raw0.slice(0, bar0);
-						for (let k = 0; k < $scope.lessonChoices.length; k++) {
-							if (String($scope.lessons[$scope.lessonChoices[k].i].id) === lid) {
-								$scope.lessonIdx = $scope.lessonChoices[k].i;
+						for (let k = 0; k < allLessonChoices.length; k++) {
+							if (String($scope.lessons[allLessonChoices[k].i].id) === lid) {
+								savedLessonPos = k;
 								break;
 							}
 						}
 					}
 				} catch (e) { }
+
+				function refreshCategoryLessonChoices() {
+					if (!$scope.hasCategories) {
+						$scope.lessonChoices = allLessonChoices;
+						return;
+					}
+					$scope.lessonChoices = allLessonChoices.filter(function (c) {
+						return c.category === $scope.categoryPicker.id;
+					});
+				}
+				function saveSelectedCategory() {
+					try {
+						if ($scope.hasCategories && $scope.categoryPicker.id) {
+							localStorage.setItem(CATEGORY_KEY, $scope.categoryPicker.id);
+						}
+					} catch (e) { }
+				}
+
+				if ($scope.hasCategories) {
+					let initialCategory = '';
+					if (savedLessonPos >= 0) initialCategory = allLessonChoices[savedLessonPos].category;
+					if (!initialCategory) {
+						try { initialCategory = localStorage.getItem(CATEGORY_KEY) || ''; } catch (e) { }
+					}
+					if (!categoryById[initialCategory]) initialCategory = $scope.categoryChoices[0].id;
+					$scope.categoryPicker.id = initialCategory;
+					refreshCategoryLessonChoices();
+					if (savedLessonPos >= 0 && allLessonChoices[savedLessonPos].category === initialCategory) {
+						$scope.lessonIdx = allLessonChoices[savedLessonPos].i;
+					} else {
+						$scope.lessonIdx = ($scope.lessonChoices.length ? $scope.lessonChoices[0].i : 0);
+					}
+				} else {
+					$scope.lessonChoices = allLessonChoices;
+					$scope.lessonIdx = ($scope.lessonChoices.length ? $scope.lessonChoices[0].i : 0);
+					if (savedLessonPos >= 0) $scope.lessonIdx = allLessonChoices[savedLessonPos].i;
+				}
+
+				$scope.changeCategory = function () {
+					if (!$scope.hasCategories) return;
+					if (!categoryById[$scope.categoryPicker.id]) {
+						$scope.categoryPicker.id = ($scope.categoryChoices.length ? $scope.categoryChoices[0].id : '');
+					}
+					refreshCategoryLessonChoices();
+					saveSelectedCategory();
+					const curCat = $scope.lesson ? lessonCategoryId($scope.lesson) : '';
+					if ($scope.lesson && curCat === $scope.categoryPicker.id) return;
+					if ($scope.lessonChoices.length) {
+						$scope.openLesson($scope.lessonChoices[0].i);
+					} else {
+						$scope.lesson = null;
+						$scope.curIdx = -1;
+						$scope.lessonIdx = 0;
+					}
+				};
 				$scope.lessonPicker = { q: '', open: false, active: 0 };
 				// nhom bai cua module (chu chay o header): lay tu cfg.groupLabel
 				$scope.groupLabel = '';
@@ -696,6 +803,14 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 					teardown();
 					$scope.lessonIdx = +i || 0;
 					$scope.lesson = $scope.lessons[$scope.lessonIdx] || null;
+					if ($scope.hasCategories && $scope.lesson) {
+						const lessonCat = lessonCategoryId($scope.lesson);
+						if (lessonCat && lessonCat !== $scope.categoryPicker.id && categoryById[lessonCat]) {
+							$scope.categoryPicker.id = lessonCat;
+							refreshCategoryLessonChoices();
+						}
+						saveSelectedCategory();
+					}
 					// giu subIdx cu de resume (doc TRUOC khi ghi de key; doi bai khac -> resumeIdx = -1)
 					let resumeIdx = -1;
 					try {

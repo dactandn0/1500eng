@@ -78,7 +78,7 @@ def js_str(s):
 
 
 def entry_block(eid, title, cues, vi_list=None, typ='file', src='', bignored=0,
-                order=None, highlight=''):
+                order=None, highlight='', category=''):
     """Tao 1 entry JS (dung cho data dang AUTO-SYNC, khong co highlight rong)."""
     lines = ['\t{',
              '\t\tid: %s,' % js_str(eid)]
@@ -89,6 +89,8 @@ def entry_block(eid, title, cues, vi_list=None, typ='file', src='', bignored=0,
     lines.append('\t\ttitle: %s,' % js_str(title or eid))
     if highlight:
         lines.append('\t\thighlight: %s,' % js_str(normalize_highlight(highlight)))
+    if category:
+        lines.append('\t\tcategory: %s,' % js_str(category))
     lines += ['\t\ttype: %s,' % js_str(typ),
               '\t\tsrc: %s,' % js_str(src),
               '\t\tsubs: [']
@@ -115,6 +117,7 @@ def main():
     ap.add_argument('--order', type=int, default=None, help='so thu tu (nho len truoc)')
     ap.add_argument('--bignored', type=int, default=None, help='1 = an khoi dropbox')
     ap.add_argument('--highlight', default='', help='tu can to mau, cach nhau bang dau phay (VD: hello,goodbye)')
+    ap.add_argument('--category', default='', help='category/folder (VD: conversations/smalltalk/01. greetings)')
     a = ap.parse_args()
 
     en = parse_srt(a.en_srt)
@@ -136,6 +139,8 @@ def main():
         print('\t\torder: %d,' % a.order)
     print('\t\ttitle: %s,' % js_str(a.title or a.id))
     print('\t\thighlight: %s,' % js_str(normalize_highlight(a.highlight)))
+    if a.category:
+        print('\t\tcategory: %s,' % js_str(a.category))
     print('\t\ttype: %s,' % js_str(typ))
     print('\t\tsrc: %s,' % js_str(src))
     print('\t\tsubs: [')

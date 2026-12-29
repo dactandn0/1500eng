@@ -39,6 +39,12 @@ const YTB_DATA = [
 			{ title: 'DailyActivies', url: 'https://www.facebook.com/reel/1926605448052379' },
 		]
 	},
+	{
+		category: 'Acrylic',
+		data: [
+			{ title: '', url: 'https://www.facebook.com/reel/1737974144362732' }
+		]
+	}
 ];
 
 // Danh sach anh, nhom theo category:

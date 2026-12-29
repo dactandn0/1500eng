@@ -372,7 +372,7 @@ const VOCAB_4K_BOOK1 = {
     { "word": "respond", "type": "v", "examples": [], "pron": "/rɪˈspɑːnd/", "meaning": "phản hồi, đáp lại" },
     { "word": "response", "type": "n", "examples": [], "pron": "/rɪˈspɑːns/", "meaning": "sự phản hồi, câu trả lời" },
     { "word": "result", "type": "n, v", "examples": [], "pron": "/rɪˈzʌlt/", "meaning": "kết quả, dẫn đến" },
-    { "word": "return", "type": "v, n", "examples": [], "pron": "/rɪˈtɜːrn/", "meaning": "trở lại, trả lại, sự trở về" },
+    { "word": "return", "type": "n, v", "examples": [], "pron": "/rɪˈtɜːrn/", "meaning": "trở lại, trả lại, sự trở về" },
     { "word": "reward", "type": "n, v", "examples": [], "pron": "/rɪˈwɔːrd/", "meaning": "phần thưởng, thưởng" },
     { "word": "rich", "type": "a", "examples": [], "pron": "/rɪtʃ/", "meaning": "giàu có, phong phú" },
     { "word": "ride", "type": "v, n", "examples": [], "pron": "/raɪd/", "meaning": "đi (xe, ngựa), chuyến đi" },

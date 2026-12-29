@@ -66,6 +66,13 @@ MODULES = [
         'data': os.path.join(ROOT, 'ebooks', 'VoaListen', 'data', 'lst_data_voa.js'),
         'const': 'LISTEN_DATA_VOA',
     },
+    {
+        'key': 'eslfast_intermediate',
+        'media': os.path.join(ROOT, 'ebooks', 'eslfast', 'intermediate'),
+        'data': os.path.join(ROOT, 'ebooks', 'eslfast', 'data', 'lst_data_eslfast_intermediate.js'),
+        'const': 'LISTEN_DATA_ESLFAST_INTERMEDIATE',
+        'category_from_path': True,
+    },
 ]
 DEFAULT_MEDIA = MODULES[0]['media']
 DEFAULT_DATA = MODULES[0]['data']
@@ -401,7 +408,7 @@ def render_title(template, stem, default_title):
 
 
 def entry_js(video_file, segments_vi, src_prefix='', title_prefix='', order=None,
-             title=None, bignored=0, title_raw=None, notes=None, eid=None):
+             title=None, bignored=0, title_raw=None, notes=None, eid=None, category=None):
     stem = os.path.splitext(os.path.basename(video_file))[0]  # id mac dinh = ten file
     eid = eid or stem  # giu id cu (da rename tay, VD: CD1-0) neu co
     lines = ['\t{',
@@ -413,6 +420,8 @@ def entry_js(video_file, segments_vi, src_prefix='', title_prefix='', order=None
         lines.append('\t\ttitle: %s,' % title_raw)  # giu nguyen sua tay
     else:
         lines.append('\t\ttitle: %s,' % js_str(title if title is not None else title_prefix + stem_title(stem)))
+    if category:
+        lines.append('\t\tcategory: %s,' % js_str(category))
     lines += ["\t\ttype: 'file',",
               '\t\tsrc: %s,' % js_str(src_prefix + video_file),
               '\t\tsubs: [']
@@ -462,7 +471,7 @@ def build_src_map(keep):
 
 def sync_data(data_js, media_dir, video_files, gap=0.3, src_prefix=None,
               title_prefix='', order_start=None, title_template='', title_match='',
-              splits=None, force=False):
+              splits=None, force=False, category_from_path=False):
     splits = splits or DEFAULT_SPLITS
     if src_prefix is None:
         src_prefix = default_src_prefix(media_dir)
@@ -530,11 +539,16 @@ def sync_data(data_js, media_dir, video_files, gap=0.3, src_prefix=None,
             title, title_raw = None, old['title_raw']  # giu sua tay
         else:
             title, title_raw = None, None
+        category = None
+        if category_from_path:
+            cat = os.path.dirname(vf).replace('\\', '/').strip('/')
+            if cat and cat != '.':
+                category = cat
         gblocks.append(entry_js(vf, merged, src_prefix,
                                title_prefix if title is None and title_raw is None else '',
                                ord_no if ord_no is not None else old.get('order'),
                                title, old.get('bIgnored', 0), title_raw, notes,
-                               old.get('id')))
+                               old.get('id'), category=category))
         if ord_no is not None:
             ord_no += 1
     for (path, const), gblocks in grouped.items():
@@ -552,7 +566,7 @@ def sync_data(data_js, media_dir, video_files, gap=0.3, src_prefix=None,
 def main():
     ap = argparse.ArgumentParser()
     ap.add_argument('--module', choices=[m['key'] for m in MODULES], default=None,
-                    help='chi xu ly 1 module (enc/music/selaa/ssv5/voa). Mac dinh: tat ca')
+                    help='chi xu ly 1 module (enc/music/selaa/ssv5/voa/eslfast_intermediate). Mac dinh: tat ca')
     ap.add_argument('--media-dir', default=None,
                     help='thu muc media (mac dinh theo module; VD: ebooks/EncListen/EnglishConversation_Premium_2nd)')
     ap.add_argument('--data-js', default=None,
@@ -583,6 +597,8 @@ def main():
     ap.add_argument('--split', action='append', default=[],
                     help='tach data theo folder: DIR:FILE:CONST (lap lai cho moi nhom). '
                          'Mac dinh theo module: .:lst_data_<module>.js:LISTEN_DATA_<MODULE>')
+    ap.add_argument('--category-from-path', action='store_true',
+                    help='them field category = duong dan folder media (relative) vao entry')
     a = ap.parse_args()
 
     # Chon module(s): --module/--media-dir/--data-js -> 1 dich; khong truyen gi -> tat ca module.
@@ -611,7 +627,13 @@ def main():
         data_js = a.data_js or m['data']
         same_data = os.path.normcase(os.path.abspath(data_js)) == os.path.normcase(os.path.abspath(m['data']))
         const = m.get('const') if same_data and m.get('const') else infer_const(data_js)
-        chosen.append({'key': m['key'], 'media': media_dir, 'data': data_js, 'const': const})
+        chosen.append({
+            'key': m['key'],
+            'media': media_dir,
+            'data': data_js,
+            'const': const,
+            'category_from_path': bool(m.get('category_from_path')) or a.category_from_path,
+        })
 
     model = None
     if not a.sync_only:
@@ -715,7 +737,8 @@ def main():
 
         sync_data(data_js, media_dir, videos_all, a.gap,
                   src_prefix, a.title_prefix, a.order_start,
-                  a.title_template, a.title_match, splits, a.force)
+                  a.title_template, a.title_match, splits, a.force,
+                  category_from_path=spec.get('category_from_path', False))
 
     if a.only and not matched_any:
         sys.exit('❌ --only khong khop file nao.')

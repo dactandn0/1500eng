@@ -96,6 +96,7 @@ addLessonSearchData(typeof LISTEN_DATA_FRIENDS !== 'undefined' ? LISTEN_DATA_FRI
 addLessonSearchData(typeof LISTEN_DATA_TIKTOK !== 'undefined' ? LISTEN_DATA_TIKTOK : [], 'TikTok', '/tiktokListen', 'lstTiktokLesson', 'TikTok Listening');
 addLessonSearchData(typeof LISTEN_DATA_NAIL1 !== 'undefined' ? LISTEN_DATA_NAIL1 : [], 'Nail 1', '/nail1Listen', 'lstNail1Lesson', 'Nail 1 Listening');
 addLessonSearchData(typeof LISTEN_DATA_F2F_ADVANCED !== 'undefined' ? LISTEN_DATA_F2F_ADVANCED : [], 'F2F Advanced', '/f2fAdvancedListen', 'lstF2fAdvancedLesson', 'Face 2 Face Advanced');
+addLessonSearchData(typeof LISTEN_DATA_ESLFAST_INTERMEDIATE !== 'undefined' ? LISTEN_DATA_ESLFAST_INTERMEDIATE : [], 'ESL Fast Intermediate', '/eslfastIntermediateListen', 'lstEslfastIntermediateLesson', 'ESL Fast Intermediate eslfast');
 
 var app = angular.module("myApp", [
 	'vocaNotedApp',
@@ -118,6 +119,7 @@ var app = angular.module("myApp", [
 	'tiktokListenApp',
 	'nail1ListenApp',
 	'f2fAdvancedListenApp',
+	'eslfastIntermediateListenApp',
 	'wordCollectApp', 'quizApp',
 	'modalApp', 'audioApp', 'audioLoopRadioApp',
 	'ngSanitize', 'ngRoute', 'toastr'
@@ -147,47 +149,51 @@ app.config(function ($routeProvider) {
 			controller: 'tflListenCtrl'
 		})
 		.when('/aef5SBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'aefListenCtrl'
 		})
 		.when('/aef5WBListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'aefWbListenCtrl'
 		})
 		.when('/friendsListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'friendsListenCtrl'
 		})
 		.when('/tiktokListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'tiktokListenCtrl'
 		})
 		.when('/nail1Listen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'nail1ListenCtrl'
 		})
 		.when('/f2fAdvancedListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'f2fAdvancedListenCtrl'
 		})
+		.when('/eslfastIntermediateListen', {
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
+			controller: 'eslfastIntermediateListenCtrl'
+		})
 		.when('/encListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'encListenCtrl'
 		})
 		.when('/musicListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'musicListenCtrl'
 		})
 		.when('/selaaListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'selaaListenCtrl'
 		})
 		.when('/ssv5Listen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'ssv5ListenCtrl'
 		})
 		.when('/voaListen', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'voaListenCtrl'
 		})
 		.when('/subLesson', {
@@ -195,7 +201,7 @@ app.config(function ($routeProvider) {
 			controller: 'subLessonCtrl'
 		})
 		.when('/', {
-			templateUrl: 'includes/baseListenSubtitle.html?v=20261218-2',
+			templateUrl: 'includes/baseListenSubtitle.html?v=20261230-1',
 			controller: 'lptdListenCtrl'
 		})
 		.when('/spkBook', {

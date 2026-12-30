@@ -150,27 +150,20 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 						$scope.lesson = null;
 						$scope.curIdx = -1;
 						$scope.lessonIdx = 0;
+						$scope.lessonPicker.id = '';
 					}
 				};
-				$scope.lessonPicker = { q: '', open: false, active: 0 };
+				$scope.lessonPicker = { id: '' };
 				// nhom bai cua module (chu chay o header): lay tu cfg.groupLabel
 				$scope.groupLabel = '';
 				$scope.groupLabel = cfg.groupLabel || '';
-				$scope.pickLesson = function (c) {
-					if (!c) return;
-					$scope.lessonPicker.q = c.title;
-					$scope.lessonPicker.open = false;
-					$scope.openLesson(c.i);
-				};
-				$scope.closeLessonDrop = function () {
-					$timeout(function () { $scope.lessonPicker.open = false; }, 150);
-				};
-				$scope.selectAllLesson = function (ev) {
-					// PC: bam vao o tim la boi den het de go de. iPhone/tablet: thoi (cam ung boi den rat kho chiu)
-					try {
-						if (('ontouchstart' in window) || (navigator.maxTouchPoints > 0)) return;
-						if (ev && ev.target && ev.target.select) ev.target.select();
-					} catch (e) { }
+				$scope.changeLesson = function () {
+					const raw = ($scope.lessonPicker && $scope.lessonPicker.id != null) ? String($scope.lessonPicker.id) : '';
+					if (!raw) return;
+					const idx = parseInt(raw, 10);
+					if (isNaN(idx) || !$scope.lessons[idx]) return;
+					if (idx === $scope.lessonIdx && $scope.lesson) return;
+					$scope.openLesson(idx);
 				};
 				// Nut ‹ › canh Copy: qua bai truoc/sau trong dropbox (vong tron)
 				$scope.stepLesson = function (ev, dir) {
@@ -183,34 +176,8 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 							if (list[k].i === $scope.lessonIdx) { pos = k; break; }
 						}
 						pos = (pos + dir + list.length) % list.length;
-						$scope.pickLesson(list[pos]);
+						$scope.openLesson(list[pos].i);
 					} catch (e) { }
-				};
-				// Dieu huong dropbox bang phim tren PC: len/xuong doi highlight, Enter chon, Esc dong
-				$scope.filteredLessons = function () {
-					const q = ($scope.lessonPicker.q || '').toLowerCase().trim();
-					if (!q) return $scope.lessonChoices;
-					return $scope.lessonChoices.filter(function (c) { return (c.title || '').toLowerCase().indexOf(q) >= 0; });
-				};
-				$scope.lessonKey = function (ev) {
-					const key = ev.which || ev.keyCode;
-					const list = $scope.filteredLessons();
-					if (key === 40) { // Down
-						ev.preventDefault();
-						$scope.lessonPicker.open = true;
-						$scope.lessonPicker.active = Math.min(list.length - 1, $scope.lessonPicker.active + 1);
-					} else if (key === 38) { // Up
-						ev.preventDefault();
-						$scope.lessonPicker.open = true;
-						$scope.lessonPicker.active = Math.max(0, $scope.lessonPicker.active - 1);
-					} else if (key === 13) { // Enter
-						ev.preventDefault();
-						const pick = list[$scope.lessonPicker.active] || list[0];
-						if (pick) $scope.pickLesson(pick);
-						else $scope.lessonPicker.open = false;
-					} else if (key === 27) { // Esc
-						$scope.lessonPicker.open = false;
-					}
 				};
 				$scope.lesson = null;
 				$scope.curIdx = -1;
@@ -803,6 +770,7 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 					teardown();
 					$scope.lessonIdx = +i || 0;
 					$scope.lesson = $scope.lessons[$scope.lessonIdx] || null;
+					$scope.lessonPicker.id = $scope.lesson ? String($scope.lessonIdx) : '';
 					if ($scope.hasCategories && $scope.lesson) {
 						const lessonCat = lessonCategoryId($scope.lesson);
 						if (lessonCat && lessonCat !== $scope.categoryPicker.id && categoryById[lessonCat]) {
@@ -828,7 +796,6 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 					$scope.curIdx = -1;
 					$scope.openNoteIdx = -1; // doi bai -> dong het note cu
 					loadStars(); // doi bai -> load star tu local de set icon on/off
-					$scope.lessonPicker.q = ($scope.lesson && $scope.lesson.title) || '';
 					$scope.showScript = false;
 					$scope.starOnly = false;
 					try {
@@ -954,6 +921,11 @@ app.factory('baseListenSubtitle', ['$timeout', '$interval', '$sce', 'toastr',
 							};
 							videoEl._watchEN = function () {
 								try {
+									// Event 'ended' co the den TRE sau khi user vua cham 1 subtitle khac.
+									// Luc do currentTime da seek di, media khong con o cuoi file -> bo qua,
+									// neu khong se nhay ve sub 0 va phat lai tu dau bai.
+									if (!videoEl || !videoEl.ended) return;
+									if (seekTarget !== null) return;
 									// het file -> ve sub 0 (dau bai), dung yen cho user bam play
 									if ($scope.loopMode === 'off' && loopTimer) return;
 									const subs = ($scope.lesson && $scope.lesson.subs) || [];

@@ -650,7 +650,8 @@
 			color: #e6a200 !important;
 		}
 
-		.watch-category-row {
+		.watch-category-row,
+		.watch-lesson-row {
 			display: flex;
 			align-items: center;
 			gap: .5rem;
@@ -659,71 +660,18 @@
 		}
 
 		.watch-category-label {
+			flex: 0 0 auto;
+			min-width: 3.75rem;
 			font-size: .78rem;
 			color: #756d61;
 			white-space: nowrap;
 		}
 
-		.watch-category-row .watch-category-select {
+		.watch-category-row .watch-category-select,
+		.watch-lesson-row .watch-lesson-select {
 			flex: 1 1 auto;
 			width: auto;
 			min-width: 0;
-		}
-
-		.watch-lesson-search {
-			position: relative;
-			flex: 1 1 100%;
-			min-width: 0;
-		}
-
-		.watch-lesson-search .lesson-drop {
-			min-width: 240px;
-		}
-
-		.watch-row-sticky.is-docked .lesson-drop {
-			top: auto;
-			bottom: 100%;
-			margin-top: 0;
-			margin-bottom: .25rem;
-		}
-
-		.lesson-drop {
-			position: absolute;
-			top: 100%;
-			left: 0;
-			right: 0;
-			z-index: 50;
-			max-height: 240px;
-			overflow-y: auto;
-			background: #fffdf7;
-			border: 1px solid #eee5c9;
-			border-radius: 10px;
-			margin-top: .25rem;
-			box-shadow: 0 8px 20px rgba(191, 151, 45, .18);
-			-webkit-overflow-scrolling: touch;
-		}
-
-		.lesson-drop-item {
-			padding: .55rem .8rem;
-			font-size: .9rem;
-			color: #3d4c59;
-			cursor: pointer;
-		}
-
-		.lesson-drop-item.is-active {
-			background: #fff0b8;
-			color: #5f470c;
-			font-weight: 700;
-		}
-
-		.lesson-drop-item.is-hover {
-			background: #fff0b8;
-		}
-
-		.lesson-drop-item.is-empty {
-			color: #8b857b;
-			font-style: italic;
-			cursor: default;
 		}
 
 		@media (max-width: 640px) {
@@ -769,18 +717,12 @@
 					<option ng-repeat="c in categoryChoices track by c.id" value="{{c.id}}">{{c.label}} ({{c.count}})</option>
 				</select>
 			</div>
-			<div class="watch-lesson-search">
-				<input class="setting-select" style="width:100%;" ng-model="lessonPicker.q"
-					ng-focus="lessonPicker.open = true; lessonPicker.active = 0" ng-blur="closeLessonDrop()"
-					ng-change="lessonPicker.open = true; lessonPicker.active = 0" ng-keydown="lessonKey($event)"
-					ng-click="selectAllLesson($event)" placeholder="Find lession..." aria-label="Tim bai"
-					autocomplete="off">
-				<div class="lesson-drop" ng-show="lessonPicker.open">
-					<div class="lesson-drop-item"
-						ng-class="{'is-active': c.i === lessonIdx, 'is-hover': $index === lessonPicker.active}"
-						ng-repeat="c in filteredLessons() track by c.i" ng-mousedown="pickLesson(c)">{{c.title}}</div>
-					<div class="lesson-drop-item is-empty" ng-if="!filteredLessons().length">Không thấy bài nào</div>
-				</div>
+			<div class="watch-lesson-row">
+				<span class="watch-category-label">Lesson</span>
+				<select class="setting-select watch-lesson-select" ng-model="lessonPicker.id"
+					ng-change="changeLesson()" aria-label="Lesson">
+					<option ng-repeat="c in lessonChoices track by c.i" value="{{c.i}}">{{c.title}}</option>
+				</select>
 			</div>
 			<div class="watch-audio-row" ng-if="lesson.type !== 'youtube' && isAudio"
 				ng-class="{'has-star-filter': lesson.subs && lesson.subs.length}">

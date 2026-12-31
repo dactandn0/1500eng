@@ -3,6 +3,15 @@
 // Ho tro link watch?v=, youtu.be, shorts, embed + facebook reel/watch/video.
 const YTB_DATA = [
 	{
+		category: 'Acrylic 31 DEC 2026',
+		data: [
+			{ title: '1', url: 'https://www.youtube.com/watch?v=WghAfM3wrLo' },
+			{ title: '2', url: 'https://www.youtube.com/watch?v=0HKi62TfAMg' },
+			{ title: '3', url: 'https://www.youtube.com/watch?v=gylGMRYy9J4' },
+			{ title: '4', url: 'https://www.youtube.com/watch?v=gIFJPHMtWyQ' },
+		]
+	},
+	{
 		category: 'Shape',
 		data: [
 			{ title: 'Shape', url: 'https://www.youtube.com/watch?v=d1VBbJPZ9ww' },

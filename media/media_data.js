@@ -107,14 +107,6 @@ const IMG_DATA = [
 		]
 	},
 	{
-		category: 'Đá',
-		data: [
-			{ title: 'CatDa TayThat (1)', src: 'CatDa_TayThat (1).jpg' },
-			{ title: 'CatDa TayThat (2)', src: 'CatDa_TayThat (2).jpg' },
-			{ title: 'CatDa TayThat (3)', src: 'CatDa_TayThat (3).jpg' },
-		]
-	},
-	{
 		category: 'Hóa đơn',
 		data: [
 			{ title: 'hoadon2', src: 'hoadon2.jpg' },
@@ -144,6 +136,8 @@ const IMG_DATA = [
 		data: [
 			{ title: 'shape HL', src: 'shape_HL.png' },
 			{ title: 'Shapes', src: 'Shapes.jpg' },
+			{ title: 'CatDa TayThat 1', src: 'CatDa_TayThat_1.png' },
+			{ title: 'CatDa TayThat 2', src: 'CatDa_TayThat_2.jpg' },
 		]
 	},
 ];
